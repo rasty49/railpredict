@@ -40,6 +40,7 @@ STEPS: dict[str, Callable[[], object]] = {
     "build": build,
     "tune": experiments.tune,
     "validate": experiments.validate,
+    "loss": experiments.loss_study,
     "importance": experiments.importance,
     "clusters": experiments.cluster_study,
     "test": experiments.final_test,

@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 from sklearn.inspection import permutation_importance
 
-from railpredict.clusters import STATE, NetworkState, hourly_panel
+from railpredict.clusters import PANEL_COLUMNS, STATE, NetworkState, hourly_panel
 from railpredict.config import HORIZONS, PROCESSED, REPORTS, ROOT
 from railpredict.evaluation import (
     classification_metrics,
@@ -22,6 +22,7 @@ from railpredict.evaluation import (
     day_bootstrap_mean,
     interval_metrics,
     persistence_late_score,
+    regression_metrics,
 )
 from railpredict.models import (
     LATE_MIN,
@@ -122,6 +123,22 @@ def _validate_horizon(horizon: int) -> dict[str, Any]:
     }
 
 
+def loss_study() -> dict[str, Any]:
+    """Is boosting better because of the method or because of its objective?
+
+    The linear model and the forest minimise squared error, but the main metric is absolute
+    error. This trains boosting on squared error too, so that all three are comparable.
+    """
+    report = {}
+    for horizon in HORIZONS:
+        data = load(horizon, ["train", "validation"])
+        actual = data["validation"]["delay"].to_numpy(float)
+        predicted = boosting("squared_error").fit(data["train"]).predict(data["validation"])
+        report[str(horizon)] = regression_metrics(actual, predicted)
+        print(horizon, report[str(horizon)], flush=True)
+    return _write("loss_study", report)
+
+
 def importance(rows: int = 40_000) -> dict[str, Any]:
     """Permutation importance on validation data: how much worse without one feature?"""
     report = {}
@@ -148,7 +165,7 @@ def cluster_study() -> dict[str, Any]:
     """Do recurring disruption patterns exist, and do they improve the forecast?"""
     everything = [load(horizon, ["train", "validation"]) for horizon in HORIZONS]
     panels = {
-        name: hourly_panel(pd.concat([part[name] for part in everything]))
+        name: hourly_panel(pd.concat([part[name][PANEL_COLUMNS] for part in everything]))
         for name in ("train", "validation")
     }
     choices = {

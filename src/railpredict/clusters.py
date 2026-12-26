@@ -18,6 +18,8 @@ from sklearn.metrics import silhouette_score
 from railpredict.config import KNOWN_AFTER_MIN
 from railpredict.models import SEED
 
+PANEL_COLUMNS = ["id", "station", "delay", "minutes_past_plan", "forecast_time"]
+
 
 def hourly_panel(examples: pd.DataFrame) -> pd.DataFrame:
     """Mean delay per hour and station. Delays are capped so one train cannot dominate."""

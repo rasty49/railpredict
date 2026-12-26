@@ -31,6 +31,7 @@ def test_tuning_and_validation_never_load_the_test_period(
     for step in (
         experiments.tune,
         experiments.validate,
+        experiments.loss_study,
         experiments.importance,
         experiments.cluster_study,
     ):
