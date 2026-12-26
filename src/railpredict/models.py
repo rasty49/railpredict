@@ -104,6 +104,10 @@ class ChangeModel:
         self._max_rows = max_rows
         self._encoder = Encoder(extra)
 
+    def __getstate__(self) -> dict[str, Any]:
+        """The recipe is a local function and cannot be saved. The fitted model can."""
+        return {name: value for name, value in vars(self).items() if name != "_make"}
+
     def fit(self, frame: pd.DataFrame) -> Self:
         if self._max_rows is not None and len(frame) > self._max_rows:
             frame = frame.sample(self._max_rows, random_state=SEED)
@@ -159,7 +163,7 @@ def random_forest(max_rows: int = 200_000) -> ChangeModel:
                 n_estimators=100,
                 min_samples_leaf=20,
                 max_features=0.4,
-                n_jobs=6,
+                n_jobs=4,
                 random_state=SEED,
             ),
         ),

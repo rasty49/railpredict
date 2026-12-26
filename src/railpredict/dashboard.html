@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RailPredict results</title>
+<style>
+:root { color-scheme: light; --page:#f6f6f4; --surface:#fff; --ink:#191919; --muted:#666; --grid:#e6e6e6; --s1:#257de0; --s2:#f47230; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --page:#111; --surface:#191919; --ink:#efefef; --muted:#9c9c9c; --grid:#333; --s1:#338ced; --s2:#e76624; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--page); color:var(--ink); font:16px/1.5 system-ui, sans-serif; }
+main { max-width:960px; margin:0 auto; padding:32px 16px 64px; }
+h1 { font-size:28px; line-height:1.2; margin:0 0 8px; } h2 { font-size:18px; margin:0 0 4px; }
+p { margin:0 0 12px; max-width:68ch; } .muted { color:var(--muted); font-size:14px; }
+.controls { display:flex; gap:8px; margin:24px 0; flex-wrap:wrap; align-items:center; }
+.controls button { font:inherit; padding:8px 16px; min-height:44px; border:1px solid var(--grid); border-radius:8px; background:var(--surface); color:var(--ink); cursor:pointer; }
+.controls button[aria-pressed=true] { border-color:var(--s1); box-shadow:inset 0 0 0 1px var(--s1); font-weight:600; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-bottom:16px; }
+section, .tile { background:var(--surface); border-radius:12px; padding:20px; } section { margin-bottom:16px; }
+.tile b { display:block; font-size:30px; line-height:1.2; font-variant-numeric:tabular-nums; }
+.scroll { overflow-x:auto; } svg { display:block; width:100%; height:auto; } svg text { fill:var(--ink); font-size:13px; } svg .soft { fill:var(--muted); }
+table { border-collapse:collapse; width:100%; font-size:14px; font-variant-numeric:tabular-nums; }
+th, td { text-align:right; padding:6px 8px; border-bottom:1px solid var(--grid); white-space:nowrap; } th:first-child, td:first-child { text-align:left; } th { color:var(--muted); font-weight:500; }
+.key { display:inline-block; width:10px; height:10px; border-radius:50%; margin:0 6px 0 12px; } .key:first-child { margin-left:0; }
+#tip { position:fixed; pointer-events:none; background:var(--ink); color:var(--surface); padding:6px 10px; border-radius:6px; font-size:13px; opacity:0; white-space:pre-line; max-width:260px; }
+.hit { fill:transparent; } .hit:focus { outline:none; stroke:var(--s1); }
+</style>
+</head>
+<body>
+<main>
+<h1>How well can train delays be predicted?</h1>
+<p>Arrival delays at 55 major stations in North Rhine-Westphalia, forecast when a train leaves an earlier stop. <span id="period"></span></p>
+<div class="controls" role="group" aria-label="Forecast horizon"></div>
+<div class="tiles" id="tiles"></div>
+<section><h2>Error of each method</h2><p class="muted">Mean absolute error in minutes. Lower is better. Lines show 95 % intervals over days.</p><div class="scroll"><svg id="models" role="img" aria-label="Mean absolute error of each method"></svg></div></section>
+<section id="types-box"><h2>By train type</h2><p class="muted"><span class="key" style="background:var(--s2)"></span>Delay stays the same<span class="key" style="background:var(--s1)"></span>Gradient boosting</p><div class="scroll"><svg id="types" role="img" aria-label="Error by train type"></svg></div></section>
+<section><h2>All numbers</h2><div class="scroll"><table id="table"></table></div></section>
+<p class="muted">Data: Deutsche Bahn, CC BY 4.0, via piebro/deutsche-bahn-data. Only trains that arrived are included.</p>
+</main>
+<div id="tip" role="status"></div>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+const { results, names, period } = JSON.parse(document.getElementById("data").textContent);
+const horizons = Object.keys(results), tip = document.getElementById("tip");
+const css = (name) => `var(--${name})`, f = (x, d = 2) => x.toFixed(d), pc = (x) => `${(100 * x).toFixed(0)} %`;
+document.getElementById("period").textContent = period;
+let current = horizons[1];
+const controls = document.querySelector(".controls");
+horizons.forEach((h) => { const b = document.createElement("button"); b.textContent = `${h} minutes ahead`; b.onclick = () => { current = h; draw(); }; b.dataset.h = h; controls.append(b); });
+function scale(max) { const step = max > 8 ? 2 : max > 3 ? 1 : 0.5; return { max: Math.ceil(max / step) * step, step }; }
+function grid(s, x, top, bottom) { let out = ""; for (let v = 0; v <= s.max + 1e-9; v += s.step) out += `<line x1="${x(v)}" x2="${x(v)}" y1="${top}" y2="${bottom}" stroke="${css("grid")}"/><text class="soft" x="${x(v)}" y="${bottom + 18}" text-anchor="middle">${v}</text>`; return out; }
+const hit = (y, text) => `<rect class="hit" tabindex="0" x="0" y="${y}" width="700" height="34" data-tip="${text}"/>`;
+function draw() {
+  const r = results[current], best = r.models.find((m) => m.model === "boosting"), base = r.models.find((m) => m.model === "persistence");
+  controls.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.h === current));
+  const interval = r.interval || r.interval_calibrated;
+  document.getElementById("tiles").innerHTML = [[f(best.mae), "minutes average error, gradient boosting"], [`${f(100 * (1 - best.mae / base.mae), 0)} %`, "less error than “delay stays the same”"], [pc(best.within_2_min), "of forecasts within 2 minutes"], [pc(interval.coverage), "of arrivals inside the 80 % interval"]].map(([v, t]) => `<div class="tile"><b>${v}</b><span class="muted">${t}</span></div>`).join("");
+  let s = scale(Math.max(...r.models.map((m) => m.mae_ci[1]))), x = (v) => 175 + (v / s.max) * 465, h = r.models.length * 34;
+  let svg = grid(s, x, 0, h);
+  r.models.forEach((m, i) => { const y = i * 34 + 17; svg += `<text x="0" y="${y + 4}">${names[m.model]}</text><line x1="${x(m.mae_ci[0])}" x2="${x(m.mae_ci[1])}" y1="${y}" y2="${y}" stroke="${css("s1")}" stroke-width="2"/><circle cx="${x(m.mae)}" cy="${y}" r="5" fill="${css("s1")}"/><text x="${x(m.mae_ci[1]) + 10}" y="${y + 4}">${f(m.mae)}</text>` + hit(i * 34, `${names[m.model]}\n${f(m.mae)} min (95 %: ${f(m.mae_ci[0])} to ${f(m.mae_ci[1])})\nagainst persistence: ${m.mae_change > 0 ? "+" : ""}${f(m.mae_change)} min`); });
+  const chart = document.getElementById("models"); chart.setAttribute("viewBox", `0 0 700 ${h + 26}`); chart.innerHTML = svg;
+  const types = Object.entries(r.by_train_type || {}); document.getElementById("types-box").hidden = !types.length;
+  if (types.length) { s = scale(Math.max(...types.flatMap(([, t]) => [t.mae_persistence, t.mae_boosting]))); x = (v) => 60 + (v / s.max) * 600; h = types.length * 34; svg = grid(s, x, 0, h);
+    types.forEach(([k, t], i) => { const y = i * 34 + 17; svg += `<text x="0" y="${y + 4}">${k}</text><line x1="${x(t.mae_boosting)}" x2="${x(t.mae_persistence)}" y1="${y}" y2="${y}" stroke="${css("grid")}" stroke-width="2"/><circle cx="${x(t.mae_persistence)}" cy="${y}" r="5" fill="${css("s2")}"/><circle cx="${x(t.mae_boosting)}" cy="${y}" r="5" fill="${css("s1")}"/>` + hit(i * 34, `${k}: ${t.rows.toLocaleString("en")} forecasts\nDelay stays the same: ${f(t.mae_persistence)} min\nGradient boosting: ${f(t.mae_boosting)} min`); });
+    const c = document.getElementById("types"); c.setAttribute("viewBox", `0 0 700 ${h + 26}`); c.innerHTML = svg; }
+  document.getElementById("table").innerHTML = `<tr><th>Method<th>MAE<th>95 % interval<th>vs. persistence<th>RMSE<th>Bias<th>Within 2 min</tr>` + r.models.map((m) => `<tr><td>${names[m.model]}<td>${f(m.mae)}<td>${f(m.mae_ci[0])} to ${f(m.mae_ci[1])}<td>${m.mae_change > 0 ? "+" : ""}${f(m.mae_change)}<td>${f(m.rmse)}<td>${f(m.bias)}<td>${pc(m.within_2_min)}</tr>`).join("");
+  document.querySelectorAll(".hit").forEach((e) => { const show = (px, py) => { tip.textContent = e.dataset.tip; tip.style.opacity = 1; tip.style.left = `${Math.min(px + 12, innerWidth - 270)}px`; tip.style.top = `${py + 14}px`; }; e.onmousemove = (v) => show(v.clientX, v.clientY); e.onfocus = () => { const b = e.getBoundingClientRect(); show(b.left + b.width / 3, b.top + 10); }; e.onmouseleave = e.onblur = () => (tip.style.opacity = 0); });
+}
+draw();
+</script>
+</body>
+</html>

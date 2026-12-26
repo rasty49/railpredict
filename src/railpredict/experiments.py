@@ -28,6 +28,7 @@ from railpredict.models import (
     MODELS,
     ChangeModel,
     LateClassifier,
+    Model,
     boosting,
 )
 
@@ -61,52 +62,64 @@ def tune(horizon: int = 30) -> dict[str, Any]:
 
 
 def validate() -> dict[str, Any]:
-    """Compare all methods on the validation period and save the fitted models."""
+    """Compare all methods on the validation period and save the fitted models.
+
+    Finished horizons are kept in ``models/``, so an interrupted run can continue.
+    """
     MODEL_DIR.mkdir(exist_ok=True)
     report: dict[str, Any] = {}
     for horizon in HORIZONS:
-        data = load(horizon, ["train", "validation"])
-        valid = data["validation"]
-        fitted, predictions, seconds = {}, {}, {}
-        for name, make in MODELS.items():
-            started = time.perf_counter()
-            fitted[name] = make().fit(data["train"])
-            predictions[name] = fitted[name].predict(valid)
-            seconds[name] = round(time.perf_counter() - started, 1)
-        late = LateClassifier().fit(data["train"])
-        # Calibrate on the first half of the period, check on the second.
-        bounds = [
-            boosting("quantile", quantile=level).fit(data["train"])
-            for level in ((1 - COVERAGE) / 2, (1 + COVERAGE) / 2)
-        ]
-        low, high = (bound.predict(valid) for bound in bounds)
-        actual = valid["delay"].to_numpy(float)
-        half = (pd.to_datetime(valid["service_date"]).dt.day <= 15).to_numpy()
-        half_margin = conformal_margin(actual[half], low[half], high[half], COVERAGE)
-        check = ~half
-        report[str(horizon)] = {
-            "rows": {name: len(part) for name, part in data.items()},
-            "models": compare(valid, predictions),
-            "late": _late_metrics(valid, late),
-            "interval_raw": interval_metrics(actual[check], low[check], high[check]),
-            "interval_calibrated": interval_metrics(
-                actual[check], low[check] - half_margin, high[check] + half_margin
-            ),
-            "seconds": seconds,
-        }
-        joblib.dump(
-            {
-                "models": fitted,
-                "late": late,
-                "bounds": bounds,
-                "margin": conformal_margin(actual, low, high, COVERAGE),
-            },
-            MODEL_DIR / f"horizon_{horizon}.joblib",
-            compress=3,
-        )
-        best = min(report[str(horizon)]["models"], key=lambda row: row["mae"])
-        print(horizon, best["model"], round(best["mae"], 3), seconds, flush=True)
+        saved = MODEL_DIR / f"validation_{horizon}.json"
+        if not saved.exists():
+            result = _validate_horizon(horizon)
+            saved.write_text(json.dumps(result), encoding="utf-8")
+        report[str(horizon)] = json.loads(saved.read_text(encoding="utf-8"))
     return _write("validation", report)
+
+
+def _validate_horizon(horizon: int) -> dict[str, Any]:
+    data = load(horizon, ["train", "validation"])
+    valid = data["validation"]
+    actual = valid["delay"].to_numpy(float)
+    seconds: dict[str, float] = {}
+
+    def fit[M: Model](name: str, model: M) -> M:
+        started = time.perf_counter()
+        model.fit(data["train"])
+        seconds[name] = round(time.perf_counter() - started, 1)
+        print(f"{horizon} min: {name} trained in {seconds[name]} s", flush=True)
+        return model
+
+    fitted = {name: fit(name, make()) for name, make in MODELS.items()}
+    late = LateClassifier().fit(data["train"])
+    bounds = [
+        fit(f"quantile {level:.1f}", boosting("quantile", quantile=level))
+        for level in ((1 - COVERAGE) / 2, (1 + COVERAGE) / 2)
+    ]
+    predictions = {name: model.predict(valid) for name, model in fitted.items()}
+    low, high = (bound.predict(valid) for bound in bounds)
+    joblib.dump(
+        {
+            "models": fitted,
+            "late": late,
+            "bounds": bounds,
+            "margin": conformal_margin(actual, low, high, COVERAGE),
+        },
+        MODEL_DIR / f"horizon_{horizon}.joblib",
+        compress=3,
+    )
+    # Calibrate on the first half of the period, check on the second.
+    first = (pd.to_datetime(valid["service_date"]).dt.day <= 15).to_numpy()
+    margin = conformal_margin(actual[first], low[first], high[first], COVERAGE)
+    truth, below, above = actual[~first], low[~first], high[~first]
+    return {
+        "rows": {name: len(part) for name, part in data.items()},
+        "models": compare(valid, predictions),
+        "late": _late_metrics(valid, late),
+        "interval_raw": interval_metrics(truth, below, above),
+        "interval_calibrated": interval_metrics(truth, below - margin, above + margin),
+        "seconds": seconds,
+    }
 
 
 def importance(rows: int = 40_000) -> dict[str, Any]:

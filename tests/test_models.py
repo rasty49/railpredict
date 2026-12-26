@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from pathlib import Path
+
+import joblib
 import numpy as np
 import pandas as pd
 import pytest
@@ -58,6 +61,16 @@ def test_models_do_not_read_the_answer(data: dict[str, pd.DataFrame]) -> None:
         np.testing.assert_allclose(
             model.predict(data["test"]), model.predict(hidden), rtol=1e-9, atol=1e-9, err_msg=name
         )
+
+
+@pytest.mark.parametrize("name", list(MODELS))
+def test_saved_models_predict_the_same(
+    data: dict[str, pd.DataFrame], name: str, tmp_path: Path
+) -> None:
+    model = MODELS[name]().fit(data["train"])
+    joblib.dump(model, tmp_path / "model.joblib")
+    loaded = joblib.load(tmp_path / "model.joblib")
+    np.testing.assert_allclose(loaded.predict(data["test"]), model.predict(data["test"]))
 
 
 def test_persistence_is_the_current_delay(data: dict[str, pd.DataFrame]) -> None:

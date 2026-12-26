@@ -7,6 +7,7 @@ from collections.abc import Callable
 
 from railpredict import experiments, figures
 from railpredict.config import INTERIM, MONTHS, PROCESSED, RAW
+from railpredict.dashboard import write_dashboard
 from railpredict.download import download_all
 from railpredict.examples import build_examples
 from railpredict.stops import build_stops, connect
@@ -43,6 +44,7 @@ STEPS: dict[str, Callable[[], object]] = {
     "clusters": experiments.cluster_study,
     "test": experiments.final_test,
     "figures": figures.draw_all,
+    "dashboard": write_dashboard,
 }
 
 
