@@ -15,7 +15,7 @@ def test_final_test_refuses_a_second_run(tmp_path: Path, monkeypatch: pytest.Mon
 
 
 def test_tuning_and_validation_never_load_the_test_period(
-    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Records which periods each development step asks for."""
     requested: list[str] = []
@@ -28,6 +28,8 @@ def test_tuning_and_validation_never_load_the_test_period(
         raise Stop
 
     monkeypatch.setattr(experiments, "load", spy)
+    monkeypatch.setattr(experiments, "MODEL_DIR", tmp_path)  # never touch real results
+    monkeypatch.setattr(experiments, "REPORTS", tmp_path)
     for step in (
         experiments.tune,
         experiments.validate,
