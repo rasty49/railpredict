@@ -1,0 +1,5400 @@
+{
+ "source": "Deutsche Bahn Timetables API, CC BY 4.0, via piebro/deutsche-bahn-data",
+ "stations": [
+  "Aachen Hbf",
+  "Bielefeld Hbf",
+  "Bochum Hbf",
+  "Bonn Hbf",
+  "Bonn-Beuel",
+  "Bottrop Hbf",
+  "Dortmund Hbf",
+  "Dortmund-Hörde",
+  "Duisburg Hbf",
+  "Düren",
+  "Düsseldorf Flughafen",
+  "Düsseldorf Hbf",
+  "Düsseldorf-Benrath",
+  "Düsseldorf-Bilk",
+  "Essen Hbf",
+  "Essen-Altenessen",
+  "Essen-Steele",
+  "Gelsenkirchen Hbf",
+  "Gütersloh Hbf",
+  "Hagen Hbf",
+  "Hamm (Westf) Hbf",
+  "Herford",
+  "Herne",
+  "Iserlohn",
+  "Krefeld Hbf",
+  "Köln Hbf",
+  "Köln Messe/Deutz",
+  "Köln-Ehrenfeld",
+  "Köln-Mülheim",
+  "Leverkusen Mitte",
+  "Lippstadt",
+  "Lünen Hbf",
+  "Minden (Westf)",
+  "Mönchengladbach Hbf",
+  "Mülheim (Ruhr) Hbf",
+  "Münster (Westf) Hbf",
+  "Neuss Hbf",
+  "Oberhausen Hbf",
+  "Paderborn Hbf",
+  "Recklinghausen Hbf",
+  "Rheine",
+  "Rheydt Hbf",
+  "Siegburg/Bonn",
+  "Siegen Hbf",
+  "Soest",
+  "Solingen Hbf",
+  "Troisdorf",
+  "Unna",
+  "Wanne-Eickel Hbf",
+  "Wesel",
+  "Witten Hbf",
+  "Wuppertal Hbf",
+  "Wuppertal-Barmen",
+  "Wuppertal-Oberbarmen",
+  "Wuppertal-Vohwinkel"
+ ],
+ "horizon_buckets_min": {
+  "15": [
+   10,
+   20
+  ],
+  "30": [
+   25,
+   35
+  ],
+  "60": [
+   50,
+   70
+  ]
+ },
+ "months": {
+  "2026-03": {
+   "size": {
+    "stops_of_nrw_trips": 2396846,
+    "stops_at_nrw_stations": 624283,
+    "stations_found": 55,
+    "change_rows": 4049528
+   },
+   "q1": {
+    "cancellation_time_minus_snapshot_min": [
+     {
+      "day_berlin": "2026-02-28",
+      "n": 24893,
+      "p999": 58.9,
+      "max": 59.6
+     },
+     {
+      "day_berlin": "2026-03-01",
+      "n": 14462,
+      "p999": 57.0,
+      "max": 59.2
+     },
+     {
+      "day_berlin": "2026-03-02",
+      "n": 24716,
+      "p999": 57.8,
+      "max": 59.6
+     },
+     {
+      "day_berlin": "2026-03-03",
+      "n": 37761,
+      "p999": 58.7,
+      "max": 59.6
+     },
+     {
+      "day_berlin": "2026-03-04",
+      "n": 21248,
+      "p999": 58.5,
+      "max": 59.5
+     },
+     {
+      "day_berlin": "2026-03-05",
+      "n": 27947,
+      "p999": 58.9,
+      "max": 59.7
+     },
+     {
+      "day_berlin": "2026-03-06",
+      "n": 26637,
+      "p999": 58.3,
+      "max": 59.5
+     },
+     {
+      "day_berlin": "2026-03-07",
+      "n": 18335,
+      "p999": 58.7,
+      "max": 59.8
+     },
+     {
+      "day_berlin": "2026-03-08",
+      "n": 17751,
+      "p999": 58.7,
+      "max": 59.5
+     },
+     {
+      "day_berlin": "2026-03-09",
+      "n": 26784,
+      "p999": 58.6,
+      "max": 59.4
+     },
+     {
+      "day_berlin": "2026-03-10",
+      "n": 32250,
+      "p999": 58.1,
+      "max": 59.6
+     },
+     {
+      "day_berlin": "2026-03-11",
+      "n": 25566,
+      "p999": 59.0,
+      "max": 59.6
+     },
+     {
+      "day_berlin": "2026-03-12",
+      "n": 28187,
+      "p999": 59.0,
+      "max": 59.9
+     },
+     {
+      "day_berlin": "2026-03-13",
+      "n": 33682,
+      "p999": 58.6,
+      "max": 59.6
+     },
+     {
+      "day_berlin": "2026-03-14",
+      "n": 19880,
+      "p999": 58.7,
+      "max": 59.6
+     },
+     {
+      "day_berlin": "2026-03-15",
+      "n": 15814,
+      "p999": 58.1,
+      "max": 59.3
+     },
+     {
+      "day_berlin": "2026-03-16",
+      "n": 20433,
+      "p999": 58.9,
+      "max": 59.6
+     },
+     {
+      "day_berlin": "2026-03-17",
+      "n": 25435,
+      "p999": 58.0,
+      "max": 59.5
+     },
+     {
+      "day_berlin": "2026-03-18",
+      "n": 24563,
+      "p999": 58.4,
+      "max": 59.4
+     },
+     {
+      "day_berlin": "2026-03-19",
+      "n": 30262,
+      "p999": 58.8,
+      "max": 59.5
+     },
+     {
+      "day_berlin": "2026-03-20",
+      "n": 24225,
+      "p999": 59.1,
+      "max": 59.7
+     },
+     {
+      "day_berlin": "2026-03-21",
+      "n": 22990,
+      "p999": 57.6,
+      "max": 59.3
+     },
+     {
+      "day_berlin": "2026-03-22",
+      "n": 14877,
+      "p999": 58.6,
+      "max": 59.5
+     },
+     {
+      "day_berlin": "2026-03-23",
+      "n": 24214,
+      "p999": 58.8,
+      "max": 59.6
+     },
+     {
+      "day_berlin": "2026-03-24",
+      "n": 27255,
+      "p999": 58.5,
+      "max": 59.5
+     },
+     {
+      "day_berlin": "2026-03-25",
+      "n": 22853,
+      "p999": 58.1,
+      "max": 59.2
+     },
+     {
+      "day_berlin": "2026-03-26",
+      "n": 29640,
+      "p999": 58.7,
+      "max": 59.8
+     },
+     {
+      "day_berlin": "2026-03-27",
+      "n": 28490,
+      "p999": 58.5,
+      "max": 59.6
+     },
+     {
+      "day_berlin": "2026-03-28",
+      "n": 24547,
+      "p999": 59.0,
+      "max": 59.8
+     },
+     {
+      "day_berlin": "2026-03-29",
+      "n": 22036,
+      "p999": 118.6,
+      "max": 119.7
+     },
+     {
+      "day_berlin": "2026-03-30",
+      "n": 29592,
+      "p999": 118.6,
+      "max": 119.7
+     },
+     {
+      "day_berlin": "2026-03-31",
+      "n": 33499,
+      "p999": 117.5,
+      "max": 119.5
+     },
+     {
+      "day_berlin": "2026-04-01",
+      "n": 24140,
+      "p999": 119.2,
+      "max": 119.7
+     }
+    ],
+    "dst_night": [
+     {
+      "day": "2026-03-22",
+      "hour": 0,
+      "stops": 1830,
+      "delay_50_70": 4
+     },
+     {
+      "day": "2026-03-22",
+      "hour": 1,
+      "stops": 1264,
+      "delay_50_70": 2
+     },
+     {
+      "day": "2026-03-22",
+      "hour": 2,
+      "stops": 990,
+      "delay_50_70": 2
+     },
+     {
+      "day": "2026-03-22",
+      "hour": 3,
+      "stops": 695,
+      "delay_50_70": 2
+     },
+     {
+      "day": "2026-03-22",
+      "hour": 4,
+      "stops": 647,
+      "delay_50_70": 4
+     },
+     {
+      "day": "2026-03-29",
+      "hour": 0,
+      "stops": 121,
+      "delay_50_70": 38
+     },
+     {
+      "day": "2026-03-29",
+      "hour": 1,
+      "stops": 1159,
+      "delay_50_70": 26
+     },
+     {
+      "day": "2026-03-29",
+      "hour": 3,
+      "stops": 846,
+      "delay_50_70": 11
+     },
+     {
+      "day": "2026-03-29",
+      "hour": 4,
+      "stops": 715,
+      "delay_50_70": 5
+     }
+    ],
+    "dst_nonmonotone_trips": [
+     {
+      "day": "260327",
+      "trips": 6230,
+      "nonmonotone": 0
+     },
+     {
+      "day": "260328",
+      "trips": 5405,
+      "nonmonotone": 0
+     },
+     {
+      "day": "260329",
+      "trips": 4635,
+      "nonmonotone": 0
+     },
+     {
+      "day": "260330",
+      "trips": 6206,
+      "nonmonotone": 0
+     }
+    ]
+   },
+   "q2": {
+    "events": [
+     {
+      "kind": "arrival",
+      "events": 479902,
+      "share_with_realtime": 0.9732,
+      "rt_last_seen_after_event": 0.9976,
+      "rt_last_seen_before_event": 0.0024,
+      "all_events_observed": 0.9708
+     },
+     {
+      "kind": "departure",
+      "events": 480636,
+      "share_with_realtime": 0.9728,
+      "rt_last_seen_after_event": 0.9979,
+      "rt_last_seen_before_event": 0.0021,
+      "all_events_observed": 0.9707
+     }
+    ],
+    "lag_hours_quantiles": [
+     {
+      "kind": "arrival",
+      "p1_5_25_50_75_95_99": [
+       0.68,
+       1.6,
+       3.2,
+       4.76,
+       6.42,
+       8.27,
+       10.45
+      ]
+     },
+     {
+      "kind": "departure",
+      "p1_5_25_50_75_95_99": [
+       0.91,
+       1.83,
+       3.44,
+       5.0,
+       6.65,
+       8.5,
+       10.72
+      ]
+     }
+    ],
+    "realtime_lost_in_processed_file": [
+     {
+      "kind": "arrival",
+      "with_realtime": 467023,
+      "differs_from_last_known": 0,
+      "reset_to_plan": 0
+     },
+     {
+      "kind": "departure",
+      "with_realtime": 467565,
+      "differs_from_last_known": 0,
+      "reset_to_plan": 0
+     }
+    ],
+    "revision_between_snapshots": [
+     {
+      "kind": "arrival",
+      "phase": "a: both before",
+      "pairs": 9020,
+      "share_changed": 0.1871,
+      "share_changed_5min": 0.1091,
+      "mean_abs_change": 2.32
+     },
+     {
+      "kind": "arrival",
+      "phase": "b: before -> after",
+      "pairs": 153505,
+      "share_changed": 0.7346,
+      "share_changed_5min": 0.3046,
+      "mean_abs_change": 5.38
+     },
+     {
+      "kind": "arrival",
+      "phase": "c: both after event",
+      "pairs": 136796,
+      "share_changed": 0.0011,
+      "share_changed_5min": 0.0009,
+      "mean_abs_change": 0.03
+     },
+     {
+      "kind": "departure",
+      "phase": "a: both before",
+      "pairs": 8195,
+      "share_changed": 0.1392,
+      "share_changed_5min": 0.0865,
+      "mean_abs_change": 1.88
+     },
+     {
+      "kind": "departure",
+      "phase": "b: before -> after",
+      "pairs": 136592,
+      "share_changed": 0.7021,
+      "share_changed_5min": 0.2912,
+      "mean_abs_change": 5.12
+     },
+     {
+      "kind": "departure",
+      "phase": "c: both after event",
+      "pairs": 154790,
+      "share_changed": 0.0013,
+      "share_changed_5min": 0.001,
+      "mean_abs_change": 0.03
+     }
+    ],
+    "latency_after_event": [
+     {
+      "kind": "arrival",
+      "snapshot_minus_event_min": "a: -60..-30",
+      "n": 40570,
+      "has_value": 0.8274,
+      "equals_final": 0.1896,
+      "within_1min": 0.3692
+     },
+     {
+      "kind": "arrival",
+      "snapshot_minus_event_min": "b: -30..-10",
+      "n": 26277,
+      "has_value": 0.9608,
+      "equals_final": 0.2911,
+      "within_1min": 0.5634
+     },
+     {
+      "kind": "arrival",
+      "snapshot_minus_event_min": "c: -10..-2",
+      "n": 10268,
+      "has_value": 0.9907,
+      "equals_final": 0.4462,
+      "within_1min": 0.7765
+     },
+     {
+      "kind": "arrival",
+      "snapshot_minus_event_min": "d: -2..0",
+      "n": 2558,
+      "has_value": 0.9961,
+      "equals_final": 0.7287,
+      "within_1min": 0.9308
+     },
+     {
+      "kind": "arrival",
+      "snapshot_minus_event_min": "e: 0..1",
+      "n": 1202,
+      "has_value": 1.0,
+      "equals_final": 0.9917,
+      "within_1min": 0.9992
+     },
+     {
+      "kind": "arrival",
+      "snapshot_minus_event_min": "f: 1..2",
+      "n": 1253,
+      "has_value": 0.9984,
+      "equals_final": 0.9944,
+      "within_1min": 0.9968
+     },
+     {
+      "kind": "arrival",
+      "snapshot_minus_event_min": "g: 2..5",
+      "n": 3740,
+      "has_value": 0.9997,
+      "equals_final": 0.9965,
+      "within_1min": 0.9979
+     },
+     {
+      "kind": "arrival",
+      "snapshot_minus_event_min": "h: 5..10",
+      "n": 6203,
+      "has_value": 1.0,
+      "equals_final": 0.9984,
+      "within_1min": 0.999
+     },
+     {
+      "kind": "arrival",
+      "snapshot_minus_event_min": "i: 10..30",
+      "n": 23594,
+      "has_value": 1.0,
+      "equals_final": 0.9992,
+      "within_1min": 0.9995
+     },
+     {
+      "kind": "arrival",
+      "snapshot_minus_event_min": "j: 30..60",
+      "n": 32204,
+      "has_value": 1.0,
+      "equals_final": 0.9998,
+      "within_1min": 0.9998
+     },
+     {
+      "kind": "departure",
+      "snapshot_minus_event_min": "a: -60..-30",
+      "n": 41357,
+      "has_value": 0.7015,
+      "equals_final": 0.1854,
+      "within_1min": 0.3233
+     },
+     {
+      "kind": "departure",
+      "snapshot_minus_event_min": "b: -30..-10",
+      "n": 27212,
+      "has_value": 0.9092,
+      "equals_final": 0.3123,
+      "within_1min": 0.5469
+     },
+     {
+      "kind": "departure",
+      "snapshot_minus_event_min": "c: -10..-2",
+      "n": 10511,
+      "has_value": 0.9403,
+      "equals_final": 0.4141,
+      "within_1min": 0.7169
+     },
+     {
+      "kind": "departure",
+      "snapshot_minus_event_min": "d: -2..0",
+      "n": 2568,
+      "has_value": 0.9513,
+      "equals_final": 0.5019,
+      "within_1min": 0.8135
+     },
+     {
+      "kind": "departure",
+      "snapshot_minus_event_min": "e: 0..1",
+      "n": 1299,
+      "has_value": 0.97,
+      "equals_final": 0.7236,
+      "within_1min": 0.9038
+     },
+     {
+      "kind": "departure",
+      "snapshot_minus_event_min": "f: 1..2",
+      "n": 1273,
+      "has_value": 0.9969,
+      "equals_final": 0.9654,
+      "within_1min": 0.9929
+     },
+     {
+      "kind": "departure",
+      "snapshot_minus_event_min": "g: 2..5",
+      "n": 3899,
+      "has_value": 0.9977,
+      "equals_final": 0.9926,
+      "within_1min": 0.9959
+     },
+     {
+      "kind": "departure",
+      "snapshot_minus_event_min": "h: 5..10",
+      "n": 6382,
+      "has_value": 0.9991,
+      "equals_final": 0.9972,
+      "within_1min": 0.9984
+     },
+     {
+      "kind": "departure",
+      "snapshot_minus_event_min": "i: 10..30",
+      "n": 24877,
+      "has_value": 0.9995,
+      "equals_final": 0.9985,
+      "within_1min": 0.9988
+     },
+     {
+      "kind": "departure",
+      "snapshot_minus_event_min": "j: 30..60",
+      "n": 34320,
+      "has_value": 0.9998,
+      "equals_final": 0.9996,
+      "within_1min": 0.9997
+     }
+    ],
+    "departure_known_2_to_10min_later_by_type": [
+     {
+      "train_type": "S",
+      "n": 3269,
+      "has_value": 1.0,
+      "equals_final": 0.9985,
+      "within_1min": 0.9994
+     },
+     {
+      "train_type": "NX",
+      "n": 1704,
+      "has_value": 1.0,
+      "equals_final": 0.9971,
+      "within_1min": 0.9994
+     },
+     {
+      "train_type": "RE",
+      "n": 1165,
+      "has_value": 1.0,
+      "equals_final": 0.9983,
+      "within_1min": 0.9983
+     },
+     {
+      "train_type": "RB",
+      "n": 984,
+      "has_value": 1.0,
+      "equals_final": 0.9959,
+      "within_1min": 0.997
+     },
+     {
+      "train_type": "ERB",
+      "n": 981,
+      "has_value": 0.9969,
+      "equals_final": 0.9969,
+      "within_1min": 0.9969
+     },
+     {
+      "train_type": "ICE",
+      "n": 689,
+      "has_value": 1.0,
+      "equals_final": 0.9956,
+      "within_1min": 0.9985
+     },
+     {
+      "train_type": "VIA",
+      "n": 479,
+      "has_value": 0.9958,
+      "equals_final": 0.9875,
+      "within_1min": 0.9958
+     },
+     {
+      "train_type": "RRB",
+      "n": 188,
+      "has_value": 0.9734,
+      "equals_final": 0.9628,
+      "within_1min": 0.9734
+     },
+     {
+      "train_type": "IC",
+      "n": 166,
+      "has_value": 1.0,
+      "equals_final": 0.994,
+      "within_1min": 1.0
+     },
+     {
+      "train_type": "R",
+      "n": 144,
+      "has_value": 1.0,
+      "equals_final": 1.0,
+      "within_1min": 1.0
+     },
+     {
+      "train_type": "Bus",
+      "n": 100,
+      "has_value": 1.0,
+      "equals_final": 0.95,
+      "within_1min": 0.99
+     }
+    ],
+    "departure_known_2_to_10min_later_minor_stations": {
+     "n": 34593,
+     "has_value": 0.9997,
+     "equals_final": 0.9767,
+     "within_1min": 0.993
+    }
+   },
+   "q3": {
+    "all": {
+     "trips": 168338,
+     "ride_ids": 14721,
+     "median_stops": 11.0,
+     "two_or_more_stops": 0.9688,
+     "duplicate_index": 0.0,
+     "several_train_numbers": 0.0,
+     "starts_at_index_1": 0.9338,
+     "no_internal_gap": 0.9491,
+     "planned_times_out_of_order": 0.0,
+     "actual_times_out_of_order": 0.01041,
+     "crosses_midnight": 0.0291,
+     "id_stamp_equals_first_departure": 0.99905
+    },
+    "by_type": [
+     {
+      "train_type": "S",
+      "trips": 33929,
+      "ride_ids": 2890,
+      "median_stops": 18.0,
+      "two_or_more_stops": 0.9733,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 0.9866,
+      "no_internal_gap": 0.9999,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.01966,
+      "crosses_midnight": 0.0236,
+      "id_stamp_equals_first_departure": 0.99991
+     },
+     {
+      "train_type": "RB",
+      "trips": 24166,
+      "ride_ids": 1456,
+      "median_stops": 10.0,
+      "two_or_more_stops": 1.0,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 0.867,
+      "no_internal_gap": 0.8977,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.00592,
+      "crosses_midnight": 0.0221,
+      "id_stamp_equals_first_departure": 0.99436
+     },
+     {
+      "train_type": "Bus",
+      "trips": 17943,
+      "ride_ids": 4558,
+      "median_stops": 4.0,
+      "two_or_more_stops": 0.9814,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 0.9522,
+      "no_internal_gap": 0.8335,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.00295,
+      "crosses_midnight": 0.0714,
+      "id_stamp_equals_first_departure": 1.0
+     },
+     {
+      "train_type": "ERB",
+      "trips": 16429,
+      "ride_ids": 873,
+      "median_stops": 11.0,
+      "two_or_more_stops": 1.0,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 0.9142,
+      "no_internal_gap": 0.9999,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.0045,
+      "crosses_midnight": 0.0117,
+      "id_stamp_equals_first_departure": 1.0
+     },
+     {
+      "train_type": "RE",
+      "trips": 12984,
+      "ride_ids": 812,
+      "median_stops": 11.0,
+      "two_or_more_stops": 1.0,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 0.9474,
+      "no_internal_gap": 0.9999,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.00793,
+      "crosses_midnight": 0.0165,
+      "id_stamp_equals_first_departure": 1.0
+     },
+     {
+      "train_type": "VIA",
+      "trips": 10973,
+      "ride_ids": 602,
+      "median_stops": 7.0,
+      "two_or_more_stops": 0.9999,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 1.0,
+      "no_internal_gap": 0.9999,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.00292,
+      "crosses_midnight": 0.0169,
+      "id_stamp_equals_first_departure": 0.99982
+     },
+     {
+      "train_type": "RRB",
+      "trips": 10357,
+      "ride_ids": 692,
+      "median_stops": 8.0,
+      "two_or_more_stops": 1.0,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 0.9986,
+      "no_internal_gap": 0.9975,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.00599,
+      "crosses_midnight": 0.0096,
+      "id_stamp_equals_first_departure": 1.0
+     },
+     {
+      "train_type": "NX",
+      "trips": 9991,
+      "ride_ids": 666,
+      "median_stops": 13.0,
+      "two_or_more_stops": 0.9999,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 0.9997,
+      "no_internal_gap": 0.9998,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.02772,
+      "crosses_midnight": 0.0381,
+      "id_stamp_equals_first_departure": 1.0
+     },
+     {
+      "train_type": "ICE",
+      "trips": 6616,
+      "ride_ids": 516,
+      "median_stops": 11.0,
+      "two_or_more_stops": 1.0,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 0.8612,
+      "no_internal_gap": 0.9998,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.01511,
+      "crosses_midnight": 0.0757,
+      "id_stamp_equals_first_departure": 1.0
+     },
+     {
+      "train_type": "NWB",
+      "trips": 4576,
+      "ride_ids": 287,
+      "median_stops": 13.0,
+      "two_or_more_stops": 0.9996,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 0.9993,
+      "no_internal_gap": 0.7764,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.00306,
+      "crosses_midnight": 0.0162,
+      "id_stamp_equals_first_departure": 1.0
+     },
+     {
+      "train_type": "HLB",
+      "trips": 4235,
+      "ride_ids": 221,
+      "median_stops": 10.0,
+      "two_or_more_stops": 0.9995,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 0.9998,
+      "no_internal_gap": 0.9991,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.0307,
+      "crosses_midnight": 0.022,
+      "id_stamp_equals_first_departure": 1.0
+     },
+     {
+      "train_type": "RTB",
+      "trips": 4080,
+      "ride_ids": 176,
+      "median_stops": 1.0,
+      "two_or_more_stops": 0.2292,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 0.6152,
+      "no_internal_gap": 0.7708,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.0,
+      "crosses_midnight": 0.0017,
+      "id_stamp_equals_first_departure": 1.0
+     },
+     {
+      "train_type": "R",
+      "trips": 2665,
+      "ride_ids": 293,
+      "median_stops": 10.0,
+      "two_or_more_stops": 0.6829,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 0.4041,
+      "no_internal_gap": 0.5854,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.0045,
+      "crosses_midnight": 0.0045,
+      "id_stamp_equals_first_departure": 1.0
+     },
+     {
+      "train_type": "WFB",
+      "trips": 2414,
+      "ride_ids": 149,
+      "median_stops": 16.0,
+      "two_or_more_stops": 1.0,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 1.0,
+      "no_internal_gap": 0.9996,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.00497,
+      "crosses_midnight": 0.058,
+      "id_stamp_equals_first_departure": 1.0
+     },
+     {
+      "train_type": "SBH",
+      "trips": 2076,
+      "ride_ids": 90,
+      "median_stops": 13.0,
+      "two_or_more_stops": 1.0,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 1.0,
+      "no_internal_gap": 1.0,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.01301,
+      "crosses_midnight": 0.0342,
+      "id_stamp_equals_first_departure": 1.0
+     }
+    ],
+    "service_date_key": {
+     "trips": 168338,
+     "distinct_ride_plus_date": 168331
+    },
+    "id_format": {
+     "ids": 2396846,
+     "distinct_ids": 2396846,
+     "matches_pattern": 1.0
+    },
+    "impossible_delays": {
+     "stops": 2396846,
+     "abs_over_720": 49,
+     "below_minus_10": 240,
+     "min": -114,
+     "max": 1430
+    }
+   },
+   "q5": {
+    "A_snapshot_origin": [
+     {
+      "horizon": "15",
+      "n": 13401,
+      "usable": 12494,
+      "days": 31,
+      "distinct_local_hours": 9,
+      "db_forecast_mae": 2.93
+     },
+     {
+      "horizon": "30",
+      "n": 14321,
+      "usable": 12683,
+      "days": 31,
+      "distinct_local_hours": 9,
+      "db_forecast_mae": 3.74
+     },
+     {
+      "horizon": "60",
+      "n": 29106,
+      "usable": 18756,
+      "days": 32,
+      "distinct_local_hours": 8,
+      "db_forecast_mae": 5.05
+     }
+    ],
+    "B_upstream_departure_origin": [
+     {
+      "horizon": "15",
+      "all_pairs": 862915,
+      "targets": 429081,
+      "trips": 139738,
+      "usable": 396215,
+      "usable_in_rule": 384100,
+      "in_rule_usable_share": 0.9996,
+      "cancelled_after_origin": 0.008,
+      "planned_arrival_already_past": 0.0925,
+      "persistence_mae": 1.72,
+      "delay_moves_3min_or_more": 0.1871
+     },
+     {
+      "horizon": "30",
+      "all_pairs": 655182,
+      "targets": 337981,
+      "trips": 116770,
+      "usable": 308708,
+      "usable_in_rule": 299520,
+      "in_rule_usable_share": 0.9996,
+      "cancelled_after_origin": 0.0172,
+      "planned_arrival_already_past": 0.0245,
+      "persistence_mae": 2.75,
+      "delay_moves_3min_or_more": 0.3341
+     },
+     {
+      "horizon": "60",
+      "all_pairs": 674215,
+      "targets": 227543,
+      "trips": 73373,
+      "usable": 205861,
+      "usable_in_rule": 199274,
+      "in_rule_usable_share": 0.9996,
+      "cancelled_after_origin": 0.0304,
+      "planned_arrival_already_past": 0.0035,
+      "persistence_mae": 4.45,
+      "delay_moves_3min_or_more": 0.482
+     }
+    ],
+    "B_by_type": [
+     {
+      "horizon": "15",
+      "train_type": "S",
+      "targets": 136471,
+      "trips": 33419,
+      "usable": 127187,
+      "usable_in_rule": 124314,
+      "in_rule_usable_share": 0.9998,
+      "cancelled_after_origin": 0.0082,
+      "planned_arrival_already_past": 0.0585,
+      "persistence_mae": 1.6,
+      "delay_moves_3min_or_more": 0.1645
+     },
+     {
+      "horizon": "15",
+      "train_type": "NX",
+      "targets": 73099,
+      "trips": 10997,
+      "usable": 67654,
+      "usable_in_rule": 65805,
+      "in_rule_usable_share": 0.9998,
+      "cancelled_after_origin": 0.0101,
+      "planned_arrival_already_past": 0.1575,
+      "persistence_mae": 1.92,
+      "delay_moves_3min_or_more": 0.2105
+     },
+     {
+      "horizon": "15",
+      "train_type": "RB",
+      "targets": 44538,
+      "trips": 19929,
+      "usable": 42617,
+      "usable_in_rule": 41489,
+      "in_rule_usable_share": 0.9999,
+      "cancelled_after_origin": 0.0121,
+      "planned_arrival_already_past": 0.0368,
+      "persistence_mae": 1.48,
+      "delay_moves_3min_or_more": 0.1638
+     },
+     {
+      "horizon": "15",
+      "train_type": "RE",
+      "targets": 43403,
+      "trips": 11369,
+      "usable": 41184,
+      "usable_in_rule": 40132,
+      "in_rule_usable_share": 0.9996,
+      "cancelled_after_origin": 0.0086,
+      "planned_arrival_already_past": 0.09,
+      "persistence_mae": 1.9,
+      "delay_moves_3min_or_more": 0.2262
+     },
+     {
+      "horizon": "15",
+      "train_type": "ERB",
+      "targets": 41559,
+      "trips": 16204,
+      "usable": 40236,
+      "usable_in_rule": 39328,
+      "in_rule_usable_share": 0.9994,
+      "cancelled_after_origin": 0.0035,
+      "planned_arrival_already_past": 0.0705,
+      "persistence_mae": 1.52,
+      "delay_moves_3min_or_more": 0.1518
+     },
+     {
+      "horizon": "15",
+      "train_type": "VIA",
+      "targets": 22086,
+      "trips": 10210,
+      "usable": 21517,
+      "usable_in_rule": 21094,
+      "in_rule_usable_share": 0.9991,
+      "cancelled_after_origin": 0.0037,
+      "planned_arrival_already_past": 0.0498,
+      "persistence_mae": 1.89,
+      "delay_moves_3min_or_more": 0.2274
+     },
+     {
+      "horizon": "15",
+      "train_type": "ICE",
+      "targets": 19721,
+      "trips": 5811,
+      "usable": 18367,
+      "usable_in_rule": 18051,
+      "in_rule_usable_share": 0.9997,
+      "cancelled_after_origin": 0.0089,
+      "planned_arrival_already_past": 0.2611,
+      "persistence_mae": 1.85,
+      "delay_moves_3min_or_more": 0.1946
+     },
+     {
+      "horizon": "15",
+      "train_type": "Bus",
+      "targets": 11786,
+      "trips": 9329,
+      "usable": 2741,
+      "usable_in_rule": 0,
+      "in_rule_usable_share": null,
+      "cancelled_after_origin": 0.0047,
+      "planned_arrival_already_past": 0.0347,
+      "persistence_mae": 2.24,
+      "delay_moves_3min_or_more": 0.3809
+     },
+     {
+      "horizon": "15",
+      "train_type": "RRB",
+      "targets": 9900,
+      "trips": 7105,
+      "usable": 9155,
+      "usable_in_rule": 8931,
+      "in_rule_usable_share": 0.9972,
+      "cancelled_after_origin": 0.009,
+      "planned_arrival_already_past": 0.1077,
+      "persistence_mae": 2.16,
+      "delay_moves_3min_or_more": 0.2346
+     },
+     {
+      "horizon": "15",
+      "train_type": "IC",
+      "targets": 5114,
+      "trips": 1382,
+      "usable": 4751,
+      "usable_in_rule": 4690,
+      "in_rule_usable_share": 0.9996,
+      "cancelled_after_origin": 0.0079,
+      "planned_arrival_already_past": 0.2572,
+      "persistence_mae": 2.1,
+      "delay_moves_3min_or_more": 0.2362
+     },
+     {
+      "horizon": "15",
+      "train_type": "WFB",
+      "targets": 3968,
+      "trips": 2468,
+      "usable": 3890,
+      "usable_in_rule": 3787,
+      "in_rule_usable_share": 0.9997,
+      "cancelled_after_origin": 0.0008,
+      "planned_arrival_already_past": 0.0923,
+      "persistence_mae": 1.84,
+      "delay_moves_3min_or_more": 0.2391
+     },
+     {
+      "horizon": "15",
+      "train_type": "R",
+      "targets": 3687,
+      "trips": 1850,
+      "usable": 3633,
+      "usable_in_rule": 3569,
+      "in_rule_usable_share": 0.9994,
+      "cancelled_after_origin": 0.0011,
+      "planned_arrival_already_past": 0.0173,
+      "persistence_mae": 1.18,
+      "delay_moves_3min_or_more": 0.0972
+     },
+     {
+      "horizon": "30",
+      "train_type": "S",
+      "targets": 105167,
+      "trips": 30175,
+      "usable": 96775,
+      "usable_in_rule": 94592,
+      "in_rule_usable_share": 0.9998,
+      "cancelled_after_origin": 0.0178,
+      "planned_arrival_already_past": 0.0106,
+      "persistence_mae": 2.45,
+      "delay_moves_3min_or_more": 0.298
+     },
+     {
+      "horizon": "30",
+      "train_type": "NX",
+      "targets": 64526,
+      "trips": 10528,
+      "usable": 58892,
+      "usable_in_rule": 57286,
+      "in_rule_usable_share": 0.9998,
+      "cancelled_after_origin": 0.0258,
+      "planned_arrival_already_past": 0.043,
+      "persistence_mae": 3.22,
+      "delay_moves_3min_or_more": 0.3822
+     },
+     {
+      "horizon": "30",
+      "train_type": "RE",
+      "targets": 36705,
+      "trips": 9842,
+      "usable": 34702,
+      "usable_in_rule": 33883,
+      "in_rule_usable_share": 0.9998,
+      "cancelled_after_origin": 0.0174,
+      "planned_arrival_already_past": 0.0204,
+      "persistence_mae": 2.87,
+      "delay_moves_3min_or_more": 0.352
+     },
+     {
+      "horizon": "30",
+      "train_type": "ERB",
+      "targets": 33505,
+      "trips": 15276,
+      "usable": 32218,
+      "usable_in_rule": 31487,
+      "in_rule_usable_share": 0.999,
+      "cancelled_after_origin": 0.0086,
+      "planned_arrival_already_past": 0.0155,
+      "persistence_mae": 2.65,
+      "delay_moves_3min_or_more": 0.3019
+     },
+     {
+      "horizon": "30",
+      "train_type": "RB",
+      "targets": 33123,
+      "trips": 14054,
+      "usable": 31463,
+      "usable_in_rule": 30601,
+      "in_rule_usable_share": 0.9999,
+      "cancelled_after_origin": 0.0203,
+      "planned_arrival_already_past": 0.0075,
+      "persistence_mae": 2.36,
+      "delay_moves_3min_or_more": 0.2985
+     },
+     {
+      "horizon": "30",
+      "train_type": "ICE",
+      "targets": 16231,
+      "trips": 5767,
+      "usable": 15093,
+      "usable_in_rule": 14793,
+      "in_rule_usable_share": 0.9997,
+      "cancelled_after_origin": 0.0127,
+      "planned_arrival_already_past": 0.0904,
+      "persistence_mae": 3.43,
+      "delay_moves_3min_or_more": 0.4293
+     },
+     {
+      "horizon": "30",
+      "train_type": "VIA",
+      "targets": 10873,
+      "trips": 5761,
+      "usable": 10560,
+      "usable_in_rule": 10327,
+      "in_rule_usable_share": 0.9996,
+      "cancelled_after_origin": 0.0128,
+      "planned_arrival_already_past": 0.0098,
+      "persistence_mae": 2.87,
+      "delay_moves_3min_or_more": 0.3784
+     },
+     {
+      "horizon": "30",
+      "train_type": "Bus",
+      "targets": 9324,
+      "trips": 7413,
+      "usable": 1848,
+      "usable_in_rule": 0,
+      "in_rule_usable_share": null,
+      "cancelled_after_origin": 0.0028,
+      "planned_arrival_already_past": 0.0184,
+      "persistence_mae": 2.9,
+      "delay_moves_3min_or_more": 0.3344
+     },
+     {
+      "horizon": "30",
+      "train_type": "RRB",
+      "targets": 6009,
+      "trips": 4172,
+      "usable": 5495,
+      "usable_in_rule": 5372,
+      "in_rule_usable_share": 0.998,
+      "cancelled_after_origin": 0.0238,
+      "planned_arrival_already_past": 0.0166,
+      "persistence_mae": 3.1,
+      "delay_moves_3min_or_more": 0.347
+     },
+     {
+      "horizon": "30",
+      "train_type": "IC",
+      "targets": 4783,
+      "trips": 1447,
+      "usable": 4420,
+      "usable_in_rule": 4369,
+      "in_rule_usable_share": 0.9995,
+      "cancelled_after_origin": 0.01,
+      "planned_arrival_already_past": 0.1032,
+      "persistence_mae": 3.33,
+      "delay_moves_3min_or_more": 0.4176
+     },
+     {
+      "horizon": "30",
+      "train_type": "WFB",
+      "targets": 3658,
+      "trips": 2401,
+      "usable": 3580,
+      "usable_in_rule": 3492,
+      "in_rule_usable_share": 0.9997,
+      "cancelled_after_origin": 0.0014,
+      "planned_arrival_already_past": 0.0344,
+      "persistence_mae": 2.47,
+      "delay_moves_3min_or_more": 0.3385
+     },
+     {
+      "horizon": "30",
+      "train_type": "NWB",
+      "targets": 3085,
+      "trips": 3085,
+      "usable": 3029,
+      "usable_in_rule": 2953,
+      "in_rule_usable_share": 1.0,
+      "cancelled_after_origin": 0.0036,
+      "planned_arrival_already_past": 0.0099,
+      "persistence_mae": 2.28,
+      "delay_moves_3min_or_more": 0.2994
+     },
+     {
+      "horizon": "60",
+      "train_type": "S",
+      "targets": 54914,
+      "trips": 17784,
+      "usable": 49422,
+      "usable_in_rule": 48229,
+      "in_rule_usable_share": 0.9997,
+      "cancelled_after_origin": 0.0359,
+      "planned_arrival_already_past": 0.0005,
+      "persistence_mae": 3.61,
+      "delay_moves_3min_or_more": 0.4249
+     },
+     {
+      "horizon": "60",
+      "train_type": "NX",
+      "targets": 52638,
+      "trips": 7291,
+      "usable": 47193,
+      "usable_in_rule": 45831,
+      "in_rule_usable_share": 0.9998,
+      "cancelled_after_origin": 0.0449,
+      "planned_arrival_already_past": 0.0038,
+      "persistence_mae": 5.35,
+      "delay_moves_3min_or_more": 0.5304
+     },
+     {
+      "horizon": "60",
+      "train_type": "RE",
+      "targets": 27952,
+      "trips": 7380,
+      "usable": 26167,
+      "usable_in_rule": 25566,
+      "in_rule_usable_share": 0.9998,
+      "cancelled_after_origin": 0.0255,
+      "planned_arrival_already_past": 0.0008,
+      "persistence_mae": 4.26,
+      "delay_moves_3min_or_more": 0.4802
+     },
+     {
+      "horizon": "60",
+      "train_type": "ERB",
+      "targets": 20988,
+      "trips": 9522,
+      "usable": 19801,
+      "usable_in_rule": 19440,
+      "in_rule_usable_share": 0.9988,
+      "cancelled_after_origin": 0.0173,
+      "planned_arrival_already_past": 0.002,
+      "persistence_mae": 4.35,
+      "delay_moves_3min_or_more": 0.4592
+     },
+     {
+      "horizon": "60",
+      "train_type": "ICE",
+      "targets": 19708,
+      "trips": 5799,
+      "usable": 18197,
+      "usable_in_rule": 17865,
+      "in_rule_usable_share": 0.9996,
+      "cancelled_after_origin": 0.0165,
+      "planned_arrival_already_past": 0.0163,
+      "persistence_mae": 5.41,
+      "delay_moves_3min_or_more": 0.5734
+     },
+     {
+      "horizon": "60",
+      "train_type": "RB",
+      "targets": 17880,
+      "trips": 7435,
+      "usable": 16525,
+      "usable_in_rule": 16042,
+      "in_rule_usable_share": 0.9999,
+      "cancelled_after_origin": 0.0399,
+      "planned_arrival_already_past": 0.0004,
+      "persistence_mae": 3.52,
+      "delay_moves_3min_or_more": 0.4056
+     },
+     {
+      "horizon": "60",
+      "train_type": "VIA",
+      "targets": 6851,
+      "trips": 3382,
+      "usable": 6636,
+      "usable_in_rule": 6491,
+      "in_rule_usable_share": 0.9998,
+      "cancelled_after_origin": 0.0125,
+      "planned_arrival_already_past": 0.0,
+      "persistence_mae": 4.32,
+      "delay_moves_3min_or_more": 0.5062
+     },
+     {
+      "horizon": "60",
+      "train_type": "IC",
+      "targets": 5961,
+      "trips": 1406,
+      "usable": 5501,
+      "usable_in_rule": 5447,
+      "in_rule_usable_share": 0.9994,
+      "cancelled_after_origin": 0.0172,
+      "planned_arrival_already_past": 0.0145,
+      "persistence_mae": 5.59,
+      "delay_moves_3min_or_more": 0.5708
+     },
+     {
+      "horizon": "60",
+      "train_type": "Bus",
+      "targets": 5309,
+      "trips": 3828,
+      "usable": 1711,
+      "usable_in_rule": 0,
+      "in_rule_usable_share": null,
+      "cancelled_after_origin": 0.0013,
+      "planned_arrival_already_past": 0.0053,
+      "persistence_mae": 2.92,
+      "delay_moves_3min_or_more": 0.329
+     },
+     {
+      "horizon": "60",
+      "train_type": "RRB",
+      "targets": 2816,
+      "trips": 1426,
+      "usable": 2550,
+      "usable_in_rule": 2490,
+      "in_rule_usable_share": 0.9996,
+      "cancelled_after_origin": 0.0549,
+      "planned_arrival_already_past": 0.0004,
+      "persistence_mae": 6.11,
+      "delay_moves_3min_or_more": 0.5886
+     },
+     {
+      "horizon": "60",
+      "train_type": "WFB",
+      "targets": 2699,
+      "trips": 1487,
+      "usable": 2631,
+      "usable_in_rule": 2573,
+      "in_rule_usable_share": 0.9996,
+      "cancelled_after_origin": 0.0071,
+      "planned_arrival_already_past": 0.0019,
+      "persistence_mae": 3.6,
+      "delay_moves_3min_or_more": 0.4268
+     },
+     {
+      "horizon": "60",
+      "train_type": "NWB",
+      "targets": 2513,
+      "trips": 2513,
+      "usable": 2459,
+      "usable_in_rule": 2395,
+      "in_rule_usable_share": 1.0,
+      "cancelled_after_origin": 0.0036,
+      "planned_arrival_already_past": 0.0004,
+      "persistence_mae": 3.86,
+      "delay_moves_3min_or_more": 0.4591
+     }
+    ]
+   },
+   "q6": {
+    "inclusion_rule": {
+     "rail_arrivals": 462379,
+     "observed_without_rule": 0.9961,
+     "kept": 0.9731,
+     "kept_observed": 0.9991,
+     "kept_forecast_only": 0.0002,
+     "kept_no_realtime": 0.0007,
+     "dropped_observed": 0.8876
+    },
+    "retention_by_age": [
+     {
+      "stop": "terminus",
+      "age_h": 5,
+      "n": 1023,
+      "still_in_feed": 1.0
+     },
+     {
+      "stop": "terminus",
+      "age_h": 6,
+      "n": 11416,
+      "still_in_feed": 0.9468
+     },
+     {
+      "stop": "terminus",
+      "age_h": 7,
+      "n": 15988,
+      "still_in_feed": 0.247
+     },
+     {
+      "stop": "terminus",
+      "age_h": 8,
+      "n": 14974,
+      "still_in_feed": 0.0047
+     },
+     {
+      "stop": "terminus",
+      "age_h": 9,
+      "n": 3990,
+      "still_in_feed": 0.0013
+     },
+     {
+      "stop": "terminus",
+      "age_h": 11,
+      "n": 834,
+      "still_in_feed": 0.0012
+     },
+     {
+      "stop": "terminus",
+      "age_h": 12,
+      "n": 11161,
+      "still_in_feed": 0.0012
+     },
+     {
+      "stop": "terminus",
+      "age_h": 13,
+      "n": 16146,
+      "still_in_feed": 0.0005
+     },
+     {
+      "stop": "through",
+      "age_h": 4,
+      "n": 3,
+      "still_in_feed": 1.0
+     },
+     {
+      "stop": "through",
+      "age_h": 5,
+      "n": 4551,
+      "still_in_feed": 1.0
+     },
+     {
+      "stop": "through",
+      "age_h": 6,
+      "n": 45950,
+      "still_in_feed": 0.9959
+     },
+     {
+      "stop": "through",
+      "age_h": 7,
+      "n": 60869,
+      "still_in_feed": 0.7937
+     },
+     {
+      "stop": "through",
+      "age_h": 8,
+      "n": 59136,
+      "still_in_feed": 0.3277
+     },
+     {
+      "stop": "through",
+      "age_h": 9,
+      "n": 14304,
+      "still_in_feed": 0.1058
+     },
+     {
+      "stop": "through",
+      "age_h": 11,
+      "n": 4039,
+      "still_in_feed": 0.0438
+     },
+     {
+      "stop": "through",
+      "age_h": 12,
+      "n": 42904,
+      "still_in_feed": 0.0168
+     },
+     {
+      "stop": "through",
+      "age_h": 13,
+      "n": 62703,
+      "still_in_feed": 0.0067
+     }
+    ],
+    "retention_by_status_7_to_10h": [
+     {
+      "stop": "terminus",
+      "status": "cancelled",
+      "n": 1653,
+      "still_in_feed": 0.1591
+     },
+     {
+      "stop": "terminus",
+      "status": "delay 6-29",
+      "n": 8618,
+      "still_in_feed": 0.1474
+     },
+     {
+      "stop": "terminus",
+      "status": "delay <6",
+      "n": 23859,
+      "still_in_feed": 0.0929
+     },
+     {
+      "stop": "terminus",
+      "status": "delay >=30",
+      "n": 822,
+      "still_in_feed": 0.3358
+     },
+     {
+      "stop": "through",
+      "status": "cancelled",
+      "n": 6416,
+      "still_in_feed": 0.5408
+     },
+     {
+      "stop": "through",
+      "status": "delay 6-29",
+      "n": 34477,
+      "still_in_feed": 0.5705
+     },
+     {
+      "stop": "through",
+      "status": "delay <6",
+      "n": 89157,
+      "still_in_feed": 0.482
+     },
+     {
+      "stop": "through",
+      "status": "delay >=30",
+      "n": 4259,
+      "still_in_feed": 0.7246
+     }
+    ],
+    "by_gap": [
+     {
+      "event": "arrival, terminus",
+      "next_poll_after": "a: 0-2h",
+      "events": 32924,
+      "no_realtime": 0.0638,
+      "only_forecast": 0.0005,
+      "observed": 0.9358,
+      "mean_delay_processed": 4.91,
+      "share_6min_processed": 0.2632,
+      "mean_delay_observed": 5.23,
+      "share_6min_observed": 0.2808,
+      "share_30min_observed": 0.0273
+     },
+     {
+      "event": "arrival, terminus",
+      "next_poll_after": "b: 2-4h",
+      "events": 34596,
+      "no_realtime": 0.0715,
+      "only_forecast": 0.0,
+      "observed": 0.9285,
+      "mean_delay_processed": 4.72,
+      "share_6min_processed": 0.2541,
+      "mean_delay_observed": 5.08,
+      "share_6min_observed": 0.2737,
+      "share_30min_observed": 0.0254
+     },
+     {
+      "event": "arrival, terminus",
+      "next_poll_after": "c: 4-6h",
+      "events": 31492,
+      "no_realtime": 0.0853,
+      "only_forecast": 0.0,
+      "observed": 0.9147,
+      "mean_delay_processed": 4.54,
+      "share_6min_processed": 0.2411,
+      "mean_delay_observed": 4.97,
+      "share_6min_observed": 0.2635,
+      "share_30min_observed": 0.0264
+     },
+     {
+      "event": "arrival, terminus",
+      "next_poll_after": "d: 6-7h",
+      "events": 3276,
+      "no_realtime": 0.1026,
+      "only_forecast": 0.0,
+      "observed": 0.8974,
+      "mean_delay_processed": 5.06,
+      "share_6min_processed": 0.2509,
+      "mean_delay_observed": 5.64,
+      "share_6min_observed": 0.2796,
+      "share_30min_observed": 0.0316
+     },
+     {
+      "event": "arrival, terminus",
+      "next_poll_after": "g: >10h",
+      "events": 281,
+      "no_realtime": 0.2562,
+      "only_forecast": 0.7438,
+      "observed": 0.0,
+      "mean_delay_processed": 1.73,
+      "share_6min_processed": 0.1103,
+      "mean_delay_observed": null,
+      "share_6min_observed": null,
+      "share_30min_observed": null
+     },
+     {
+      "event": "arrival, through",
+      "next_poll_after": "a: 0-2h",
+      "events": 122725,
+      "no_realtime": 0.0101,
+      "only_forecast": 0.0006,
+      "observed": 0.9893,
+      "mean_delay_processed": 5.74,
+      "share_6min_processed": 0.2954,
+      "mean_delay_observed": 5.79,
+      "share_6min_observed": 0.2982,
+      "share_30min_observed": 0.0325
+     },
+     {
+      "event": "arrival, through",
+      "next_poll_after": "b: 2-4h",
+      "events": 128146,
+      "no_realtime": 0.0106,
+      "only_forecast": 0.0,
+      "observed": 0.9894,
+      "mean_delay_processed": 5.86,
+      "share_6min_processed": 0.2909,
+      "mean_delay_observed": 5.92,
+      "share_6min_observed": 0.2941,
+      "share_30min_observed": 0.036
+     },
+     {
+      "event": "arrival, through",
+      "next_poll_after": "c: 4-6h",
+      "events": 116599,
+      "no_realtime": 0.0166,
+      "only_forecast": 0.0,
+      "observed": 0.9834,
+      "mean_delay_processed": 5.56,
+      "share_6min_processed": 0.2795,
+      "mean_delay_observed": 5.65,
+      "share_6min_observed": 0.2842,
+      "share_30min_observed": 0.0326
+     },
+     {
+      "event": "arrival, through",
+      "next_poll_after": "d: 6-7h",
+      "events": 8713,
+      "no_realtime": 0.0449,
+      "only_forecast": 0.0,
+      "observed": 0.9551,
+      "mean_delay_processed": 5.35,
+      "share_6min_processed": 0.265,
+      "mean_delay_observed": 5.6,
+      "share_6min_observed": 0.2775,
+      "share_30min_observed": 0.0329
+     },
+     {
+      "event": "arrival, through",
+      "next_poll_after": "g: >10h",
+      "events": 1149,
+      "no_realtime": 0.2507,
+      "only_forecast": 0.7302,
+      "observed": 0.0191,
+      "mean_delay_processed": 2.97,
+      "share_6min_processed": 0.141,
+      "mean_delay_observed": 8.68,
+      "share_6min_observed": 0.3636,
+      "share_30min_observed": 0.1818
+     },
+     {
+      "event": "departure",
+      "next_poll_after": "a: 0-2h",
+      "events": 156327,
+      "no_realtime": 0.0248,
+      "only_forecast": 0.0005,
+      "observed": 0.9747,
+      "mean_delay_processed": 5.05,
+      "share_6min_processed": 0.2587,
+      "mean_delay_observed": 5.17,
+      "share_6min_observed": 0.265,
+      "share_30min_observed": 0.0274
+     },
+     {
+      "event": "departure",
+      "next_poll_after": "b: 2-4h",
+      "events": 161543,
+      "no_realtime": 0.021,
+      "only_forecast": 0.0,
+      "observed": 0.979,
+      "mean_delay_processed": 5.22,
+      "share_6min_processed": 0.2585,
+      "mean_delay_observed": 5.33,
+      "share_6min_observed": 0.2641,
+      "share_30min_observed": 0.0308
+     },
+     {
+      "event": "departure",
+      "next_poll_after": "c: 4-6h",
+      "events": 149574,
+      "no_realtime": 0.029,
+      "only_forecast": 0.0,
+      "observed": 0.971,
+      "mean_delay_processed": 4.9,
+      "share_6min_processed": 0.2464,
+      "mean_delay_observed": 5.05,
+      "share_6min_observed": 0.2538,
+      "share_30min_observed": 0.0276
+     },
+     {
+      "event": "departure",
+      "next_poll_after": "d: 6-7h",
+      "events": 11723,
+      "no_realtime": 0.0796,
+      "only_forecast": 0.0,
+      "observed": 0.9204,
+      "mean_delay_processed": 4.61,
+      "share_6min_processed": 0.2261,
+      "mean_delay_observed": 5.01,
+      "share_6min_observed": 0.2457,
+      "share_30min_observed": 0.0297
+     },
+     {
+      "event": "departure",
+      "next_poll_after": "g: >10h",
+      "events": 1469,
+      "no_realtime": 0.3553,
+      "only_forecast": 0.6263,
+      "observed": 0.0184,
+      "mean_delay_processed": 2.45,
+      "share_6min_processed": 0.1157,
+      "mean_delay_observed": 10.11,
+      "share_6min_observed": 0.3704,
+      "share_30min_observed": 0.1852
+     }
+    ],
+    "same_hours_10_to_16": [
+     {
+      "event": "arrival, terminus",
+      "poll_later_than_7h": false,
+      "events": 37488,
+      "no_realtime": 0.0521,
+      "only_forecast": 0.0004,
+      "observed": 0.9474,
+      "mean_delay_processed": 4.84,
+      "share_6min_processed": 0.2714,
+      "mean_delay_observed": 5.1,
+      "share_6min_observed": 0.2861,
+      "share_30min_observed": 0.0231
+     },
+     {
+      "event": "arrival, terminus",
+      "poll_later_than_7h": true,
+      "events": 88,
+      "no_realtime": 0.0682,
+      "only_forecast": 0.9318,
+      "observed": 0.0,
+      "mean_delay_processed": 2.83,
+      "share_6min_processed": 0.1932,
+      "mean_delay_observed": null,
+      "share_6min_observed": null,
+      "share_30min_observed": null
+     },
+     {
+      "event": "arrival, through",
+      "poll_later_than_7h": false,
+      "events": 145702,
+      "no_realtime": 0.0039,
+      "only_forecast": 0.0005,
+      "observed": 0.9956,
+      "mean_delay_processed": 5.92,
+      "share_6min_processed": 0.3108,
+      "mean_delay_observed": 5.94,
+      "share_6min_observed": 0.3118,
+      "share_30min_observed": 0.0322
+     },
+     {
+      "event": "arrival, through",
+      "poll_later_than_7h": true,
+      "events": 389,
+      "no_realtime": 0.0566,
+      "only_forecast": 0.9306,
+      "observed": 0.0129,
+      "mean_delay_processed": 4.42,
+      "share_6min_processed": 0.2082,
+      "mean_delay_observed": 2.8,
+      "share_6min_observed": 0.2,
+      "share_30min_observed": 0.0
+     },
+     {
+      "event": "departure",
+      "poll_later_than_7h": false,
+      "events": 183459,
+      "no_realtime": 0.0134,
+      "only_forecast": 0.0004,
+      "observed": 0.9862,
+      "mean_delay_processed": 5.29,
+      "share_6min_processed": 0.2778,
+      "mean_delay_observed": 5.36,
+      "share_6min_observed": 0.2814,
+      "share_30min_observed": 0.0273
+     },
+     {
+      "event": "departure",
+      "poll_later_than_7h": true,
+      "events": 486,
+      "no_realtime": 0.1276,
+      "only_forecast": 0.8601,
+      "observed": 0.0123,
+      "mean_delay_processed": 3.49,
+      "share_6min_processed": 0.1749,
+      "mean_delay_observed": 3.0,
+      "share_6min_observed": 0.3333,
+      "share_30min_observed": 0.0
+     }
+    ],
+    "by_hour": [
+     {
+      "hour": 0,
+      "mean_h_to_poll": 4.44,
+      "events": 9724,
+      "no_realtime": 0.1273,
+      "only_forecast": 0.0,
+      "observed": 0.8727,
+      "mean_delay_processed": 5.04,
+      "share_6min_processed": 0.2213,
+      "mean_delay_observed": 5.78,
+      "share_6min_observed": 0.2536,
+      "share_30min_observed": 0.0449
+     },
+     {
+      "hour": 1,
+      "mean_h_to_poll": 3.52,
+      "events": 6858,
+      "no_realtime": 0.1465,
+      "only_forecast": 0.0,
+      "observed": 0.8535,
+      "mean_delay_processed": 4.86,
+      "share_6min_processed": 0.2015,
+      "mean_delay_observed": 5.69,
+      "share_6min_observed": 0.2361,
+      "share_30min_observed": 0.0463
+     },
+     {
+      "hour": 2,
+      "mean_h_to_poll": 2.51,
+      "events": 4059,
+      "no_realtime": 0.154,
+      "only_forecast": 0.0,
+      "observed": 0.846,
+      "mean_delay_processed": 3.79,
+      "share_6min_processed": 0.1722,
+      "mean_delay_observed": 4.49,
+      "share_6min_observed": 0.2036,
+      "share_30min_observed": 0.0358
+     },
+     {
+      "hour": 3,
+      "mean_h_to_poll": 1.53,
+      "events": 3545,
+      "no_realtime": 0.125,
+      "only_forecast": 0.0,
+      "observed": 0.875,
+      "mean_delay_processed": 3.5,
+      "share_6min_processed": 0.1673,
+      "mean_delay_observed": 4.0,
+      "share_6min_observed": 0.1912,
+      "share_30min_observed": 0.0261
+     },
+     {
+      "hour": 4,
+      "mean_h_to_poll": 1.29,
+      "events": 5653,
+      "no_realtime": 0.0814,
+      "only_forecast": 0.0,
+      "observed": 0.9186,
+      "mean_delay_processed": 2.86,
+      "share_6min_processed": 0.132,
+      "mean_delay_observed": 3.11,
+      "share_6min_observed": 0.1437,
+      "share_30min_observed": 0.0185
+     },
+     {
+      "hour": 5,
+      "mean_h_to_poll": 4.41,
+      "events": 15918,
+      "no_realtime": 0.0279,
+      "only_forecast": 0.0,
+      "observed": 0.9721,
+      "mean_delay_processed": 3.5,
+      "share_6min_processed": 0.1679,
+      "mean_delay_observed": 3.61,
+      "share_6min_observed": 0.1727,
+      "share_30min_observed": 0.0188
+     },
+     {
+      "hour": 6,
+      "mean_h_to_poll": 3.9,
+      "events": 23127,
+      "no_realtime": 0.0183,
+      "only_forecast": 0.0,
+      "observed": 0.9817,
+      "mean_delay_processed": 4.11,
+      "share_6min_processed": 0.2044,
+      "mean_delay_observed": 4.19,
+      "share_6min_observed": 0.2082,
+      "share_30min_observed": 0.0202
+     },
+     {
+      "hour": 7,
+      "mean_h_to_poll": 2.94,
+      "events": 25473,
+      "no_realtime": 0.0145,
+      "only_forecast": 0.0,
+      "observed": 0.9855,
+      "mean_delay_processed": 4.48,
+      "share_6min_processed": 0.2328,
+      "mean_delay_observed": 4.55,
+      "share_6min_observed": 0.2362,
+      "share_30min_observed": 0.0201
+     },
+     {
+      "hour": 8,
+      "mean_h_to_poll": 1.94,
+      "events": 26179,
+      "no_realtime": 0.0125,
+      "only_forecast": 0.0,
+      "observed": 0.9875,
+      "mean_delay_processed": 4.71,
+      "share_6min_processed": 0.2603,
+      "mean_delay_observed": 4.77,
+      "share_6min_observed": 0.2636,
+      "share_30min_observed": 0.0199
+     },
+     {
+      "hour": 9,
+      "mean_h_to_poll": 0.94,
+      "events": 26393,
+      "no_realtime": 0.0136,
+      "only_forecast": 0.0,
+      "observed": 0.9864,
+      "mean_delay_processed": 5.0,
+      "share_6min_processed": 0.2777,
+      "mean_delay_observed": 5.07,
+      "share_6min_observed": 0.2815,
+      "share_30min_observed": 0.0222
+     },
+     {
+      "hour": 10,
+      "mean_h_to_poll": 3.57,
+      "events": 26046,
+      "no_realtime": 0.0143,
+      "only_forecast": 0.0,
+      "observed": 0.9857,
+      "mean_delay_processed": 5.05,
+      "share_6min_processed": 0.2707,
+      "mean_delay_observed": 5.12,
+      "share_6min_observed": 0.2746,
+      "share_30min_observed": 0.0236
+     },
+     {
+      "hour": 11,
+      "mean_h_to_poll": 4.69,
+      "events": 25913,
+      "no_realtime": 0.0145,
+      "only_forecast": 0.0,
+      "observed": 0.9855,
+      "mean_delay_processed": 5.29,
+      "share_6min_processed": 0.2823,
+      "mean_delay_observed": 5.37,
+      "share_6min_observed": 0.2865,
+      "share_30min_observed": 0.0276
+     },
+     {
+      "hour": 12,
+      "mean_h_to_poll": 3.96,
+      "events": 25956,
+      "no_realtime": 0.0143,
+      "only_forecast": 0.0,
+      "observed": 0.9857,
+      "mean_delay_processed": 5.68,
+      "share_6min_processed": 0.2951,
+      "mean_delay_observed": 5.76,
+      "share_6min_observed": 0.2994,
+      "share_30min_observed": 0.0326
+     },
+     {
+      "hour": 13,
+      "mean_h_to_poll": 2.96,
+      "events": 26249,
+      "no_realtime": 0.0143,
+      "only_forecast": 0.0,
+      "observed": 0.9857,
+      "mean_delay_processed": 5.97,
+      "share_6min_processed": 0.3185,
+      "mean_delay_observed": 6.06,
+      "share_6min_observed": 0.3231,
+      "share_30min_observed": 0.0328
+     },
+     {
+      "hour": 14,
+      "mean_h_to_poll": 1.95,
+      "events": 26429,
+      "no_realtime": 0.0134,
+      "only_forecast": 0.0,
+      "observed": 0.9866,
+      "mean_delay_processed": 5.87,
+      "share_6min_processed": 0.312,
+      "mean_delay_observed": 5.95,
+      "share_6min_observed": 0.3162,
+      "share_30min_observed": 0.0316
+     },
+     {
+      "hour": 15,
+      "mean_h_to_poll": 0.95,
+      "events": 26406,
+      "no_realtime": 0.013,
+      "only_forecast": 0.0004,
+      "observed": 0.9867,
+      "mean_delay_processed": 5.91,
+      "share_6min_processed": 0.3161,
+      "mean_delay_observed": 5.97,
+      "share_6min_observed": 0.32,
+      "share_30min_observed": 0.0319
+     },
+     {
+      "hour": 16,
+      "mean_h_to_poll": 3.55,
+      "events": 26668,
+      "no_realtime": 0.0132,
+      "only_forecast": 0.0196,
+      "observed": 0.9672,
+      "mean_delay_processed": 6.08,
+      "share_6min_processed": 0.3216,
+      "mean_delay_observed": 6.16,
+      "share_6min_observed": 0.3266,
+      "share_30min_observed": 0.0328
+     },
+     {
+      "hour": 17,
+      "mean_h_to_poll": 4.82,
+      "events": 26568,
+      "no_realtime": 0.0254,
+      "only_forecast": 0.0227,
+      "observed": 0.9519,
+      "mean_delay_processed": 6.35,
+      "share_6min_processed": 0.323,
+      "mean_delay_observed": 6.6,
+      "share_6min_observed": 0.3358,
+      "share_30min_observed": 0.0395
+     },
+     {
+      "hour": 18,
+      "mean_h_to_poll": 3.83,
+      "events": 25339,
+      "no_realtime": 0.0136,
+      "only_forecast": 0.0,
+      "observed": 0.9864,
+      "mean_delay_processed": 6.57,
+      "share_6min_processed": 0.3233,
+      "mean_delay_observed": 6.66,
+      "share_6min_observed": 0.3278,
+      "share_30min_observed": 0.0434
+     },
+     {
+      "hour": 19,
+      "mean_h_to_poll": 2.84,
+      "events": 24365,
+      "no_realtime": 0.0135,
+      "only_forecast": 0.0,
+      "observed": 0.9865,
+      "mean_delay_processed": 6.89,
+      "share_6min_processed": 0.3296,
+      "mean_delay_observed": 6.98,
+      "share_6min_observed": 0.3341,
+      "share_30min_observed": 0.0482
+     },
+     {
+      "hour": 20,
+      "mean_h_to_poll": 1.84,
+      "events": 22524,
+      "no_realtime": 0.0159,
+      "only_forecast": 0.0,
+      "observed": 0.9841,
+      "mean_delay_processed": 6.89,
+      "share_6min_processed": 0.3306,
+      "mean_delay_observed": 7.0,
+      "share_6min_observed": 0.3359,
+      "share_30min_observed": 0.0502
+     },
+     {
+      "hour": 21,
+      "mean_h_to_poll": 0.85,
+      "events": 19842,
+      "no_realtime": 0.0245,
+      "only_forecast": 0.0,
+      "observed": 0.9755,
+      "mean_delay_processed": 6.35,
+      "share_6min_processed": 0.3031,
+      "mean_delay_observed": 6.51,
+      "share_6min_observed": 0.3107,
+      "share_30min_observed": 0.0426
+     },
+     {
+      "hour": 22,
+      "mean_h_to_poll": 4.41,
+      "events": 16364,
+      "no_realtime": 0.0654,
+      "only_forecast": 0.0,
+      "observed": 0.9346,
+      "mean_delay_processed": 5.4,
+      "share_6min_processed": 0.2587,
+      "mean_delay_observed": 5.77,
+      "share_6min_observed": 0.2768,
+      "share_30min_observed": 0.0374
+     },
+     {
+      "hour": 23,
+      "mean_h_to_poll": 5.34,
+      "events": 14303,
+      "no_realtime": 0.0964,
+      "only_forecast": 0.0,
+      "observed": 0.9036,
+      "mean_delay_processed": 5.1,
+      "share_6min_processed": 0.2383,
+      "mean_delay_observed": 5.64,
+      "share_6min_observed": 0.2638,
+      "share_30min_observed": 0.0376
+     }
+    ],
+    "cancelled_by_gap": [
+     {
+      "poll_later_than_7h": false,
+      "events": 191980,
+      "cancelled": 0.0458
+     },
+     {
+      "poll_later_than_7h": true,
+      "events": 499,
+      "cancelled": 0.0441
+     }
+    ]
+   },
+   "q7": {
+    "all": {
+     "events": 502670,
+     "cancelled": 0.0453,
+     "no_change_row": 0.0254,
+     "row_without_time": 0.0002,
+     "confirmed_on_time": 0.2336,
+     "changed_time": 0.6955,
+     "zero_delay_rows_unconfirmed": 0.0988,
+     "missing_whole_trip_silent": 0.9915
+    },
+    "all_polled_within_6h": {
+     "events": 488616,
+     "cancelled": 0.0453,
+     "no_change_row": 0.0241,
+     "row_without_time": 0.0001,
+     "confirmed_on_time": 0.2328,
+     "changed_time": 0.6978,
+     "zero_delay_rows_unconfirmed": 0.0939,
+     "missing_whole_trip_silent": 0.993
+    },
+    "rail_only_polled_within_6h": {
+     "events": 471983,
+     "cancelled": 0.0467,
+     "no_change_row": 0.0006,
+     "row_without_time": 0.0001,
+     "confirmed_on_time": 0.2345,
+     "changed_time": 0.7182,
+     "zero_delay_rows_unconfirmed": 0.0028,
+     "missing_whole_trip_silent": 0.9042
+    },
+    "by_type": [
+     {
+      "train_type": "S",
+      "events": 149432,
+      "cancelled": 0.0497,
+      "no_change_row": 0.0006,
+      "row_without_time": 0.0001,
+      "confirmed_on_time": 0.2725,
+      "changed_time": 0.6771,
+      "zero_delay_rows_unconfirmed": 0.0023,
+      "missing_whole_trip_silent": 1.0
+     },
+     {
+      "train_type": "NX",
+      "events": 81257,
+      "cancelled": 0.0656,
+      "no_change_row": 0.0004,
+      "row_without_time": 0.0001,
+      "confirmed_on_time": 0.1986,
+      "changed_time": 0.7353,
+      "zero_delay_rows_unconfirmed": 0.0023,
+      "missing_whole_trip_silent": 1.0
+     },
+     {
+      "train_type": "RB",
+      "events": 51026,
+      "cancelled": 0.0446,
+      "no_change_row": 0.0006,
+      "row_without_time": 0.0001,
+      "confirmed_on_time": 0.2988,
+      "changed_time": 0.656,
+      "zero_delay_rows_unconfirmed": 0.0023,
+      "missing_whole_trip_silent": 1.0
+     },
+     {
+      "train_type": "RE",
+      "events": 49215,
+      "cancelled": 0.0404,
+      "no_change_row": 0.0006,
+      "row_without_time": 0.0001,
+      "confirmed_on_time": 0.188,
+      "changed_time": 0.771,
+      "zero_delay_rows_unconfirmed": 0.0033,
+      "missing_whole_trip_silent": 1.0
+     },
+     {
+      "train_type": "ERB",
+      "events": 45418,
+      "cancelled": 0.0288,
+      "no_change_row": 0.0013,
+      "row_without_time": 0.0003,
+      "confirmed_on_time": 0.2838,
+      "changed_time": 0.6858,
+      "zero_delay_rows_unconfirmed": 0.0056,
+      "missing_whole_trip_silent": 0.8333
+     },
+     {
+      "train_type": "ICE",
+      "events": 33775,
+      "cancelled": 0.0577,
+      "no_change_row": 0.0,
+      "row_without_time": 0.0,
+      "confirmed_on_time": 0.1479,
+      "changed_time": 0.7944,
+      "zero_delay_rows_unconfirmed": 0.0,
+      "missing_whole_trip_silent": null
+     },
+     {
+      "train_type": "VIA",
+      "events": 26584,
+      "cancelled": 0.0204,
+      "no_change_row": 0.0023,
+      "row_without_time": 0.0005,
+      "confirmed_on_time": 0.1978,
+      "changed_time": 0.779,
+      "zero_delay_rows_unconfirmed": 0.0139,
+      "missing_whole_trip_silent": 0.7027
+     },
+     {
+      "train_type": "Bus",
+      "events": 17649,
+      "cancelled": 0.0071,
+      "no_change_row": 0.6914,
+      "row_without_time": 0.0007,
+      "confirmed_on_time": 0.1818,
+      "changed_time": 0.1189,
+      "zero_delay_rows_unconfirmed": 0.792,
+      "missing_whole_trip_silent": 0.9953
+     },
+     {
+      "train_type": "RRB",
+      "events": 10559,
+      "cancelled": 0.0695,
+      "no_change_row": 0.0028,
+      "row_without_time": 0.0016,
+      "confirmed_on_time": 0.2184,
+      "changed_time": 0.7076,
+      "zero_delay_rows_unconfirmed": 0.02,
+      "missing_whole_trip_silent": 0.8085
+     },
+     {
+      "train_type": "IC",
+      "events": 8484,
+      "cancelled": 0.0608,
+      "no_change_row": 0.0001,
+      "row_without_time": 0.0,
+      "confirmed_on_time": 0.1017,
+      "changed_time": 0.8373,
+      "zero_delay_rows_unconfirmed": 0.0012,
+      "missing_whole_trip_silent": 1.0
+     },
+     {
+      "train_type": "R",
+      "events": 6663,
+      "cancelled": 0.008,
+      "no_change_row": 0.0018,
+      "row_without_time": 0.0,
+      "confirmed_on_time": 0.2031,
+      "changed_time": 0.7872,
+      "zero_delay_rows_unconfirmed": 0.0088,
+      "missing_whole_trip_silent": 1.0
+     },
+     {
+      "train_type": "WFB",
+      "events": 3984,
+      "cancelled": 0.0158,
+      "no_change_row": 0.001,
+      "row_without_time": 0.0,
+      "confirmed_on_time": 0.3263,
+      "changed_time": 0.6569,
+      "zero_delay_rows_unconfirmed": 0.0031,
+      "missing_whole_trip_silent": 0.75
+     },
+     {
+      "train_type": "TR",
+      "events": 3589,
+      "cancelled": 0.0418,
+      "no_change_row": 0.0006,
+      "row_without_time": 0.0003,
+      "confirmed_on_time": 0.224,
+      "changed_time": 0.7334,
+      "zero_delay_rows_unconfirmed": 0.0037,
+      "missing_whole_trip_silent": 0.3333
+     },
+     {
+      "train_type": "NWB",
+      "events": 3307,
+      "cancelled": 0.0296,
+      "no_change_row": 0.0012,
+      "row_without_time": 0.0,
+      "confirmed_on_time": 0.0892,
+      "changed_time": 0.88,
+      "zero_delay_rows_unconfirmed": 0.0134,
+      "missing_whole_trip_silent": 1.0
+     },
+     {
+      "train_type": "HLB",
+      "events": 2591,
+      "cancelled": 0.0212,
+      "no_change_row": 0.0023,
+      "row_without_time": 0.0004,
+      "confirmed_on_time": 0.2015,
+      "changed_time": 0.7746,
+      "zero_delay_rows_unconfirmed": 0.0132,
+      "missing_whole_trip_silent": 0.5714
+     },
+     {
+      "train_type": "TCS",
+      "events": 2452,
+      "cancelled": 0.022,
+      "no_change_row": 0.0,
+      "row_without_time": 0.0,
+      "confirmed_on_time": 0.2471,
+      "changed_time": 0.7308,
+      "zero_delay_rows_unconfirmed": 0.0,
+      "missing_whole_trip_silent": null
+     },
+     {
+      "train_type": "RTB",
+      "events": 2249,
+      "cancelled": 0.0058,
+      "no_change_row": 0.1032,
+      "row_without_time": 0.0,
+      "confirmed_on_time": 0.3135,
+      "changed_time": 0.5776,
+      "zero_delay_rows_unconfirmed": 0.2476,
+      "missing_whole_trip_silent": 1.0
+     },
+     {
+      "train_type": "FLX",
+      "events": 1296,
+      "cancelled": 0.0031,
+      "no_change_row": 0.0,
+      "row_without_time": 0.0,
+      "confirmed_on_time": 0.1435,
+      "changed_time": 0.8534,
+      "zero_delay_rows_unconfirmed": 0.0,
+      "missing_whole_trip_silent": null
+     },
+     {
+      "train_type": "SBH",
+      "events": 1139,
+      "cancelled": 0.029,
+      "no_change_row": 0.0,
+      "row_without_time": 0.0009,
+      "confirmed_on_time": 0.3661,
+      "changed_time": 0.604,
+      "zero_delay_rows_unconfirmed": 0.0024,
+      "missing_whole_trip_silent": 0.0
+     }
+    ],
+    "days_with_most_missing_plan": [
+     {
+      "day": "2026-03-16",
+      "stops": 18272,
+      "no_plan": 0.1489
+     },
+     {
+      "day": "2026-03-20",
+      "stops": 21680,
+      "no_plan": 0.0358
+     },
+     {
+      "day": "2026-03-29",
+      "stops": 16112,
+      "no_plan": 0.0351
+     },
+     {
+      "day": "2026-03-24",
+      "stops": 20299,
+      "no_plan": 0.0327
+     },
+     {
+      "day": "2026-03-19",
+      "stops": 21945,
+      "no_plan": 0.0293
+     }
+    ],
+    "has_plan_record": {
+     "stops": 624283,
+     "has_plan": 0.97805,
+     "additional": 0.00328,
+     "replacement": 0.00554
+    }
+   }
+  },
+  "2026-10": {
+   "size": {
+    "stops_of_nrw_trips": 2412929,
+    "stops_at_nrw_stations": 659397,
+    "stations_found": 54,
+    "change_rows": 4595229
+   },
+   "q1": {
+    "cancellation_time_minus_snapshot_min": [
+     {
+      "day_berlin": "2026-09-30",
+      "n": 48748,
+      "p999": 118.8,
+      "max": 119.8
+     },
+     {
+      "day_berlin": "2026-10-01",
+      "n": 38289,
+      "p999": 117.0,
+      "max": 119.3
+     },
+     {
+      "day_berlin": "2026-10-02",
+      "n": 26750,
+      "p999": 117.2,
+      "max": 119.4
+     },
+     {
+      "day_berlin": "2026-10-03",
+      "n": 22387,
+      "p999": 118.6,
+      "max": 119.7
+     },
+     {
+      "day_berlin": "2026-10-04",
+      "n": 34564,
+      "p999": 115.7,
+      "max": 119.4
+     },
+     {
+      "day_berlin": "2026-10-05",
+      "n": 24857,
+      "p999": 118.6,
+      "max": 119.8
+     },
+     {
+      "day_berlin": "2026-10-06",
+      "n": 53578,
+      "p999": 118.1,
+      "max": 119.8
+     },
+     {
+      "day_berlin": "2026-10-07",
+      "n": 38602,
+      "p999": 118.6,
+      "max": 119.7
+     },
+     {
+      "day_berlin": "2026-10-08",
+      "n": 33641,
+      "p999": 118.1,
+      "max": 119.5
+     },
+     {
+      "day_berlin": "2026-10-09",
+      "n": 36665,
+      "p999": 118.6,
+      "max": 119.7
+     },
+     {
+      "day_berlin": "2026-10-10",
+      "n": 20869,
+      "p999": 118.5,
+      "max": 119.4
+     },
+     {
+      "day_berlin": "2026-10-11",
+      "n": 22365,
+      "p999": 118.2,
+      "max": 119.2
+     },
+     {
+      "day_berlin": "2026-10-12",
+      "n": 17146,
+      "p999": 116.4,
+      "max": 119.5
+     },
+     {
+      "day_berlin": "2026-10-13",
+      "n": 47065,
+      "p999": 117.8,
+      "max": 119.3
+     },
+     {
+      "day_berlin": "2026-10-14",
+      "n": 36194,
+      "p999": 118.2,
+      "max": 119.6
+     },
+     {
+      "day_berlin": "2026-10-15",
+      "n": 38779,
+      "p999": 117.8,
+      "max": 119.5
+     },
+     {
+      "day_berlin": "2026-10-16",
+      "n": 54324,
+      "p999": 118.3,
+      "max": 119.7
+     },
+     {
+      "day_berlin": "2026-10-17",
+      "n": 33424,
+      "p999": 118.7,
+      "max": 119.8
+     },
+     {
+      "day_berlin": "2026-10-18",
+      "n": 22871,
+      "p999": 118.1,
+      "max": 119.3
+     },
+     {
+      "day_berlin": "2026-10-19",
+      "n": 32779,
+      "p999": 117.9,
+      "max": 119.8
+     },
+     {
+      "day_berlin": "2026-10-20",
+      "n": 47838,
+      "p999": 118.4,
+      "max": 119.3
+     },
+     {
+      "day_berlin": "2026-10-21",
+      "n": 46413,
+      "p999": 118.3,
+      "max": 119.3
+     },
+     {
+      "day_berlin": "2026-10-22",
+      "n": 39354,
+      "p999": 117.8,
+      "max": 119.6
+     },
+     {
+      "day_berlin": "2026-10-23",
+      "n": 44942,
+      "p999": 118.3,
+      "max": 119.5
+     },
+     {
+      "day_berlin": "2026-10-24",
+      "n": 54034,
+      "p999": 118.7,
+      "max": 119.6
+     },
+     {
+      "day_berlin": "2026-10-25",
+      "n": 48083,
+      "p999": 99.5,
+      "max": 119.7
+     },
+     {
+      "day_berlin": "2026-10-26",
+      "n": 41450,
+      "p999": 57.6,
+      "max": 59.6
+     },
+     {
+      "day_berlin": "2026-10-27",
+      "n": 38556,
+      "p999": 58.5,
+      "max": 59.6
+     },
+     {
+      "day_berlin": "2026-10-28",
+      "n": 33628,
+      "p999": 56.5,
+      "max": 59.5
+     },
+     {
+      "day_berlin": "2026-10-29",
+      "n": 31242,
+      "p999": 55.8,
+      "max": 59.6
+     },
+     {
+      "day_berlin": "2026-10-30",
+      "n": 26200,
+      "p999": 57.5,
+      "max": 59.5
+     },
+     {
+      "day_berlin": "2026-10-31",
+      "n": 37016,
+      "p999": 58.3,
+      "max": 59.7
+     },
+     {
+      "day_berlin": "2026-11-01",
+      "n": 26969,
+      "p999": 56.3,
+      "max": 59.4
+     }
+    ],
+    "dst_night": [
+     {
+      "day": "2026-10-18",
+      "hour": 0,
+      "stops": 1388,
+      "delay_50_70": 10
+     },
+     {
+      "day": "2026-10-18",
+      "hour": 1,
+      "stops": 958,
+      "delay_50_70": 3
+     },
+     {
+      "day": "2026-10-18",
+      "hour": 2,
+      "stops": 671,
+      "delay_50_70": 1
+     },
+     {
+      "day": "2026-10-18",
+      "hour": 3,
+      "stops": 442,
+      "delay_50_70": 6
+     },
+     {
+      "day": "2026-10-18",
+      "hour": 4,
+      "stops": 520,
+      "delay_50_70": 4
+     },
+     {
+      "day": "2026-10-25",
+      "hour": 0,
+      "stops": 1684,
+      "delay_50_70": 28
+     },
+     {
+      "day": "2026-10-25",
+      "hour": 1,
+      "stops": 1204,
+      "delay_50_70": 27
+     },
+     {
+      "day": "2026-10-25",
+      "hour": 2,
+      "stops": 94,
+      "delay_50_70": 3
+     },
+     {
+      "day": "2026-10-25",
+      "hour": 3,
+      "stops": 876,
+      "delay_50_70": 39
+     },
+     {
+      "day": "2026-10-25",
+      "hour": 4,
+      "stops": 765,
+      "delay_50_70": 22
+     }
+    ],
+    "dst_nonmonotone_trips": [
+     {
+      "day": "261023",
+      "trips": 7393,
+      "nonmonotone": 0
+     },
+     {
+      "day": "261024",
+      "trips": 6511,
+      "nonmonotone": 0
+     },
+     {
+      "day": "261025",
+      "trips": 5840,
+      "nonmonotone": 0
+     },
+     {
+      "day": "261026",
+      "trips": 7230,
+      "nonmonotone": 0
+     }
+    ]
+   },
+   "q2": {
+    "events": [
+     {
+      "kind": "arrival",
+      "events": 476548,
+      "share_with_realtime": 0.9159,
+      "rt_last_seen_after_event": 0.9408,
+      "rt_last_seen_before_event": 0.0592,
+      "all_events_observed": 0.8617
+     },
+     {
+      "kind": "departure",
+      "events": 477667,
+      "share_with_realtime": 0.916,
+      "rt_last_seen_after_event": 0.9512,
+      "rt_last_seen_before_event": 0.0488,
+      "all_events_observed": 0.8712
+     }
+    ],
+    "lag_hours_quantiles": [
+     {
+      "kind": "arrival",
+      "p1_5_25_50_75_95_99": [
+       -1.74,
+       -0.21,
+       2.81,
+       4.62,
+       6.3,
+       8.48,
+       12.79
+      ]
+     },
+     {
+      "kind": "departure",
+      "p1_5_25_50_75_95_99": [
+       -1.46,
+       0.03,
+       3.08,
+       4.88,
+       6.56,
+       8.79,
+       13.05
+      ]
+     }
+    ],
+    "realtime_lost_in_processed_file": [
+     {
+      "kind": "arrival",
+      "with_realtime": 436449,
+      "differs_from_last_known": 0,
+      "reset_to_plan": 0
+     },
+     {
+      "kind": "departure",
+      "with_realtime": 437525,
+      "differs_from_last_known": 0,
+      "reset_to_plan": 0
+     }
+    ],
+    "revision_between_snapshots": [
+     {
+      "kind": "arrival",
+      "phase": "a: both before",
+      "pairs": 30465,
+      "share_changed": 0.1532,
+      "share_changed_5min": 0.0788,
+      "mean_abs_change": 1.49
+     },
+     {
+      "kind": "arrival",
+      "phase": "b: before -> after",
+      "pairs": 119971,
+      "share_changed": 0.7808,
+      "share_changed_5min": 0.4115,
+      "mean_abs_change": 7.93
+     },
+     {
+      "kind": "arrival",
+      "phase": "c: both after event",
+      "pairs": 211325,
+      "share_changed": 0.0007,
+      "share_changed_5min": 0.0005,
+      "mean_abs_change": 0.03
+     },
+     {
+      "kind": "departure",
+      "phase": "a: both before",
+      "pairs": 28171,
+      "share_changed": 0.1153,
+      "share_changed_5min": 0.0608,
+      "mean_abs_change": 1.2
+     },
+     {
+      "kind": "departure",
+      "phase": "b: before -> after",
+      "pairs": 109991,
+      "share_changed": 0.7475,
+      "share_changed_5min": 0.3846,
+      "mean_abs_change": 7.42
+     },
+     {
+      "kind": "departure",
+      "phase": "c: both after event",
+      "pairs": 224395,
+      "share_changed": 0.0009,
+      "share_changed_5min": 0.0008,
+      "mean_abs_change": 0.03
+     }
+    ],
+    "latency_after_event": [
+     {
+      "kind": "arrival",
+      "snapshot_minus_event_min": "a: -60..-30",
+      "n": 20935,
+      "has_value": 0.8977,
+      "equals_final": 0.1793,
+      "within_1min": 0.336
+     },
+     {
+      "kind": "arrival",
+      "snapshot_minus_event_min": "b: -30..-10",
+      "n": 13965,
+      "has_value": 0.9783,
+      "equals_final": 0.2598,
+      "within_1min": 0.5185
+     },
+     {
+      "kind": "arrival",
+      "snapshot_minus_event_min": "c: -10..-2",
+      "n": 5579,
+      "has_value": 0.9878,
+      "equals_final": 0.3943,
+      "within_1min": 0.7197
+     },
+     {
+      "kind": "arrival",
+      "snapshot_minus_event_min": "d: -2..0",
+      "n": 1428,
+      "has_value": 0.9944,
+      "equals_final": 0.6814,
+      "within_1min": 0.9104
+     },
+     {
+      "kind": "arrival",
+      "snapshot_minus_event_min": "e: 0..1",
+      "n": 718,
+      "has_value": 1.0,
+      "equals_final": 0.9763,
+      "within_1min": 0.9958
+     },
+     {
+      "kind": "arrival",
+      "snapshot_minus_event_min": "f: 1..2",
+      "n": 735,
+      "has_value": 1.0,
+      "equals_final": 0.9932,
+      "within_1min": 0.9986
+     },
+     {
+      "kind": "arrival",
+      "snapshot_minus_event_min": "g: 2..5",
+      "n": 2068,
+      "has_value": 1.0,
+      "equals_final": 0.9966,
+      "within_1min": 0.9981
+     },
+     {
+      "kind": "arrival",
+      "snapshot_minus_event_min": "h: 5..10",
+      "n": 3456,
+      "has_value": 1.0,
+      "equals_final": 0.9983,
+      "within_1min": 0.9988
+     },
+     {
+      "kind": "arrival",
+      "snapshot_minus_event_min": "i: 10..30",
+      "n": 13927,
+      "has_value": 1.0,
+      "equals_final": 0.9988,
+      "within_1min": 0.9994
+     },
+     {
+      "kind": "arrival",
+      "snapshot_minus_event_min": "j: 30..60",
+      "n": 21019,
+      "has_value": 1.0,
+      "equals_final": 0.9993,
+      "within_1min": 0.9998
+     },
+     {
+      "kind": "departure",
+      "snapshot_minus_event_min": "a: -60..-30",
+      "n": 20787,
+      "has_value": 0.8023,
+      "equals_final": 0.1822,
+      "within_1min": 0.3196
+     },
+     {
+      "kind": "departure",
+      "snapshot_minus_event_min": "b: -30..-10",
+      "n": 13962,
+      "has_value": 0.9676,
+      "equals_final": 0.2836,
+      "within_1min": 0.5135
+     },
+     {
+      "kind": "departure",
+      "snapshot_minus_event_min": "c: -10..-2",
+      "n": 5702,
+      "has_value": 0.9721,
+      "equals_final": 0.3678,
+      "within_1min": 0.6617
+     },
+     {
+      "kind": "departure",
+      "snapshot_minus_event_min": "d: -2..0",
+      "n": 1387,
+      "has_value": 0.9813,
+      "equals_final": 0.4953,
+      "within_1min": 0.8198
+     },
+     {
+      "kind": "departure",
+      "snapshot_minus_event_min": "e: 0..1",
+      "n": 730,
+      "has_value": 0.989,
+      "equals_final": 0.7014,
+      "within_1min": 0.9123
+     },
+     {
+      "kind": "departure",
+      "snapshot_minus_event_min": "f: 1..2",
+      "n": 661,
+      "has_value": 0.997,
+      "equals_final": 0.9667,
+      "within_1min": 0.9939
+     },
+     {
+      "kind": "departure",
+      "snapshot_minus_event_min": "g: 2..5",
+      "n": 2119,
+      "has_value": 0.9991,
+      "equals_final": 0.9943,
+      "within_1min": 0.9972
+     },
+     {
+      "kind": "departure",
+      "snapshot_minus_event_min": "h: 5..10",
+      "n": 3534,
+      "has_value": 0.9992,
+      "equals_final": 0.9958,
+      "within_1min": 0.9977
+     },
+     {
+      "kind": "departure",
+      "snapshot_minus_event_min": "i: 10..30",
+      "n": 14065,
+      "has_value": 1.0,
+      "equals_final": 0.9993,
+      "within_1min": 0.9996
+     },
+     {
+      "kind": "departure",
+      "snapshot_minus_event_min": "j: 30..60",
+      "n": 21146,
+      "has_value": 1.0,
+      "equals_final": 0.9999,
+      "within_1min": 0.9999
+     }
+    ],
+    "departure_known_2_to_10min_later_by_type": [
+     {
+      "train_type": "S",
+      "n": 1573,
+      "has_value": 1.0,
+      "equals_final": 0.9987,
+      "within_1min": 0.9994
+     },
+     {
+      "train_type": "NX",
+      "n": 1069,
+      "has_value": 1.0,
+      "equals_final": 0.9963,
+      "within_1min": 0.9981
+     },
+     {
+      "train_type": "ERB",
+      "n": 555,
+      "has_value": 1.0,
+      "equals_final": 0.9982,
+      "within_1min": 1.0
+     },
+     {
+      "train_type": "RB",
+      "n": 500,
+      "has_value": 1.0,
+      "equals_final": 1.0,
+      "within_1min": 1.0
+     },
+     {
+      "train_type": "RE",
+      "n": 486,
+      "has_value": 1.0,
+      "equals_final": 1.0,
+      "within_1min": 1.0
+     },
+     {
+      "train_type": "ICE",
+      "n": 453,
+      "has_value": 1.0,
+      "equals_final": 0.9912,
+      "within_1min": 0.9956
+     },
+     {
+      "train_type": "VIA",
+      "n": 291,
+      "has_value": 0.9966,
+      "equals_final": 0.9725,
+      "within_1min": 0.9931
+     },
+     {
+      "train_type": "RRB",
+      "n": 175,
+      "has_value": 1.0,
+      "equals_final": 1.0,
+      "within_1min": 1.0
+     },
+     {
+      "train_type": "R",
+      "n": 115,
+      "has_value": 1.0,
+      "equals_final": 1.0,
+      "within_1min": 1.0
+     },
+     {
+      "train_type": "Bus",
+      "n": 100,
+      "has_value": 0.96,
+      "equals_final": 0.93,
+      "within_1min": 0.93
+     }
+    ],
+    "departure_known_2_to_10min_later_minor_stations": {
+     "n": 19346,
+     "has_value": 0.9992,
+     "equals_final": 0.9764,
+     "within_1min": 0.9933
+    }
+   },
+   "q3": {
+    "all": {
+     "trips": 191216,
+     "ride_ids": 15645,
+     "median_stops": 10.0,
+     "two_or_more_stops": 0.9681,
+     "duplicate_index": 0.0,
+     "several_train_numbers": 0.0,
+     "starts_at_index_1": 0.9032,
+     "no_internal_gap": 0.9647,
+     "planned_times_out_of_order": 1e-05,
+     "actual_times_out_of_order": 0.01256,
+     "crosses_midnight": 0.0251,
+     "id_stamp_equals_first_departure": 0.99763
+    },
+    "by_type": [
+     {
+      "train_type": "S",
+      "trips": 40019,
+      "ride_ids": 3160,
+      "median_stops": 16.0,
+      "two_or_more_stops": 0.9764,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 0.9869,
+      "no_internal_gap": 0.9988,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.02209,
+      "crosses_midnight": 0.022,
+      "id_stamp_equals_first_departure": 1.0
+     },
+     {
+      "train_type": "Bus",
+      "trips": 27681,
+      "ride_ids": 4436,
+      "median_stops": 2.0,
+      "two_or_more_stops": 0.9298,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 0.75,
+      "no_internal_gap": 0.9826,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.00228,
+      "crosses_midnight": 0.0333,
+      "id_stamp_equals_first_departure": 1.0
+     },
+     {
+      "train_type": "RB",
+      "trips": 23184,
+      "ride_ids": 1392,
+      "median_stops": 10.0,
+      "two_or_more_stops": 1.0,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 0.8254,
+      "no_internal_gap": 0.8525,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.00953,
+      "crosses_midnight": 0.0236,
+      "id_stamp_equals_first_departure": 0.99561
+     },
+     {
+      "train_type": "ERB",
+      "trips": 16862,
+      "ride_ids": 878,
+      "median_stops": 11.0,
+      "two_or_more_stops": 1.0,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 0.9218,
+      "no_internal_gap": 1.0,
+      "planned_times_out_of_order": 6e-05,
+      "actual_times_out_of_order": 0.00842,
+      "crosses_midnight": 0.0106,
+      "id_stamp_equals_first_departure": 1.0
+     },
+     {
+      "train_type": "RE",
+      "trips": 14273,
+      "ride_ids": 902,
+      "median_stops": 12.0,
+      "two_or_more_stops": 1.0,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 0.9397,
+      "no_internal_gap": 0.9999,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.00645,
+      "crosses_midnight": 0.013,
+      "id_stamp_equals_first_departure": 0.9757
+     },
+     {
+      "train_type": "VIA",
+      "trips": 11979,
+      "ride_ids": 673,
+      "median_stops": 7.0,
+      "two_or_more_stops": 1.0,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 0.9581,
+      "no_internal_gap": 1.0,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.01311,
+      "crosses_midnight": 0.0152,
+      "id_stamp_equals_first_departure": 1.0
+     },
+     {
+      "train_type": "NX",
+      "trips": 11709,
+      "ride_ids": 817,
+      "median_stops": 15.0,
+      "two_or_more_stops": 1.0,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 0.999,
+      "no_internal_gap": 1.0,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.0287,
+      "crosses_midnight": 0.0357,
+      "id_stamp_equals_first_departure": 1.0
+     },
+     {
+      "train_type": "RRB",
+      "trips": 10596,
+      "ride_ids": 657,
+      "median_stops": 5.0,
+      "two_or_more_stops": 1.0,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 0.9999,
+      "no_internal_gap": 0.9999,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.00746,
+      "crosses_midnight": 0.0097,
+      "id_stamp_equals_first_departure": 1.0
+     },
+     {
+      "train_type": "ICE",
+      "trips": 7690,
+      "ride_ids": 654,
+      "median_stops": 9.0,
+      "two_or_more_stops": 0.9999,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 0.8848,
+      "no_internal_gap": 1.0,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.01573,
+      "crosses_midnight": 0.0853,
+      "id_stamp_equals_first_departure": 1.0
+     },
+     {
+      "train_type": "HLB",
+      "trips": 4913,
+      "ride_ids": 272,
+      "median_stops": 9.0,
+      "two_or_more_stops": 1.0,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 1.0,
+      "no_internal_gap": 1.0,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.01465,
+      "crosses_midnight": 0.0145,
+      "id_stamp_equals_first_departure": 1.0
+     },
+     {
+      "train_type": "NWB",
+      "trips": 4590,
+      "ride_ids": 294,
+      "median_stops": 13.0,
+      "two_or_more_stops": 1.0,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 0.9969,
+      "no_internal_gap": 0.7808,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.00654,
+      "crosses_midnight": 0.0168,
+      "id_stamp_equals_first_departure": 1.0
+     },
+     {
+      "train_type": "R",
+      "trips": 4387,
+      "ride_ids": 559,
+      "median_stops": 10.0,
+      "two_or_more_stops": 0.9954,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 0.6875,
+      "no_internal_gap": 0.8047,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.01049,
+      "crosses_midnight": 0.0036,
+      "id_stamp_equals_first_departure": 1.0
+     },
+     {
+      "train_type": "RTB",
+      "trips": 4110,
+      "ride_ids": 178,
+      "median_stops": 1.0,
+      "two_or_more_stops": 0.2292,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 0.6146,
+      "no_internal_gap": 0.7708,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.00024,
+      "crosses_midnight": 0.0019,
+      "id_stamp_equals_first_departure": 1.0
+     },
+     {
+      "train_type": "WFB",
+      "trips": 2431,
+      "ride_ids": 166,
+      "median_stops": 17.0,
+      "two_or_more_stops": 1.0,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 1.0,
+      "no_internal_gap": 1.0,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.0074,
+      "crosses_midnight": 0.0671,
+      "id_stamp_equals_first_departure": 1.0
+     },
+     {
+      "train_type": "SBH",
+      "trips": 2064,
+      "ride_ids": 122,
+      "median_stops": 13.0,
+      "two_or_more_stops": 1.0,
+      "duplicate_index": 0.0,
+      "several_train_numbers": 0.0,
+      "starts_at_index_1": 1.0,
+      "no_internal_gap": 1.0,
+      "planned_times_out_of_order": 0.0,
+      "actual_times_out_of_order": 0.00872,
+      "crosses_midnight": 0.03,
+      "id_stamp_equals_first_departure": 1.0
+     }
+    ],
+    "service_date_key": {
+     "trips": 191216,
+     "distinct_ride_plus_date": 191062
+    },
+    "id_format": {
+     "ids": 2412929,
+     "distinct_ids": 2412929,
+     "matches_pattern": 1.0
+    },
+    "impossible_delays": {
+     "stops": 2412929,
+     "abs_over_720": 0,
+     "below_minus_10": 365,
+     "min": -120,
+     "max": 703
+    }
+   },
+   "q5": {
+    "A_snapshot_origin": [
+     {
+      "horizon": "15",
+      "n": 10775,
+      "usable": 7026,
+      "days": 32,
+      "distinct_local_hours": 18,
+      "db_forecast_mae": 3.97
+     },
+     {
+      "horizon": "30",
+      "n": 10457,
+      "usable": 6749,
+      "days": 32,
+      "distinct_local_hours": 18,
+      "db_forecast_mae": 5.13
+     },
+     {
+      "horizon": "60",
+      "n": 19853,
+      "usable": 10619,
+      "days": 32,
+      "distinct_local_hours": 18,
+      "db_forecast_mae": 7.26
+     }
+    ],
+    "B_upstream_departure_origin": [
+     {
+      "horizon": "15",
+      "all_pairs": 746980,
+      "targets": 418091,
+      "trips": 158387,
+      "usable": 338945,
+      "usable_in_rule": 299722,
+      "in_rule_usable_share": 0.9926,
+      "cancelled_after_origin": 0.0097,
+      "planned_arrival_already_past": 0.1284,
+      "persistence_mae": 2.01,
+      "delay_moves_3min_or_more": 0.2254
+     },
+     {
+      "horizon": "30",
+      "all_pairs": 524886,
+      "targets": 304952,
+      "trips": 118178,
+      "usable": 246429,
+      "usable_in_rule": 220041,
+      "in_rule_usable_share": 0.9917,
+      "cancelled_after_origin": 0.0234,
+      "planned_arrival_already_past": 0.0419,
+      "persistence_mae": 3.34,
+      "delay_moves_3min_or_more": 0.3878
+     },
+     {
+      "horizon": "60",
+      "all_pairs": 456306,
+      "targets": 194289,
+      "trips": 80214,
+      "usable": 153382,
+      "usable_in_rule": 136775,
+      "in_rule_usable_share": 0.9889,
+      "cancelled_after_origin": 0.0437,
+      "planned_arrival_already_past": 0.0082,
+      "persistence_mae": 6.02,
+      "delay_moves_3min_or_more": 0.5673
+     }
+    ],
+    "B_by_type": [
+     {
+      "horizon": "15",
+      "train_type": "S",
+      "targets": 126737,
+      "trips": 38488,
+      "usable": 102697,
+      "usable_in_rule": 92321,
+      "in_rule_usable_share": 0.9957,
+      "cancelled_after_origin": 0.0133,
+      "planned_arrival_already_past": 0.0768,
+      "persistence_mae": 1.73,
+      "delay_moves_3min_or_more": 0.1856
+     },
+     {
+      "horizon": "15",
+      "train_type": "NX",
+      "targets": 84911,
+      "trips": 12460,
+      "usable": 68396,
+      "usable_in_rule": 60173,
+      "in_rule_usable_share": 0.9842,
+      "cancelled_after_origin": 0.0139,
+      "planned_arrival_already_past": 0.2403,
+      "persistence_mae": 2.36,
+      "delay_moves_3min_or_more": 0.2706
+     },
+     {
+      "horizon": "15",
+      "train_type": "ERB",
+      "targets": 43118,
+      "trips": 16886,
+      "usable": 37450,
+      "usable_in_rule": 34034,
+      "in_rule_usable_share": 0.9943,
+      "cancelled_after_origin": 0.0017,
+      "planned_arrival_already_past": 0.1067,
+      "persistence_mae": 1.72,
+      "delay_moves_3min_or_more": 0.1846
+     },
+     {
+      "horizon": "15",
+      "train_type": "RB",
+      "targets": 38291,
+      "trips": 19831,
+      "usable": 33018,
+      "usable_in_rule": 30291,
+      "in_rule_usable_share": 0.9967,
+      "cancelled_after_origin": 0.0072,
+      "planned_arrival_already_past": 0.0443,
+      "persistence_mae": 1.59,
+      "delay_moves_3min_or_more": 0.175
+     },
+     {
+      "horizon": "15",
+      "train_type": "RE",
+      "targets": 34772,
+      "trips": 12155,
+      "usable": 28662,
+      "usable_in_rule": 25932,
+      "in_rule_usable_share": 0.9925,
+      "cancelled_after_origin": 0.0101,
+      "planned_arrival_already_past": 0.1134,
+      "persistence_mae": 2.29,
+      "delay_moves_3min_or_more": 0.271
+     },
+     {
+      "horizon": "15",
+      "train_type": "VIA",
+      "targets": 20657,
+      "trips": 10475,
+      "usable": 17910,
+      "usable_in_rule": 16284,
+      "in_rule_usable_share": 0.9904,
+      "cancelled_after_origin": 0.0033,
+      "planned_arrival_already_past": 0.1453,
+      "persistence_mae": 2.65,
+      "delay_moves_3min_or_more": 0.2911
+     },
+     {
+      "horizon": "15",
+      "train_type": "Bus",
+      "targets": 15289,
+      "trips": 14507,
+      "usable": 4901,
+      "usable_in_rule": 0,
+      "in_rule_usable_share": null,
+      "cancelled_after_origin": 0.0003,
+      "planned_arrival_already_past": 0.03,
+      "persistence_mae": 1.75,
+      "delay_moves_3min_or_more": 0.2385
+     },
+     {
+      "horizon": "15",
+      "train_type": "RRB",
+      "targets": 14264,
+      "trips": 9519,
+      "usable": 11203,
+      "usable_in_rule": 10290,
+      "in_rule_usable_share": 0.9957,
+      "cancelled_after_origin": 0.0057,
+      "planned_arrival_already_past": 0.0769,
+      "persistence_mae": 2.14,
+      "delay_moves_3min_or_more": 0.2427
+     },
+     {
+      "horizon": "15",
+      "train_type": "ICE",
+      "targets": 12166,
+      "trips": 6198,
+      "usable": 10645,
+      "usable_in_rule": 8869,
+      "in_rule_usable_share": 0.9928,
+      "cancelled_after_origin": 0.0163,
+      "planned_arrival_already_past": 0.3295,
+      "persistence_mae": 2.81,
+      "delay_moves_3min_or_more": 0.3399
+     },
+     {
+      "horizon": "15",
+      "train_type": "R",
+      "targets": 8454,
+      "trips": 4682,
+      "usable": 7223,
+      "usable_in_rule": 6519,
+      "in_rule_usable_share": 0.9983,
+      "cancelled_after_origin": 0.0148,
+      "planned_arrival_already_past": 0.05,
+      "persistence_mae": 1.5,
+      "delay_moves_3min_or_more": 0.1606
+     },
+     {
+      "horizon": "15",
+      "train_type": "WFB",
+      "targets": 4197,
+      "trips": 2497,
+      "usable": 3694,
+      "usable_in_rule": 3319,
+      "in_rule_usable_share": 0.9946,
+      "cancelled_after_origin": 0.0045,
+      "planned_arrival_already_past": 0.1067,
+      "persistence_mae": 2.12,
+      "delay_moves_3min_or_more": 0.2783
+     },
+     {
+      "horizon": "15",
+      "train_type": "IC",
+      "targets": 3945,
+      "trips": 1120,
+      "usable": 3495,
+      "usable_in_rule": 2920,
+      "in_rule_usable_share": 0.9976,
+      "cancelled_after_origin": 0.0055,
+      "planned_arrival_already_past": 0.2569,
+      "persistence_mae": 2.55,
+      "delay_moves_3min_or_more": 0.2981
+     },
+     {
+      "horizon": "30",
+      "train_type": "S",
+      "targets": 89462,
+      "trips": 32270,
+      "usable": 71315,
+      "usable_in_rule": 64388,
+      "in_rule_usable_share": 0.995,
+      "cancelled_after_origin": 0.0262,
+      "planned_arrival_already_past": 0.0148,
+      "persistence_mae": 2.73,
+      "delay_moves_3min_or_more": 0.3285
+     },
+     {
+      "horizon": "30",
+      "train_type": "NX",
+      "targets": 70802,
+      "trips": 12186,
+      "usable": 56488,
+      "usable_in_rule": 49848,
+      "in_rule_usable_share": 0.9835,
+      "cancelled_after_origin": 0.0366,
+      "planned_arrival_already_past": 0.0784,
+      "persistence_mae": 4.06,
+      "delay_moves_3min_or_more": 0.4598
+     },
+     {
+      "horizon": "30",
+      "train_type": "ERB",
+      "targets": 34170,
+      "trips": 16087,
+      "usable": 29277,
+      "usable_in_rule": 26780,
+      "in_rule_usable_share": 0.9938,
+      "cancelled_after_origin": 0.0076,
+      "planned_arrival_already_past": 0.0251,
+      "persistence_mae": 3.07,
+      "delay_moves_3min_or_more": 0.3663
+     },
+     {
+      "horizon": "30",
+      "train_type": "RE",
+      "targets": 27639,
+      "trips": 10195,
+      "usable": 22568,
+      "usable_in_rule": 20476,
+      "in_rule_usable_share": 0.9917,
+      "cancelled_after_origin": 0.0243,
+      "planned_arrival_already_past": 0.0276,
+      "persistence_mae": 3.44,
+      "delay_moves_3min_or_more": 0.4056
+     },
+     {
+      "horizon": "30",
+      "train_type": "RB",
+      "targets": 25621,
+      "trips": 13106,
+      "usable": 21923,
+      "usable_in_rule": 20271,
+      "in_rule_usable_share": 0.9966,
+      "cancelled_after_origin": 0.0163,
+      "planned_arrival_already_past": 0.0054,
+      "persistence_mae": 2.44,
+      "delay_moves_3min_or_more": 0.3134
+     },
+     {
+      "horizon": "30",
+      "train_type": "ICE",
+      "targets": 11097,
+      "trips": 5772,
+      "usable": 9947,
+      "usable_in_rule": 8378,
+      "in_rule_usable_share": 0.9928,
+      "cancelled_after_origin": 0.0189,
+      "planned_arrival_already_past": 0.18,
+      "persistence_mae": 4.71,
+      "delay_moves_3min_or_more": 0.5367
+     },
+     {
+      "horizon": "30",
+      "train_type": "VIA",
+      "targets": 9802,
+      "trips": 5163,
+      "usable": 8467,
+      "usable_in_rule": 7683,
+      "in_rule_usable_share": 0.9908,
+      "cancelled_after_origin": 0.0123,
+      "planned_arrival_already_past": 0.0555,
+      "persistence_mae": 6.01,
+      "delay_moves_3min_or_more": 0.5591
+     },
+     {
+      "horizon": "30",
+      "train_type": "RRB",
+      "targets": 9339,
+      "trips": 5067,
+      "usable": 7307,
+      "usable_in_rule": 6710,
+      "in_rule_usable_share": 0.996,
+      "cancelled_after_origin": 0.0338,
+      "planned_arrival_already_past": 0.0192,
+      "persistence_mae": 2.47,
+      "delay_moves_3min_or_more": 0.2782
+     },
+     {
+      "horizon": "30",
+      "train_type": "Bus",
+      "targets": 6958,
+      "trips": 4582,
+      "usable": 1849,
+      "usable_in_rule": 0,
+      "in_rule_usable_share": null,
+      "cancelled_after_origin": 0.0006,
+      "planned_arrival_already_past": 0.0249,
+      "persistence_mae": 1.83,
+      "delay_moves_3min_or_more": 0.1839
+     },
+     {
+      "horizon": "30",
+      "train_type": "WFB",
+      "targets": 3878,
+      "trips": 2482,
+      "usable": 3373,
+      "usable_in_rule": 3038,
+      "in_rule_usable_share": 0.9951,
+      "cancelled_after_origin": 0.0068,
+      "planned_arrival_already_past": 0.0388,
+      "persistence_mae": 2.74,
+      "delay_moves_3min_or_more": 0.3546
+     },
+     {
+      "horizon": "30",
+      "train_type": "IC",
+      "targets": 3272,
+      "trips": 1126,
+      "usable": 2860,
+      "usable_in_rule": 2406,
+      "in_rule_usable_share": 0.9942,
+      "cancelled_after_origin": 0.0122,
+      "planned_arrival_already_past": 0.1161,
+      "persistence_mae": 3.47,
+      "delay_moves_3min_or_more": 0.4287
+     },
+     {
+      "horizon": "30",
+      "train_type": "NWB",
+      "targets": 3093,
+      "trips": 3093,
+      "usable": 2746,
+      "usable_in_rule": 2546,
+      "in_rule_usable_share": 0.9949,
+      "cancelled_after_origin": 0.0013,
+      "planned_arrival_already_past": 0.0102,
+      "persistence_mae": 2.23,
+      "delay_moves_3min_or_more": 0.2975
+     },
+     {
+      "horizon": "60",
+      "train_type": "NX",
+      "targets": 54881,
+      "trips": 10836,
+      "usable": 42227,
+      "usable_in_rule": 37329,
+      "in_rule_usable_share": 0.9779,
+      "cancelled_after_origin": 0.0636,
+      "planned_arrival_already_past": 0.0093,
+      "persistence_mae": 7.03,
+      "delay_moves_3min_or_more": 0.6195
+     },
+     {
+      "horizon": "60",
+      "train_type": "S",
+      "targets": 39156,
+      "trips": 18429,
+      "usable": 30234,
+      "usable_in_rule": 27531,
+      "in_rule_usable_share": 0.994,
+      "cancelled_after_origin": 0.0494,
+      "planned_arrival_already_past": 0.0007,
+      "persistence_mae": 4.38,
+      "delay_moves_3min_or_more": 0.4892
+     },
+     {
+      "horizon": "60",
+      "train_type": "ERB",
+      "targets": 21590,
+      "trips": 10149,
+      "usable": 18180,
+      "usable_in_rule": 16657,
+      "in_rule_usable_share": 0.9928,
+      "cancelled_after_origin": 0.018,
+      "planned_arrival_already_past": 0.0015,
+      "persistence_mae": 5.1,
+      "delay_moves_3min_or_more": 0.5381
+     },
+     {
+      "horizon": "60",
+      "train_type": "RE",
+      "targets": 20616,
+      "trips": 8015,
+      "usable": 16332,
+      "usable_in_rule": 14863,
+      "in_rule_usable_share": 0.9925,
+      "cancelled_after_origin": 0.0482,
+      "planned_arrival_already_past": 0.0025,
+      "persistence_mae": 5.21,
+      "delay_moves_3min_or_more": 0.5598
+     },
+     {
+      "horizon": "60",
+      "train_type": "ICE",
+      "targets": 14708,
+      "trips": 6197,
+      "usable": 12904,
+      "usable_in_rule": 10881,
+      "in_rule_usable_share": 0.9921,
+      "cancelled_after_origin": 0.0397,
+      "planned_arrival_already_past": 0.0362,
+      "persistence_mae": 8.64,
+      "delay_moves_3min_or_more": 0.7015
+     },
+     {
+      "horizon": "60",
+      "train_type": "RB",
+      "targets": 10918,
+      "trips": 6021,
+      "usable": 8938,
+      "usable_in_rule": 8282,
+      "in_rule_usable_share": 0.9958,
+      "cancelled_after_origin": 0.0281,
+      "planned_arrival_already_past": 0.0,
+      "persistence_mae": 3.46,
+      "delay_moves_3min_or_more": 0.43
+     },
+     {
+      "horizon": "60",
+      "train_type": "VIA",
+      "targets": 6270,
+      "trips": 3273,
+      "usable": 5297,
+      "usable_in_rule": 4836,
+      "in_rule_usable_share": 0.9875,
+      "cancelled_after_origin": 0.0154,
+      "planned_arrival_already_past": 0.0062,
+      "persistence_mae": 12.31,
+      "delay_moves_3min_or_more": 0.774
+     },
+     {
+      "horizon": "60",
+      "train_type": "RRB",
+      "targets": 5133,
+      "trips": 3704,
+      "usable": 3966,
+      "usable_in_rule": 3687,
+      "in_rule_usable_share": 0.9962,
+      "cancelled_after_origin": 0.0521,
+      "planned_arrival_already_past": 0.0015,
+      "persistence_mae": 3.67,
+      "delay_moves_3min_or_more": 0.3944
+     },
+     {
+      "horizon": "60",
+      "train_type": "IC",
+      "targets": 4916,
+      "trips": 1153,
+      "usable": 4194,
+      "usable_in_rule": 3559,
+      "in_rule_usable_share": 0.9936,
+      "cancelled_after_origin": 0.0307,
+      "planned_arrival_already_past": 0.0315,
+      "persistence_mae": 7.66,
+      "delay_moves_3min_or_more": 0.6314
+     },
+     {
+      "horizon": "60",
+      "train_type": "Bus",
+      "targets": 4282,
+      "trips": 3763,
+      "usable": 1068,
+      "usable_in_rule": 0,
+      "in_rule_usable_share": null,
+      "cancelled_after_origin": 0.0016,
+      "planned_arrival_already_past": 0.0131,
+      "persistence_mae": 3.51,
+      "delay_moves_3min_or_more": 0.2762
+     },
+     {
+      "horizon": "60",
+      "train_type": "WFB",
+      "targets": 2859,
+      "trips": 1529,
+      "usable": 2398,
+      "usable_in_rule": 2188,
+      "in_rule_usable_share": 0.9955,
+      "cancelled_after_origin": 0.0271,
+      "planned_arrival_already_past": 0.005,
+      "persistence_mae": 3.92,
+      "delay_moves_3min_or_more": 0.4671
+     },
+     {
+      "horizon": "60",
+      "train_type": "NWB",
+      "targets": 2517,
+      "trips": 2517,
+      "usable": 2231,
+      "usable_in_rule": 2055,
+      "in_rule_usable_share": 0.9932,
+      "cancelled_after_origin": 0.0076,
+      "planned_arrival_already_past": 0.0,
+      "persistence_mae": 4.23,
+      "delay_moves_3min_or_more": 0.5164
+     }
+    ]
+   },
+   "q6": {
+    "inclusion_rule": {
+     "rail_arrivals": 443428,
+     "observed_without_rule": 0.9112,
+     "kept": 0.8182,
+     "kept_observed": 0.9927,
+     "kept_forecast_only": 0.005,
+     "kept_no_realtime": 0.0023,
+     "dropped_observed": 0.5448
+    },
+    "retention_by_age": [
+     {
+      "stop": "terminus",
+      "age_h": 3,
+      "n": 1931,
+      "still_in_feed": 1.0
+     },
+     {
+      "stop": "terminus",
+      "age_h": 4,
+      "n": 1724,
+      "still_in_feed": 0.9994
+     },
+     {
+      "stop": "terminus",
+      "age_h": 5,
+      "n": 8470,
+      "still_in_feed": 0.9999
+     },
+     {
+      "stop": "terminus",
+      "age_h": 6,
+      "n": 11254,
+      "still_in_feed": 0.9115
+     },
+     {
+      "stop": "terminus",
+      "age_h": 7,
+      "n": 9981,
+      "still_in_feed": 0.2399
+     },
+     {
+      "stop": "terminus",
+      "age_h": 8,
+      "n": 3641,
+      "still_in_feed": 0.0036
+     },
+     {
+      "stop": "terminus",
+      "age_h": 9,
+      "n": 4516,
+      "still_in_feed": 0.002
+     },
+     {
+      "stop": "terminus",
+      "age_h": 10,
+      "n": 10906,
+      "still_in_feed": 0.0009
+     },
+     {
+      "stop": "terminus",
+      "age_h": 11,
+      "n": 13185,
+      "still_in_feed": 0.0033
+     },
+     {
+      "stop": "terminus",
+      "age_h": 12,
+      "n": 10450,
+      "still_in_feed": 0.0119
+     },
+     {
+      "stop": "terminus",
+      "age_h": 13,
+      "n": 6309,
+      "still_in_feed": 0.0228
+     },
+     {
+      "stop": "through",
+      "age_h": 3,
+      "n": 5569,
+      "still_in_feed": 0.9998
+     },
+     {
+      "stop": "through",
+      "age_h": 4,
+      "n": 4509,
+      "still_in_feed": 1.0
+     },
+     {
+      "stop": "through",
+      "age_h": 5,
+      "n": 27153,
+      "still_in_feed": 0.9998
+     },
+     {
+      "stop": "through",
+      "age_h": 6,
+      "n": 36987,
+      "still_in_feed": 0.9893
+     },
+     {
+      "stop": "through",
+      "age_h": 7,
+      "n": 32460,
+      "still_in_feed": 0.7624
+     },
+     {
+      "stop": "through",
+      "age_h": 8,
+      "n": 10810,
+      "still_in_feed": 0.2814
+     },
+     {
+      "stop": "through",
+      "age_h": 9,
+      "n": 12362,
+      "still_in_feed": 0.0735
+     },
+     {
+      "stop": "through",
+      "age_h": 10,
+      "n": 31829,
+      "still_in_feed": 0.0465
+     },
+     {
+      "stop": "through",
+      "age_h": 11,
+      "n": 40139,
+      "still_in_feed": 0.0389
+     },
+     {
+      "stop": "through",
+      "age_h": 12,
+      "n": 32819,
+      "still_in_feed": 0.0323
+     },
+     {
+      "stop": "through",
+      "age_h": 13,
+      "n": 18930,
+      "still_in_feed": 0.0281
+     }
+    ],
+    "retention_by_status_7_to_10h": [
+     {
+      "stop": "terminus",
+      "status": "cancelled",
+      "n": 1601,
+      "still_in_feed": 0.1518
+     },
+     {
+      "stop": "terminus",
+      "status": "delay 6-29",
+      "n": 4764,
+      "still_in_feed": 0.1826
+     },
+     {
+      "stop": "terminus",
+      "status": "delay <6",
+      "n": 11299,
+      "still_in_feed": 0.0924
+     },
+     {
+      "stop": "terminus",
+      "status": "delay >=30",
+      "n": 474,
+      "still_in_feed": 0.5464
+     },
+     {
+      "stop": "through",
+      "status": "cancelled",
+      "n": 5460,
+      "still_in_feed": 0.5136
+     },
+     {
+      "stop": "through",
+      "status": "delay 6-29",
+      "n": 14797,
+      "still_in_feed": 0.5942
+     },
+     {
+      "stop": "through",
+      "status": "delay <6",
+      "n": 32927,
+      "still_in_feed": 0.4565
+     },
+     {
+      "stop": "through",
+      "status": "delay >=30",
+      "n": 2448,
+      "still_in_feed": 0.8452
+     }
+    ],
+    "by_gap": [
+     {
+      "event": "arrival, terminus",
+      "next_poll_after": "a: 0-2h",
+      "events": 35308,
+      "no_realtime": 0.0981,
+      "only_forecast": 0.015,
+      "observed": 0.8869,
+      "mean_delay_processed": 6.13,
+      "share_6min_processed": 0.3133,
+      "mean_delay_observed": 6.5,
+      "share_6min_observed": 0.3395,
+      "share_30min_observed": 0.0405
+     },
+     {
+      "event": "arrival, terminus",
+      "next_poll_after": "b: 2-4h",
+      "events": 37962,
+      "no_realtime": 0.0916,
+      "only_forecast": 0.0001,
+      "observed": 0.9083,
+      "mean_delay_processed": 6.05,
+      "share_6min_processed": 0.3141,
+      "mean_delay_observed": 6.64,
+      "share_6min_observed": 0.3457,
+      "share_30min_observed": 0.0399
+     },
+     {
+      "event": "arrival, terminus",
+      "next_poll_after": "c: 4-6h",
+      "events": 26374,
+      "no_realtime": 0.0879,
+      "only_forecast": 0.0,
+      "observed": 0.9121,
+      "mean_delay_processed": 5.9,
+      "share_6min_processed": 0.3112,
+      "mean_delay_observed": 6.46,
+      "share_6min_observed": 0.3411,
+      "share_30min_observed": 0.0381
+     },
+     {
+      "event": "arrival, terminus",
+      "next_poll_after": "d: 6-7h",
+      "events": 6541,
+      "no_realtime": 0.1613,
+      "only_forecast": 0.0278,
+      "observed": 0.8109,
+      "mean_delay_processed": 5.42,
+      "share_6min_processed": 0.2874,
+      "mean_delay_observed": 6.68,
+      "share_6min_observed": 0.3541,
+      "share_30min_observed": 0.0413
+     },
+     {
+      "event": "arrival, terminus",
+      "next_poll_after": "e: 7-8h",
+      "events": 5372,
+      "no_realtime": 0.4496,
+      "only_forecast": 0.3189,
+      "observed": 0.2316,
+      "mean_delay_processed": 2.86,
+      "share_6min_processed": 0.132,
+      "mean_delay_observed": 11.03,
+      "share_6min_observed": 0.4944,
+      "share_30min_observed": 0.1053
+     },
+     {
+      "event": "arrival, terminus",
+      "next_poll_after": "f: 8-10h",
+      "events": 7528,
+      "no_realtime": 0.3084,
+      "only_forecast": 0.6578,
+      "observed": 0.0337,
+      "mean_delay_processed": 1.89,
+      "share_6min_processed": 0.0996,
+      "mean_delay_observed": 9.18,
+      "share_6min_observed": 0.3858,
+      "share_30min_observed": 0.0748
+     },
+     {
+      "event": "arrival, terminus",
+      "next_poll_after": "g: >10h",
+      "events": 1318,
+      "no_realtime": 0.1677,
+      "only_forecast": 0.7785,
+      "observed": 0.0539,
+      "mean_delay_processed": 3.23,
+      "share_6min_processed": 0.1783,
+      "mean_delay_observed": 3.66,
+      "share_6min_observed": 0.1972,
+      "share_30min_observed": 0.0282
+     },
+     {
+      "event": "arrival, through",
+      "next_poll_after": "a: 0-2h",
+      "events": 98359,
+      "no_realtime": 0.0396,
+      "only_forecast": 0.0132,
+      "observed": 0.9472,
+      "mean_delay_processed": 7.85,
+      "share_6min_processed": 0.3616,
+      "mean_delay_observed": 7.95,
+      "share_6min_observed": 0.3701,
+      "share_30min_observed": 0.0595
+     },
+     {
+      "event": "arrival, through",
+      "next_poll_after": "b: 2-4h",
+      "events": 108106,
+      "no_realtime": 0.0365,
+      "only_forecast": 0.0001,
+      "observed": 0.9634,
+      "mean_delay_processed": 7.76,
+      "share_6min_processed": 0.3624,
+      "mean_delay_observed": 8.05,
+      "share_6min_observed": 0.3761,
+      "share_30min_observed": 0.0585
+     },
+     {
+      "event": "arrival, through",
+      "next_poll_after": "c: 4-6h",
+      "events": 81708,
+      "no_realtime": 0.0318,
+      "only_forecast": 0.0,
+      "observed": 0.9682,
+      "mean_delay_processed": 7.35,
+      "share_6min_processed": 0.3481,
+      "mean_delay_observed": 7.59,
+      "share_6min_observed": 0.3595,
+      "share_30min_observed": 0.0531
+     },
+     {
+      "event": "arrival, through",
+      "next_poll_after": "d: 6-7h",
+      "events": 21008,
+      "no_realtime": 0.0417,
+      "only_forecast": 0.002,
+      "observed": 0.9563,
+      "mean_delay_processed": 7.31,
+      "share_6min_processed": 0.3375,
+      "mean_delay_observed": 7.64,
+      "share_6min_observed": 0.353,
+      "share_30min_observed": 0.0558
+     },
+     {
+      "event": "arrival, through",
+      "next_poll_after": "e: 7-8h",
+      "events": 16785,
+      "no_realtime": 0.2153,
+      "only_forecast": 0.091,
+      "observed": 0.6937,
+      "mean_delay_processed": 6.05,
+      "share_6min_processed": 0.276,
+      "mean_delay_observed": 8.64,
+      "share_6min_observed": 0.3927,
+      "share_30min_observed": 0.0669
+     },
+     {
+      "event": "arrival, through",
+      "next_poll_after": "f: 8-10h",
+      "events": 22967,
+      "no_realtime": 0.2682,
+      "only_forecast": 0.4992,
+      "observed": 0.2326,
+      "mean_delay_processed": 4.04,
+      "share_6min_processed": 0.1872,
+      "mean_delay_observed": 12.1,
+      "share_6min_observed": 0.5104,
+      "share_30min_observed": 0.116
+     },
+     {
+      "event": "arrival, through",
+      "next_poll_after": "g: >10h",
+      "events": 7212,
+      "no_realtime": 0.5176,
+      "only_forecast": 0.4261,
+      "observed": 0.0563,
+      "mean_delay_processed": 2.31,
+      "share_6min_processed": 0.1174,
+      "mean_delay_observed": 10.28,
+      "share_6min_observed": 0.4581,
+      "share_30min_observed": 0.1108
+     },
+     {
+      "event": "departure",
+      "next_poll_after": "a: 0-2h",
+      "events": 131145,
+      "no_realtime": 0.055,
+      "only_forecast": 0.0104,
+      "observed": 0.9346,
+      "mean_delay_processed": 6.64,
+      "share_6min_processed": 0.3091,
+      "mean_delay_observed": 6.85,
+      "share_6min_observed": 0.3215,
+      "share_30min_observed": 0.0488
+     },
+     {
+      "event": "departure",
+      "next_poll_after": "b: 2-4h",
+      "events": 145191,
+      "no_realtime": 0.0516,
+      "only_forecast": 0.0001,
+      "observed": 0.9484,
+      "mean_delay_processed": 6.56,
+      "share_6min_processed": 0.3097,
+      "mean_delay_observed": 6.91,
+      "share_6min_observed": 0.3265,
+      "share_30min_observed": 0.0476
+     },
+     {
+      "event": "departure",
+      "next_poll_after": "c: 4-6h",
+      "events": 110564,
+      "no_realtime": 0.0453,
+      "only_forecast": 0.0,
+      "observed": 0.9547,
+      "mean_delay_processed": 6.22,
+      "share_6min_processed": 0.2981,
+      "mean_delay_observed": 6.51,
+      "share_6min_observed": 0.3122,
+      "share_30min_observed": 0.043
+     },
+     {
+      "event": "departure",
+      "next_poll_after": "d: 6-7h",
+      "events": 28651,
+      "no_realtime": 0.0531,
+      "only_forecast": 0.002,
+      "observed": 0.945,
+      "mean_delay_processed": 6.11,
+      "share_6min_processed": 0.2876,
+      "mean_delay_observed": 6.46,
+      "share_6min_observed": 0.3044,
+      "share_30min_observed": 0.0442
+     },
+     {
+      "event": "departure",
+      "next_poll_after": "e: 7-8h",
+      "events": 22999,
+      "no_realtime": 0.2259,
+      "only_forecast": 0.0852,
+      "observed": 0.6889,
+      "mean_delay_processed": 5.06,
+      "share_6min_processed": 0.2354,
+      "mean_delay_observed": 7.27,
+      "share_6min_observed": 0.3372,
+      "share_30min_observed": 0.0537
+     },
+     {
+      "event": "departure",
+      "next_poll_after": "f: 8-10h",
+      "events": 30619,
+      "no_realtime": 0.3125,
+      "only_forecast": 0.4607,
+      "observed": 0.2268,
+      "mean_delay_processed": 3.39,
+      "share_6min_processed": 0.1575,
+      "mean_delay_observed": 10.7,
+      "share_6min_observed": 0.4583,
+      "share_30min_observed": 0.0966
+     },
+     {
+      "event": "departure",
+      "next_poll_after": "g: >10h",
+      "events": 8498,
+      "no_realtime": 0.4879,
+      "only_forecast": 0.4547,
+      "observed": 0.0574,
+      "mean_delay_processed": 2.19,
+      "share_6min_processed": 0.1097,
+      "mean_delay_observed": 10.22,
+      "share_6min_observed": 0.4406,
+      "share_30min_observed": 0.1127
+     }
+    ],
+    "same_hours_10_to_16": [
+     {
+      "event": "arrival, terminus",
+      "poll_later_than_7h": false,
+      "events": 33800,
+      "no_realtime": 0.1005,
+      "only_forecast": 0.0132,
+      "observed": 0.8863,
+      "mean_delay_processed": 5.75,
+      "share_6min_processed": 0.3109,
+      "mean_delay_observed": 6.24,
+      "share_6min_observed": 0.3412,
+      "share_30min_observed": 0.0345
+     },
+     {
+      "event": "arrival, terminus",
+      "poll_later_than_7h": true,
+      "events": 10796,
+      "no_realtime": 0.337,
+      "only_forecast": 0.5663,
+      "observed": 0.0967,
+      "mean_delay_processed": 2.31,
+      "share_6min_processed": 0.1204,
+      "mean_delay_observed": 10.24,
+      "share_6min_observed": 0.4722,
+      "share_30min_observed": 0.0939
+     },
+     {
+      "event": "arrival, through",
+      "poll_later_than_7h": false,
+      "events": 103220,
+      "no_realtime": 0.0367,
+      "only_forecast": 0.0103,
+      "observed": 0.953,
+      "mean_delay_processed": 7.46,
+      "share_6min_processed": 0.3589,
+      "mean_delay_observed": 7.58,
+      "share_6min_observed": 0.3676,
+      "share_30min_observed": 0.0537
+     },
+     {
+      "event": "arrival, through",
+      "poll_later_than_7h": true,
+      "events": 35417,
+      "no_realtime": 0.2577,
+      "only_forecast": 0.3862,
+      "observed": 0.3561,
+      "mean_delay_processed": 4.66,
+      "share_6min_processed": 0.2221,
+      "mean_delay_observed": 10.06,
+      "share_6min_observed": 0.4564,
+      "share_30min_observed": 0.0825
+     },
+     {
+      "event": "departure",
+      "poll_later_than_7h": false,
+      "events": 137509,
+      "no_realtime": 0.0514,
+      "only_forecast": 0.0082,
+      "observed": 0.9404,
+      "mean_delay_processed": 6.37,
+      "share_6min_processed": 0.3104,
+      "mean_delay_observed": 6.59,
+      "share_6min_observed": 0.3229,
+      "share_30min_observed": 0.0438
+     },
+     {
+      "event": "departure",
+      "poll_later_than_7h": true,
+      "events": 46364,
+      "no_realtime": 0.2804,
+      "only_forecast": 0.3654,
+      "observed": 0.3542,
+      "mean_delay_processed": 3.99,
+      "share_6min_processed": 0.1919,
+      "mean_delay_observed": 8.82,
+      "share_6min_observed": 0.4059,
+      "share_30min_observed": 0.0695
+     }
+    ],
+    "by_hour": [
+     {
+      "hour": 0,
+      "mean_h_to_poll": 2.28,
+      "events": 9563,
+      "no_realtime": 0.0819,
+      "only_forecast": 0.0174,
+      "observed": 0.9008,
+      "mean_delay_processed": 6.18,
+      "share_6min_processed": 0.2601,
+      "mean_delay_observed": 6.53,
+      "share_6min_observed": 0.2816,
+      "share_30min_observed": 0.06
+     },
+     {
+      "hour": 1,
+      "mean_h_to_poll": 2.7,
+      "events": 5863,
+      "no_realtime": 0.1129,
+      "only_forecast": 0.1306,
+      "observed": 0.7564,
+      "mean_delay_processed": 5.64,
+      "share_6min_processed": 0.2279,
+      "mean_delay_observed": 5.51,
+      "share_6min_observed": 0.2395,
+      "share_30min_observed": 0.0381
+     },
+     {
+      "hour": 2,
+      "mean_h_to_poll": 7.26,
+      "events": 3556,
+      "no_realtime": 0.2208,
+      "only_forecast": 0.4308,
+      "observed": 0.3484,
+      "mean_delay_processed": 3.83,
+      "share_6min_processed": 0.14,
+      "mean_delay_observed": 7.7,
+      "share_6min_observed": 0.2663,
+      "share_30min_observed": 0.0767
+     },
+     {
+      "hour": 3,
+      "mean_h_to_poll": 8.64,
+      "events": 3042,
+      "no_realtime": 0.3619,
+      "only_forecast": 0.2252,
+      "observed": 0.4129,
+      "mean_delay_processed": 3.41,
+      "share_6min_processed": 0.1206,
+      "mean_delay_observed": 7.63,
+      "share_6min_observed": 0.2627,
+      "share_30min_observed": 0.0844
+     },
+     {
+      "hour": 4,
+      "mean_h_to_poll": 7.32,
+      "events": 4914,
+      "no_realtime": 0.2434,
+      "only_forecast": 0.035,
+      "observed": 0.7216,
+      "mean_delay_processed": 3.21,
+      "share_6min_processed": 0.1345,
+      "mean_delay_observed": 4.43,
+      "share_6min_observed": 0.1858,
+      "share_30min_observed": 0.0358
+     },
+     {
+      "hour": 5,
+      "mean_h_to_poll": 6.18,
+      "events": 14988,
+      "no_realtime": 0.1031,
+      "only_forecast": 0.0117,
+      "observed": 0.8852,
+      "mean_delay_processed": 4.42,
+      "share_6min_processed": 0.2131,
+      "mean_delay_observed": 4.99,
+      "share_6min_observed": 0.2407,
+      "share_30min_observed": 0.0269
+     },
+     {
+      "hour": 6,
+      "mean_h_to_poll": 5.39,
+      "events": 22690,
+      "no_realtime": 0.0487,
+      "only_forecast": 0.0,
+      "observed": 0.9513,
+      "mean_delay_processed": 5.48,
+      "share_6min_processed": 0.2837,
+      "mean_delay_observed": 5.76,
+      "share_6min_observed": 0.2982,
+      "share_30min_observed": 0.0271
+     },
+     {
+      "hour": 7,
+      "mean_h_to_poll": 4.39,
+      "events": 25311,
+      "no_realtime": 0.0508,
+      "only_forecast": 0.0,
+      "observed": 0.9492,
+      "mean_delay_processed": 6.34,
+      "share_6min_processed": 0.3395,
+      "mean_delay_observed": 6.68,
+      "share_6min_observed": 0.3576,
+      "share_30min_observed": 0.0351
+     },
+     {
+      "hour": 8,
+      "mean_h_to_poll": 3.37,
+      "events": 25684,
+      "no_realtime": 0.051,
+      "only_forecast": 0.0,
+      "observed": 0.9489,
+      "mean_delay_processed": 6.69,
+      "share_6min_processed": 0.3619,
+      "mean_delay_observed": 7.04,
+      "share_6min_observed": 0.3813,
+      "share_30min_observed": 0.0399
+     },
+     {
+      "hour": 9,
+      "mean_h_to_poll": 2.48,
+      "events": 25745,
+      "no_realtime": 0.0512,
+      "only_forecast": 0.0012,
+      "observed": 0.9476,
+      "mean_delay_processed": 7.09,
+      "share_6min_processed": 0.36,
+      "mean_delay_observed": 7.41,
+      "share_6min_observed": 0.3789,
+      "share_30min_observed": 0.0456
+     },
+     {
+      "hour": 10,
+      "mean_h_to_poll": 3.32,
+      "events": 25521,
+      "no_realtime": 0.0519,
+      "only_forecast": 0.0355,
+      "observed": 0.9126,
+      "mean_delay_processed": 6.94,
+      "share_6min_processed": 0.3449,
+      "mean_delay_observed": 7.13,
+      "share_6min_observed": 0.3598,
+      "share_30min_observed": 0.0472
+     },
+     {
+      "hour": 11,
+      "mean_h_to_poll": 4.72,
+      "events": 25753,
+      "no_realtime": 0.0663,
+      "only_forecast": 0.1276,
+      "observed": 0.8061,
+      "mean_delay_processed": 6.35,
+      "share_6min_processed": 0.3248,
+      "mean_delay_observed": 7.07,
+      "share_6min_observed": 0.3646,
+      "share_30min_observed": 0.0439
+     },
+     {
+      "hour": 12,
+      "mean_h_to_poll": 6.29,
+      "events": 26086,
+      "no_realtime": 0.1086,
+      "only_forecast": 0.28,
+      "observed": 0.6114,
+      "mean_delay_processed": 5.8,
+      "share_6min_processed": 0.2871,
+      "mean_delay_observed": 7.44,
+      "share_6min_observed": 0.3623,
+      "share_30min_observed": 0.0518
+     },
+     {
+      "hour": 13,
+      "mean_h_to_poll": 6.6,
+      "events": 26345,
+      "no_realtime": 0.1628,
+      "only_forecast": 0.2243,
+      "observed": 0.6129,
+      "mean_delay_processed": 5.71,
+      "share_6min_processed": 0.2716,
+      "mean_delay_observed": 8.46,
+      "share_6min_observed": 0.3956,
+      "share_30min_observed": 0.0655
+     },
+     {
+      "hour": 14,
+      "mean_h_to_poll": 5.62,
+      "events": 26349,
+      "no_realtime": 0.1683,
+      "only_forecast": 0.0913,
+      "observed": 0.7404,
+      "mean_delay_processed": 5.98,
+      "share_6min_processed": 0.2855,
+      "mean_delay_observed": 7.87,
+      "share_6min_observed": 0.3765,
+      "share_30min_observed": 0.0565
+     },
+     {
+      "hour": 15,
+      "mean_h_to_poll": 5.01,
+      "events": 26504,
+      "no_realtime": 0.1199,
+      "only_forecast": 0.03,
+      "observed": 0.8501,
+      "mean_delay_processed": 6.42,
+      "share_6min_processed": 0.3175,
+      "mean_delay_observed": 7.47,
+      "share_6min_observed": 0.3712,
+      "share_30min_observed": 0.0523
+     },
+     {
+      "hour": 16,
+      "mean_h_to_poll": 5.12,
+      "events": 26675,
+      "no_realtime": 0.0819,
+      "only_forecast": 0.0261,
+      "observed": 0.892,
+      "mean_delay_processed": 6.89,
+      "share_6min_processed": 0.3363,
+      "mean_delay_observed": 7.59,
+      "share_6min_observed": 0.3702,
+      "share_30min_observed": 0.0537
+     },
+     {
+      "hour": 17,
+      "mean_h_to_poll": 4.88,
+      "events": 27051,
+      "no_realtime": 0.0658,
+      "only_forecast": 0.0257,
+      "observed": 0.9085,
+      "mean_delay_processed": 7.72,
+      "share_6min_processed": 0.3667,
+      "mean_delay_observed": 8.43,
+      "share_6min_observed": 0.4,
+      "share_30min_observed": 0.0626
+     },
+     {
+      "hour": 18,
+      "mean_h_to_poll": 4.07,
+      "events": 26349,
+      "no_realtime": 0.0594,
+      "only_forecast": 0.0107,
+      "observed": 0.93,
+      "mean_delay_processed": 7.88,
+      "share_6min_processed": 0.3655,
+      "mean_delay_observed": 8.44,
+      "share_6min_observed": 0.3914,
+      "share_30min_observed": 0.0626
+     },
+     {
+      "hour": 19,
+      "mean_h_to_poll": 3.3,
+      "events": 25526,
+      "no_realtime": 0.0556,
+      "only_forecast": 0.0,
+      "observed": 0.9444,
+      "mean_delay_processed": 8.46,
+      "share_6min_processed": 0.3856,
+      "mean_delay_observed": 8.95,
+      "share_6min_observed": 0.4083,
+      "share_30min_observed": 0.0701
+     },
+     {
+      "hour": 20,
+      "mean_h_to_poll": 3.02,
+      "events": 23831,
+      "no_realtime": 0.0604,
+      "only_forecast": 0.0,
+      "observed": 0.9396,
+      "mean_delay_processed": 8.91,
+      "share_6min_processed": 0.3855,
+      "mean_delay_observed": 9.49,
+      "share_6min_observed": 0.4102,
+      "share_30min_observed": 0.0761
+     },
+     {
+      "hour": 21,
+      "mean_h_to_poll": 3.38,
+      "events": 20411,
+      "no_realtime": 0.0502,
+      "only_forecast": 0.0002,
+      "observed": 0.9496,
+      "mean_delay_processed": 9.29,
+      "share_6min_processed": 0.3848,
+      "mean_delay_observed": 9.75,
+      "share_6min_observed": 0.405,
+      "share_30min_observed": 0.0868
+     },
+     {
+      "hour": 22,
+      "mean_h_to_poll": 3.03,
+      "events": 15447,
+      "no_realtime": 0.0552,
+      "only_forecast": 0.0002,
+      "observed": 0.9446,
+      "mean_delay_processed": 8.05,
+      "share_6min_processed": 0.3445,
+      "mean_delay_observed": 8.49,
+      "share_6min_observed": 0.3645,
+      "share_30min_observed": 0.071
+     },
+     {
+      "hour": 23,
+      "mean_h_to_poll": 2.66,
+      "events": 13344,
+      "no_realtime": 0.0731,
+      "only_forecast": 0.0005,
+      "observed": 0.9263,
+      "mean_delay_processed": 7.31,
+      "share_6min_processed": 0.3164,
+      "mean_delay_observed": 7.84,
+      "share_6min_observed": 0.341,
+      "share_30min_observed": 0.0659
+     }
+    ],
+    "cancelled_by_gap": [
+     {
+      "poll_later_than_7h": false,
+      "events": 148973,
+      "cancelled": 0.0802
+     },
+     {
+      "poll_later_than_7h": true,
+      "events": 48377,
+      "cancelled": 0.0447
+     }
+    ]
+   },
+   "q7": {
+    "all": {
+     "events": 513955,
+     "cancelled": 0.0728,
+     "no_change_row": 0.0626,
+     "row_without_time": 0.0154,
+     "confirmed_on_time": 0.1891,
+     "changed_time": 0.6601,
+     "zero_delay_rows_unconfirmed": 0.2921,
+     "missing_whole_trip_silent": 0.9296
+    },
+    "all_polled_within_6h": {
+     "events": 420239,
+     "cancelled": 0.0772,
+     "no_change_row": 0.0315,
+     "row_without_time": 0.0154,
+     "confirmed_on_time": 0.1744,
+     "changed_time": 0.7016,
+     "zero_delay_rows_unconfirmed": 0.2119,
+     "missing_whole_trip_silent": 0.9814
+    },
+    "rail_only_polled_within_6h": {
+     "events": 395166,
+     "cancelled": 0.0819,
+     "no_change_row": 0.0012,
+     "row_without_time": 0.0009,
+     "confirmed_on_time": 0.1769,
+     "changed_time": 0.7391,
+     "zero_delay_rows_unconfirmed": 0.0119,
+     "missing_whole_trip_silent": 0.5653
+    },
+    "by_type": [
+     {
+      "train_type": "S",
+      "events": 141278,
+      "cancelled": 0.0808,
+      "no_change_row": 0.0458,
+      "row_without_time": 0.003,
+      "confirmed_on_time": 0.2145,
+      "changed_time": 0.656,
+      "zero_delay_rows_unconfirmed": 0.1851,
+      "missing_whole_trip_silent": 0.822
+     },
+     {
+      "train_type": "NX",
+      "events": 95554,
+      "cancelled": 0.126,
+      "no_change_row": 0.0089,
+      "row_without_time": 0.0042,
+      "confirmed_on_time": 0.1573,
+      "changed_time": 0.7037,
+      "zero_delay_rows_unconfirmed": 0.0765,
+      "missing_whole_trip_silent": 0.6707
+     },
+     {
+      "train_type": "ERB",
+      "events": 45917,
+      "cancelled": 0.0414,
+      "no_change_row": 0.0233,
+      "row_without_time": 0.0003,
+      "confirmed_on_time": 0.2341,
+      "changed_time": 0.7009,
+      "zero_delay_rows_unconfirmed": 0.0916,
+      "missing_whole_trip_silent": 0.7989
+     },
+     {
+      "train_type": "RB",
+      "events": 44043,
+      "cancelled": 0.0408,
+      "no_change_row": 0.0483,
+      "row_without_time": 0.0011,
+      "confirmed_on_time": 0.2545,
+      "changed_time": 0.6554,
+      "zero_delay_rows_unconfirmed": 0.1625,
+      "missing_whole_trip_silent": 0.8014
+     },
+     {
+      "train_type": "RE",
+      "events": 41097,
+      "cancelled": 0.083,
+      "no_change_row": 0.0331,
+      "row_without_time": 0.0022,
+      "confirmed_on_time": 0.1492,
+      "changed_time": 0.7324,
+      "zero_delay_rows_unconfirmed": 0.1915,
+      "missing_whole_trip_silent": 0.8182
+     },
+     {
+      "train_type": "Bus",
+      "events": 33176,
+      "cancelled": 0.0017,
+      "no_change_row": 0.582,
+      "row_without_time": 0.2065,
+      "confirmed_on_time": 0.1173,
+      "changed_time": 0.0925,
+      "zero_delay_rows_unconfirmed": 0.8705,
+      "missing_whole_trip_silent": 0.9995
+     },
+     {
+      "train_type": "ICE",
+      "events": 29397,
+      "cancelled": 0.062,
+      "no_change_row": 0.0005,
+      "row_without_time": 0.0,
+      "confirmed_on_time": 0.0859,
+      "changed_time": 0.8515,
+      "zero_delay_rows_unconfirmed": 0.0059,
+      "missing_whole_trip_silent": 0.8
+     },
+     {
+      "train_type": "VIA",
+      "events": 25780,
+      "cancelled": 0.033,
+      "no_change_row": 0.0311,
+      "row_without_time": 0.0027,
+      "confirmed_on_time": 0.1709,
+      "changed_time": 0.7623,
+      "zero_delay_rows_unconfirmed": 0.1652,
+      "missing_whole_trip_silent": 0.7878
+     },
+     {
+      "train_type": "RRB",
+      "events": 17857,
+      "cancelled": 0.1125,
+      "no_change_row": 0.0009,
+      "row_without_time": 0.001,
+      "confirmed_on_time": 0.2658,
+      "changed_time": 0.6199,
+      "zero_delay_rows_unconfirmed": 0.0069,
+      "missing_whole_trip_silent": 0.7273
+     },
+     {
+      "train_type": "R",
+      "events": 11836,
+      "cancelled": 0.0452,
+      "no_change_row": 0.0004,
+      "row_without_time": 0.0,
+      "confirmed_on_time": 0.2436,
+      "changed_time": 0.7108,
+      "zero_delay_rows_unconfirmed": 0.0017,
+      "missing_whole_trip_silent": 0.4
+     },
+     {
+      "train_type": "IC",
+      "events": 6894,
+      "cancelled": 0.0901,
+      "no_change_row": 0.0001,
+      "row_without_time": 0.0,
+      "confirmed_on_time": 0.0866,
+      "changed_time": 0.8232,
+      "zero_delay_rows_unconfirmed": 0.0017,
+      "missing_whole_trip_silent": 0.0
+     },
+     {
+      "train_type": "WFB",
+      "events": 4217,
+      "cancelled": 0.0465,
+      "no_change_row": 0.0002,
+      "row_without_time": 0.0,
+      "confirmed_on_time": 0.291,
+      "changed_time": 0.6623,
+      "zero_delay_rows_unconfirmed": 0.0008,
+      "missing_whole_trip_silent": 0.0
+     },
+     {
+      "train_type": "NWB",
+      "events": 3314,
+      "cancelled": 0.0127,
+      "no_change_row": 0.0012,
+      "row_without_time": 0.0003,
+      "confirmed_on_time": 0.1494,
+      "changed_time": 0.8365,
+      "zero_delay_rows_unconfirmed": 0.01,
+      "missing_whole_trip_silent": 0.0
+     },
+     {
+      "train_type": "TR",
+      "events": 3198,
+      "cancelled": 0.0704,
+      "no_change_row": 0.0,
+      "row_without_time": 0.0,
+      "confirmed_on_time": 0.1091,
+      "changed_time": 0.8205,
+      "zero_delay_rows_unconfirmed": 0.0,
+      "missing_whole_trip_silent": null
+     },
+     {
+      "train_type": "HLB",
+      "events": 2838,
+      "cancelled": 0.0462,
+      "no_change_row": 0.0095,
+      "row_without_time": 0.0011,
+      "confirmed_on_time": 0.2643,
+      "changed_time": 0.679,
+      "zero_delay_rows_unconfirmed": 0.0385,
+      "missing_whole_trip_silent": 0.2333
+     },
+     {
+      "train_type": "RTB",
+      "events": 2274,
+      "cancelled": 0.007,
+      "no_change_row": 0.0075,
+      "row_without_time": 0.0004,
+      "confirmed_on_time": 0.4938,
+      "changed_time": 0.4912,
+      "zero_delay_rows_unconfirmed": 0.0158,
+      "missing_whole_trip_silent": 1.0
+     },
+     {
+      "train_type": "TRI",
+      "events": 1415,
+      "cancelled": 0.0855,
+      "no_change_row": 0.0509,
+      "row_without_time": 0.0021,
+      "confirmed_on_time": 0.1943,
+      "changed_time": 0.6671,
+      "zero_delay_rows_unconfirmed": 0.2143,
+      "missing_whole_trip_silent": 0.8267
+     },
+     {
+      "train_type": "FLX",
+      "events": 1397,
+      "cancelled": 0.0458,
+      "no_change_row": 0.0079,
+      "row_without_time": 0.0021,
+      "confirmed_on_time": 0.058,
+      "changed_time": 0.8862,
+      "zero_delay_rows_unconfirmed": 0.1474,
+      "missing_whole_trip_silent": 0.0
+     },
+     {
+      "train_type": "SBH",
+      "events": 1147,
+      "cancelled": 0.0314,
+      "no_change_row": 0.0,
+      "row_without_time": 0.0,
+      "confirmed_on_time": 0.3208,
+      "changed_time": 0.6478,
+      "zero_delay_rows_unconfirmed": 0.0,
+      "missing_whole_trip_silent": null
+     }
+    ],
+    "days_with_most_missing_plan": [
+     {
+      "day": "2026-10-24",
+      "stops": 22592,
+      "no_plan": 0.0946
+     },
+     {
+      "day": "2026-10-25",
+      "stops": 19359,
+      "no_plan": 0.0767
+     },
+     {
+      "day": "2026-10-31",
+      "stops": 19403,
+      "no_plan": 0.0428
+     },
+     {
+      "day": "2026-10-26",
+      "stops": 22926,
+      "no_plan": 0.0416
+     },
+     {
+      "day": "2026-10-07",
+      "stops": 22147,
+      "no_plan": 0.0285
+     }
+    ],
+    "has_plan_record": {
+     "stops": 659397,
+     "has_plan": 0.97636,
+     "additional": 0.00233,
+     "replacement": 0.01052
+    }
+   }
+  }
+ },
+ "poll_cadence": [
+  {
+   "month": "2025-11",
+   "polls": 113,
+   "per_day": 3.77,
+   "median_gap_h": 6.0,
+   "max_gap_h": 27.5,
+   "time_in_gaps_over_7h": 0.088,
+   "time_over_7h_before_next_poll": 0.059
+  },
+  {
+   "month": "2025-12",
+   "polls": 125,
+   "per_day": 4.03,
+   "median_gap_h": 6.0,
+   "max_gap_h": 10.1,
+   "time_in_gaps_over_7h": 0.014,
+   "time_over_7h_before_next_poll": 0.004
+  },
+  {
+   "month": "2026-01",
+   "polls": 124,
+   "per_day": 4.0,
+   "median_gap_h": 6.0,
+   "max_gap_h": 11.2,
+   "time_in_gaps_over_7h": 0.025,
+   "time_over_7h_before_next_poll": 0.006
+  },
+  {
+   "month": "2026-02",
+   "polls": 111,
+   "per_day": 3.96,
+   "median_gap_h": 6.0,
+   "max_gap_h": 12.5,
+   "time_in_gaps_over_7h": 0.031,
+   "time_over_7h_before_next_poll": 0.01
+  },
+  {
+   "month": "2026-03",
+   "polls": 123,
+   "per_day": 3.97,
+   "median_gap_h": 6.0,
+   "max_gap_h": 12.4,
+   "time_in_gaps_over_7h": 0.017,
+   "time_over_7h_before_next_poll": 0.007
+  },
+  {
+   "month": "2026-04",
+   "polls": 118,
+   "per_day": 3.93,
+   "median_gap_h": 5.9,
+   "max_gap_h": 18.2,
+   "time_in_gaps_over_7h": 0.045,
+   "time_over_7h_before_next_poll": 0.016
+  },
+  {
+   "month": "2026-05",
+   "polls": 124,
+   "per_day": 4.0,
+   "median_gap_h": 5.8,
+   "max_gap_h": 7.2,
+   "time_in_gaps_over_7h": 0.096,
+   "time_over_7h_before_next_poll": 0.002
+  },
+  {
+   "month": "2026-06",
+   "polls": 120,
+   "per_day": 4.0,
+   "median_gap_h": 5.8,
+   "max_gap_h": 8.9,
+   "time_in_gaps_over_7h": 0.134,
+   "time_over_7h_before_next_poll": 0.008
+  },
+  {
+   "month": "2026-07",
+   "polls": 114,
+   "per_day": 3.68,
+   "median_gap_h": 5.6,
+   "max_gap_h": 13.8,
+   "time_in_gaps_over_7h": 0.482,
+   "time_over_7h_before_next_poll": 0.135
+  },
+  {
+   "month": "2026-08",
+   "polls": 147,
+   "per_day": 4.74,
+   "median_gap_h": 5.8,
+   "max_gap_h": 14.4,
+   "time_in_gaps_over_7h": 0.194,
+   "time_over_7h_before_next_poll": 0.052
+  },
+  {
+   "month": "2026-09",
+   "polls": 141,
+   "per_day": 4.7,
+   "median_gap_h": 5.0,
+   "max_gap_h": 11.5,
+   "time_in_gaps_over_7h": 0.443,
+   "time_over_7h_before_next_poll": 0.093
+  },
+  {
+   "month": "2026-10",
+   "polls": 125,
+   "per_day": 4.03,
+   "median_gap_h": 5.3,
+   "max_gap_h": 11.7,
+   "time_in_gaps_over_7h": 0.653,
+   "time_over_7h_before_next_poll": 0.163
+  },
+  {
+   "month": "2026-11",
+   "polls": 97,
+   "per_day": 3.23,
+   "median_gap_h": 9.9,
+   "max_gap_h": 16.2,
+   "time_in_gaps_over_7h": 0.914,
+   "time_over_7h_before_next_poll": 0.335
+  }
+ ],
+ "spot_check_days_10_to_12": [
+  {
+   "month": "2025-11",
+   "rail_arrivals": 49982,
+   "observed": 0.9999,
+   "forecast_only": 0.0,
+   "no_realtime": 0.0001,
+   "mean_delay_processed": 9.08
+  },
+  {
+   "month": "2025-12",
+   "rail_arrivals": 48349,
+   "observed": 0.9995,
+   "forecast_only": 0.0,
+   "no_realtime": 0.0005,
+   "mean_delay_processed": 8.54
+  },
+  {
+   "month": "2026-01",
+   "rail_arrivals": 40210,
+   "observed": 0.9989,
+   "forecast_only": 0.0,
+   "no_realtime": 0.0011,
+   "mean_delay_processed": 6.79
+  },
+  {
+   "month": "2026-02",
+   "rail_arrivals": 44714,
+   "observed": 0.9998,
+   "forecast_only": 0.0,
+   "no_realtime": 0.0002,
+   "mean_delay_processed": 6.88
+  },
+  {
+   "month": "2026-03",
+   "rail_arrivals": 47748,
+   "observed": 0.9997,
+   "forecast_only": 0.0,
+   "no_realtime": 0.0003,
+   "mean_delay_processed": 6.88
+  },
+  {
+   "month": "2026-04",
+   "rail_arrivals": 44262,
+   "observed": 1.0,
+   "forecast_only": 0.0,
+   "no_realtime": 0.0,
+   "mean_delay_processed": 5.44
+  },
+  {
+   "month": "2026-05",
+   "rail_arrivals": 43490,
+   "observed": 0.9951,
+   "forecast_only": 0.0047,
+   "no_realtime": 0.0001,
+   "mean_delay_processed": 6.15
+  },
+  {
+   "month": "2026-06",
+   "rail_arrivals": 44302,
+   "observed": 0.9996,
+   "forecast_only": 0.0001,
+   "no_realtime": 0.0003,
+   "mean_delay_processed": 5.86
+  },
+  {
+   "month": "2026-07",
+   "rail_arrivals": 36808,
+   "observed": 0.9439,
+   "forecast_only": 0.0433,
+   "no_realtime": 0.0128,
+   "mean_delay_processed": 11.38
+  },
+  {
+   "month": "2026-08",
+   "rail_arrivals": 47266,
+   "observed": 0.9998,
+   "forecast_only": 0.0,
+   "no_realtime": 0.0002,
+   "mean_delay_processed": 7.42
+  },
+  {
+   "month": "2026-09",
+   "rail_arrivals": 45862,
+   "observed": 0.9875,
+   "forecast_only": 0.0092,
+   "no_realtime": 0.0033,
+   "mean_delay_processed": 7.06
+  },
+  {
+   "month": "2026-10",
+   "rail_arrivals": 41362,
+   "observed": 0.8545,
+   "forecast_only": 0.0858,
+   "no_realtime": 0.0597,
+   "mean_delay_processed": 6.06
+  },
+  {
+   "month": "2026-11",
+   "rail_arrivals": 44845,
+   "observed": 0.8302,
+   "forecast_only": 0.1137,
+   "no_realtime": 0.056,
+   "mean_delay_processed": 7.7
+  }
+ ],
+ "runtime_seconds": {
+  "2026-03 size": 0.1,
+  "2026-03 q1": 2.1,
+  "2026-03 q2": 6.2,
+  "2026-03 q3": 4.0,
+  "2026-03 q5": 16.5,
+  "2026-03 q6": 2.6,
+  "2026-03 q7": 2.2,
+  "2026-10 size": 0.0,
+  "2026-10 q1": 2.3,
+  "2026-10 q2": 7.2,
+  "2026-10 q3": 4.4,
+  "2026-10 q5": 14.0,
+  "2026-10 q6": 2.6,
+  "2026-10 q7": 2.5,
+  "poll_cadence": 7.1,
+  "spot_check_days_10_to_12": 103.8
+ }
+}
