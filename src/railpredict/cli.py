@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 from collections.abc import Callable
 
-from railpredict import experiments
+from railpredict import experiments, figures
 from railpredict.config import INTERIM, MONTHS, PROCESSED, RAW
 from railpredict.download import download_all
 from railpredict.examples import build_examples
@@ -42,6 +42,7 @@ STEPS: dict[str, Callable[[], object]] = {
     "importance": experiments.importance,
     "clusters": experiments.cluster_study,
     "test": experiments.final_test,
+    "figures": figures.draw_all,
 }
 
 
