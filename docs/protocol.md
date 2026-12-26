@@ -69,3 +69,16 @@ Results that contradict these will be reported as such.
 - The "true" delay is DB's own record.
 - Final status flags, such as "additional stop", are used to clean the data, although they are not known in advance.
 - Weather is not used.
+
+## Choices made on validation data
+
+Added after the validation run and before the test period was evaluated.
+
+- **Main model:** gradient boosting with absolute-error loss. It had the lowest MAE at all three horizons.
+- **Settings:** 300 trees, 63 leaves, learning rate 0.08. All four candidates were within 0.5 %.
+- **Clusters are not used.** They did not improve any horizon.
+- **Hours with fewer than 20 reporting stations are ignored in the clustering.** A first run produced an "extreme disruption" group that turned out to be nearly empty hours.
+- **Added control:** boosting with squared-error loss, because the linear model and the forest use that loss. It is a validation result only.
+- **Intervals:** calibrated on all of May.
+
+The test period is evaluated once, with the models saved at this point.

@@ -21,14 +21,22 @@ from railpredict.models import SEED
 PANEL_COLUMNS = ["id", "station", "delay", "minutes_past_plan", "forecast_time"]
 
 
-def hourly_panel(examples: pd.DataFrame) -> pd.DataFrame:
-    """Mean delay per hour and station. Delays are capped so one train cannot dominate."""
+MIN_STATIONS = 20
+
+
+def hourly_panel(examples: pd.DataFrame, min_stations: int = MIN_STATIONS) -> pd.DataFrame:
+    """Mean delay per hour and station. Delays are capped so one train cannot dominate.
+
+    Hours with few reporting stations are dropped. Late at night only very late trains may
+    remain, which would look like a network-wide disruption.
+    """
     arrivals = examples.drop_duplicates("id")
     until_arrival = arrivals["delay"] - arrivals["minutes_past_plan"] + KNOWN_AFTER_MIN
     known = arrivals["forecast_time"] + pd.to_timedelta(until_arrival, unit="min")
     capped = arrivals["delay"].clip(-5, 60)
     panel = capped.groupby([known.dt.floor("h"), arrivals["station"].astype(str)]).mean()
-    return panel.unstack()
+    table = panel.unstack()
+    return table[table.notna().sum(axis=1) >= min_stations]
 
 
 class NetworkState:

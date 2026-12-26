@@ -99,7 +99,7 @@ def test_unseen_categories_are_accepted(data: dict[str, pd.DataFrame]) -> None:
 
 
 def test_network_state_uses_only_completed_hours(data: dict[str, pd.DataFrame]) -> None:
-    panel = hourly_panel(data["train"])
+    panel = hourly_panel(data["train"], min_stations=1)
     state = NetworkState(2).fit(panel)
     features = state.features(data["train"], panel)
     assert list(features) == STATE
@@ -110,3 +110,10 @@ def test_network_state_uses_only_completed_hours(data: dict[str, pd.DataFrame]) 
     changed.loc[changed.index >= example["forecast_time"].floor("h")] += 30
     after = state.features(data["train"], changed).loc[example.name]
     pd.testing.assert_series_equal(features.loc[example.name], after)
+
+
+def test_hours_with_few_stations_are_dropped(data: dict[str, pd.DataFrame]) -> None:
+    full = hourly_panel(data["train"], min_stations=1)
+    strict = hourly_panel(data["train"], min_stations=3)
+    assert 0 < len(strict) < len(full)
+    assert (strict.notna().sum(axis=1) >= 3).all()

@@ -154,7 +154,14 @@ def disruption_patterns(report: dict[str, Any]) -> None:
     first, second = report["explained_variance"][:2]
     axes.set_xlabel(f"First principal component ({first:.0%} of variance)")
     axes.set_ylabel(f"Second principal component ({second:.0%})")
-    axes.legend(frameon=False, title="k-means group", alignment="left", labelcolor=INK)
+    axes.legend(
+        frameon=False,
+        title="k-means group",
+        alignment="left",
+        labelcolor=INK,
+        loc="upper left",
+        bbox_to_anchor=(1.0, 1.0),
+    )
     _finish(
         figure,
         axes,
