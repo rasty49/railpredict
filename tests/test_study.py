@@ -7,12 +7,25 @@ import sys
 from datetime import date
 from pathlib import Path
 
+import joblib
 import pandas as pd
 import pytest
 
-from railpredict import audit, cli, config, dashboard, examples, experiments, figures, models
+from railpredict import (
+    audit,
+    cli,
+    config,
+    dashboard,
+    examples,
+    experiments,
+    figures,
+    findings,
+    lookup,
+    models,
+)
 from tests.synthetic import write_source
 
+joblib_load = joblib.load
 SPLITS = {
     "train": (date(2026, 1, 5), date(2026, 1, 12)),
     "validation": (date(2026, 1, 14), date(2026, 1, 17)),
@@ -40,7 +53,10 @@ def study(tmp_path_factory: pytest.TempPathFactory):  # type: ignore[no-untyped-
         patch.setattr(experiments, "MODEL_DIR", root / "models")
         patch.setattr(figures, "MODEL_DIR", root / "models")
         patch.setattr(figures, "FIGURES", root / "figures")
-        for module in (experiments, figures, dashboard, audit):
+        patch.setattr(findings, "PROCESSED", root / "processed")
+        patch.setattr(lookup, "INTERIM", root / "interim")
+        patch.setattr(lookup, "MODEL_DIR", root / "models")
+        for module in (experiments, figures, dashboard, audit, findings):
             patch.setattr(module, "REPORTS", root / "reports")
         patch.setattr(audit, "SPLITS", SPLITS)
         patch.setitem(examples.build_examples.__kwdefaults__, "splits", SPLITS)
@@ -95,14 +111,73 @@ def test_second_test_run_is_refused(study) -> None:  # type: ignore[no-untyped-d
     assert (root / "reports" / "test.json").read_bytes() == before
 
 
-def test_validation_reuses_finished_horizons(study, monkeypatch: pytest.MonkeyPatch) -> None:  # type: ignore[no-untyped-def]
-    _, patch = study
+def test_frozen_models_cannot_be_replaced(study) -> None:  # type: ignore[no-untyped-def]
+    root, patch = study
+    before = (root / "models" / "horizon_30.joblib").read_bytes()
+    with pytest.raises(SystemExit, match="frozen"):
+        run(patch, "validate")
+    assert (root / "models" / "horizon_30.joblib").read_bytes() == before
 
-    def fail(horizon: int) -> None:
-        raise AssertionError("trained again")
 
-    monkeypatch.setattr(experiments, "_validate_horizon", fail)
-    run(patch, "validate")
+def test_reproduce_compares_without_changing_the_record(study) -> None:  # type: ignore[no-untyped-def]
+    root, patch = study
+    target = root / "reports" / "test.json"
+    before = target.read_text(encoding="utf-8")
+    run(patch, "reproduce")
+    assert target.read_text(encoding="utf-8") == before
+    changed = json.loads(before)
+    changed["30"]["models"][-1]["mae"] *= 1.1
+    target.write_text(json.dumps(changed), encoding="utf-8")
+    with pytest.raises(SystemExit, match="Not reproduced"):
+        run(patch, "reproduce")
+    target.write_text(before, encoding="utf-8", newline="\n")
+
+
+def test_interval_margin_is_applied(study) -> None:  # type: ignore[no-untyped-def]
+    root, patch = study
+    path = root / "models" / "horizon_30.joblib"
+    saved = joblib.load(path)
+    data = experiments.load(30, ["test"])["test"]
+    expected = saved["bounds"][0].predict(data) - 5
+    patch.setattr(experiments.joblib, "load", lambda _: saved | {"margin": 5})
+    result = experiments._run_test()
+    patch.setattr(experiments.joblib, "load", joblib_load)
+    written = pd.read_parquet(root / "processed" / "test_predictions_30.parquet")
+    assert written["low"].to_numpy() == pytest.approx(expected)
+    assert result["30"]["interval"]["coverage"] == pytest.approx(
+        ((written["delay"] >= written["low"]) & (written["delay"] <= written["high"])).mean()
+    )
+    run(patch, "reproduce")  # restores the predictions
+
+
+def test_lookup_study_never_reads_the_test_period(study, monkeypatch: pytest.MonkeyPatch) -> None:  # type: ignore[no-untyped-def]
+    root, patch = study
+    asked: list[str] = []
+    monkeypatch.setattr(
+        lookup,
+        "load",
+        lambda horizon, splits: asked.extend(splits) or experiments.load(horizon, splits),
+    )
+    run(patch, "lookup")
+    assert set(asked) == {"train", "validation"}
+    validation = {row["model"]: row["mae"] for row in report(root, "validation")["30"]["models"]}
+    methods = report(root, "lookup")["30"]["methods"]
+    assert methods["persistence"]["mae"] == pytest.approx(validation["persistence"])
+    assert methods["boosting"]["mae"] == pytest.approx(validation["boosting"])
+
+
+def test_findings_describe_all_saved_forecasts(study) -> None:  # type: ignore[no-untyped-def]
+    root, patch = study
+    run(patch, "findings")
+    found = report(root, "findings")["30"]
+    saved = pd.read_parquet(root / "processed" / "test_predictions_30.parquet")
+    assert sum(row["share"] for row in found["by_change"]) == pytest.approx(1, abs=1e-3)
+    assert sum(found["head_to_head"].values()) == pytest.approx(1, abs=1e-3)
+    assert sum(row["rows"] for row in found["train_types"]) == len(saved)
+    covered = saved["delay"].between(saved["low"], saved["high"]).mean()
+    assert found["coverage"]["share"] == pytest.approx(covered, abs=1e-4)
+    parts = found["coverage"]["share"] + found["coverage"]["above"] + found["coverage"]["below"]
+    assert parts == pytest.approx(1, abs=1e-3)
 
 
 def test_audit_confirms_the_small_study(study) -> None:  # type: ignore[no-untyped-def]
@@ -133,9 +208,9 @@ def test_trace_reproduces_the_stored_forecast(study) -> None:  # type: ignore[no
 
 def test_figures_and_dashboard_are_written(study) -> None:  # type: ignore[no-untyped-def]
     root, patch = study
-    run(patch, "figures")
-    run(patch, "dashboard")
-    assert len(list((root / "figures").glob("*.png"))) == 4
+    for step in ("lookup", "findings", "figures", "dashboard"):
+        run(patch, step)
+    assert len(list((root / "figures").glob("*.png"))) == 6
     assert "Test period" in (root / "reports" / "dashboard.html").read_text(encoding="utf-8")
 
 

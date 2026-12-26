@@ -3,70 +3,338 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RailPredict results</title>
+<title>RailPredict: can machine learning beat “the delay stays the same”?</title>
 <style>
-:root { color-scheme: light; --page:#f6f6f4; --surface:#fff; --ink:#191919; --muted:#666; --grid:#e6e6e6; --s1:#257de0; --s2:#f47230; }
-@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --page:#111; --surface:#191919; --ink:#efefef; --muted:#9c9c9c; --grid:#333; --s1:#338ced; --s2:#e76624; } }
+:root {
+  color-scheme: light;
+  --page: #f6f6f4; --surface: #fff; --ink: #191919; --muted: #5f5f5f; --grid: #e2e2e0;
+  --model: #257de0; --base: #f47230; --table: #00b894; --band: #257de033; --heat: 37, 125, 224;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #111; --surface: #191919; --ink: #efefef; --muted: #a3a3a3; --grid: #333;
+    --model: #338ced; --base: #e76624; --table: #00b894; --band: #338ced44; --heat: 80, 160, 245;
+  }
+}
 * { box-sizing: border-box; }
-body { margin:0; background:var(--page); color:var(--ink); font:16px/1.5 system-ui, sans-serif; }
-main { max-width:960px; margin:0 auto; padding:32px 16px 64px; }
-h1 { font-size:28px; line-height:1.2; margin:0 0 8px; } h2 { font-size:18px; margin:0 0 4px; }
-p { margin:0 0 12px; max-width:68ch; } .muted { color:var(--muted); font-size:14px; }
-.controls { display:flex; gap:8px; margin:24px 0; flex-wrap:wrap; align-items:center; }
-.controls button { font:inherit; padding:8px 16px; min-height:44px; border:1px solid var(--grid); border-radius:8px; background:var(--surface); color:var(--ink); cursor:pointer; }
-.controls button[aria-pressed=true] { border-color:var(--s1); box-shadow:inset 0 0 0 1px var(--s1); font-weight:600; }
-.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-bottom:16px; }
-section, .tile { background:var(--surface); border-radius:12px; padding:20px; } section { margin-bottom:16px; }
-.tile b { display:block; font-size:30px; line-height:1.2; font-variant-numeric:tabular-nums; }
-.scroll { overflow-x:auto; } .scroll svg { min-width:600px; } svg { display:block; width:100%; height:auto; } svg text { fill:var(--ink); font-size:13px; } svg .soft { fill:var(--muted); }
-table { border-collapse:collapse; width:100%; font-size:14px; font-variant-numeric:tabular-nums; }
-th, td { text-align:right; padding:6px 8px; border-bottom:1px solid var(--grid); white-space:nowrap; } th:first-child, td:first-child { text-align:left; } th { color:var(--muted); font-weight:500; }
-.key { display:inline-block; width:10px; height:10px; border-radius:50%; margin:0 6px 0 12px; } .key:first-child { margin-left:0; }
-#tip { position:fixed; pointer-events:none; background:var(--ink); color:var(--surface); padding:6px 10px; border-radius:6px; font-size:13px; opacity:0; white-space:pre-line; max-width:260px; }
-.hit { fill:transparent; } .hit:focus { outline:none; stroke:var(--s1); }
+body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.55 system-ui, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 48px 18px 72px; }
+h1 { font-size: clamp(30px, 5.4vw, 46px); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 18px; text-wrap: balance; }
+h2 { font-size: 24px; line-height: 1.25; margin: 0 0 6px; text-wrap: balance; }
+p { margin: 0 0 14px; max-width: 66ch; }
+.lead { font-size: 20px; }
+.muted { color: var(--muted); font-size: 15px; }
+section { background: var(--surface); border-radius: 14px; padding: 26px 22px; margin-top: 20px; }
+.bar { position: sticky; top: 0; z-index: 2; background: var(--page); padding: 12px 0; margin-top: 22px; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font: inherit; font-size: 16px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--grid); border-radius: 9px; background: var(--surface); color: var(--ink); cursor: pointer; }
+button[aria-pressed="true"] { border-color: var(--model); box-shadow: inset 0 0 0 1px var(--model); font-weight: 600; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--model); outline-offset: 2px; }
+svg { display: block; width: 100%; height: auto; margin-top: 12px; }
+svg text { fill: var(--ink); font-size: 14px; }
+svg .soft { fill: var(--muted); font-size: 13px; }
+.scroll { overflow-x: auto; }
+.scroll svg { min-width: 560px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; margin: 4px 0 0; padding: 0; list-style: none; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 7px; }
+.legend .diamond { border-radius: 1px; transform: rotate(45deg); background: var(--ink); }
+.legend .range { width: 22px; border-radius: 3px; background: var(--band); }
+.read { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 12px 0 0; }
+.read b { font-size: 26px; font-variant-numeric: tabular-nums; margin-right: 6px; }
+input[type="range"] { width: 100%; height: 34px; accent-color: var(--model); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-weight: 500; }
+#tip { position: fixed; z-index: 3; pointer-events: none; background: var(--ink); color: var(--surface); padding: 7px 11px; border-radius: 7px; font-size: 14px; opacity: 0; white-space: pre-line; max-width: 270px; }
+.hit { fill: transparent; }
+.hit:focus { outline: none; stroke: var(--model); }
 </style>
 </head>
 <body>
 <main>
-<h1>How well can train delays be predicted?</h1>
-<p>Arrival delays at 55 major stations in North Rhine-Westphalia, forecast when a train leaves an earlier stop. <span id="period"></span></p>
-<div class="controls" role="group" aria-label="Forecast horizon"></div>
-<div class="tiles" id="tiles"></div>
-<section><h2>Error of each method</h2><p class="muted">Mean absolute error in minutes. Lower is better. Lines show 95 % intervals over days.</p><div class="scroll"><svg id="models" role="img" aria-label="Mean absolute error of each method"></svg></div></section>
-<section id="types-box"><h2>By train type</h2><p class="muted"><span class="key" style="background:var(--s2)"></span>Delay stays the same<span class="key" style="background:var(--s1)"></span>Gradient boosting</p><div class="scroll"><svg id="types" role="img" aria-label="Error by train type"></svg></div></section>
-<section><h2>All numbers</h2><div class="scroll"><table id="table"></table></div></section>
-<p class="muted">Data: Deutsche Bahn, CC BY 4.0, via piebro/deutsche-bahn-data. Only trains that arrived are included.</p>
+<h1>Can machine learning predict German train delays better than assuming the current delay persists?</h1>
+<p class="lead"><b>Yes, by 10 to 12 %.</b> But a lookup table without any learning does most of that, and 15 minutes ahead it even beats the model.</p>
+<p class="muted">Arrivals at 55 major stations in North Rhine-Westphalia, forecast when a train leaves an earlier stop. <span id="period"></span></p>
+
+<div class="bar"><div class="choices" id="horizons" role="group" aria-label="Forecast horizon"></div></div>
+
+<section>
+  <h2 id="gain-title"></h2>
+  <p>Trains are grouped by how much their delay really changed after the forecast.</p>
+  <ul class="legend"><li><i style="background:var(--base)"></i>Delay stays the same</li><li><i style="background:var(--model)"></i>Gradient boosting</li></ul>
+  <svg id="gain" role="img" aria-label="Average error by size of the delay change" style="max-width:600px"></svg>
+  <p class="muted" id="duel"></p>
+</section>
+
+<section>
+  <h2 id="lookup-title"></h2>
+  <p>A lookup table adds the usual change on this section of track to the current delay. It learns nothing else. This comparison was added after the test and uses <b>May 2026</b>, not the test month.</p>
+  <svg id="lookup" role="img" aria-label="Average error of the simple rule, the lookup table and the model in May" style="max-width:600px"></svg>
+</section>
+
+<section>
+  <h2>Forecast against what happened</h2>
+  <p>Every forecast lands in one square. On the diagonal, it was right. Above it, the train was later than predicted.</p>
+  <div class="choices" id="methods" role="group" aria-label="Method"></div>
+  <svg id="map" role="img" aria-label="Forecast delay against observed delay" style="max-width:560px"></svg>
+  <p class="muted">Delays from 0 to 30 minutes. The colour scale is logarithmic, because most trains are nearly on time.</p>
+</section>
+
+<section>
+  <h2>Ten trains, drawn by lot</h2>
+  <p>Not the best cases. The model's 80 % range should contain about eight of ten arrivals.</p>
+  <ul class="legend"><li><i style="background:var(--base)"></i>Delay at departure</li><li><i style="background:var(--model)"></i>Forecast</li><li><i class="range"></i>80 % range</li><li><i class="diamond"></i>What happened</li></ul>
+  <div class="scroll"><svg id="trains" role="img" aria-label="Forecasts and outcomes of ten trains"></svg></div>
+  <p><button type="button" id="more">Draw ten others</button></p>
+</section>
+
+<section>
+  <h2>Why the best model depends on how you count</h2>
+  <p>Suppose you must give one number for how every train's delay will change. Move the slider and watch two scores.</p>
+  <svg id="skew" role="img" aria-label="Distribution of delay changes"></svg>
+  <label for="guess" class="muted">Your guess for the change</label>
+  <input id="guess" type="range" min="-10" max="30" step="0.5" value="10">
+  <p class="read"><span><b id="mae"></b>average error (MAE)</span><span><b id="rmse"></b>root mean squared error (RMSE)</span></p>
+  <p id="skew-text"></p>
+  <p class="muted">Changes beyond 30 minutes are counted as 30 here, so these scores are a little lower than the real ones.</p>
+</section>
+
+<section>
+  <h2 id="days-title"></h2>
+  <p>Average error for each day of June 2026.</p>
+  <ul class="legend"><li><i style="background:var(--base)"></i>Delay stays the same</li><li><i style="background:var(--model)"></i>Gradient boosting</li></ul>
+  <div class="scroll"><svg id="days" role="img" aria-label="Average error on each day"></svg></div>
+</section>
+
+<section>
+  <h2>All methods</h2>
+  <p class="muted">Average error in minutes. Lines show 95 % intervals over days.</p>
+  <div class="scroll"><svg id="models" role="img" aria-label="Average error of each method"></svg></div>
+  <div class="scroll"><table id="table"></table></div>
+</section>
+
+<p class="muted" style="margin-top:22px">Only trains that arrived are counted: 1 to 6 % were cancelled on the way. Data: Deutsche Bahn, CC BY 4.0, collected by piebro. Filtered and aggregated for this study.</p>
 </main>
 <div id="tip" role="status"></div>
+
 <script id="data" type="application/json">/*DATA*/</script>
 <script>
-const { results, names, period } = JSON.parse(document.getElementById("data").textContent);
-const horizons = Object.keys(results), tip = document.getElementById("tip");
-const css = (name) => `var(--${name})`, f = (x, d = 2) => x.toFixed(d), pc = (x) => `${(100 * x).toFixed(0)} %`;
-document.getElementById("period").textContent = period;
-let current = horizons[1];
-const controls = document.querySelector(".controls");
-horizons.forEach((h) => { const b = document.createElement("button"); b.textContent = `${h} minutes ahead`; b.onclick = () => { current = h; draw(); }; b.dataset.h = h; controls.append(b); });
-function scale(max) { const step = max > 8 ? 2 : max > 3 ? 1 : 0.5; return { max: Math.ceil(max / step) * step, step }; }
-function grid(s, x, top, bottom) { let out = ""; for (let v = 0; v <= s.max + 1e-9; v += s.step) out += `<line x1="${x(v)}" x2="${x(v)}" y1="${top}" y2="${bottom}" stroke="${css("grid")}"/><text class="soft" x="${x(v)}" y="${bottom + 18}" text-anchor="middle">${v}</text>`; return out; }
-const hit = (y, text) => `<rect class="hit" tabindex="0" x="0" y="${y}" width="700" height="34" data-tip="${text}"/>`;
-function draw() {
-  const r = results[current], best = r.models.find((m) => m.model === "boosting"), base = r.models.find((m) => m.model === "persistence");
-  controls.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.h === current));
-  const interval = r.interval || r.interval_calibrated;
-  document.getElementById("tiles").innerHTML = [[f(best.mae), "minutes average error, gradient boosting"], [`${f(100 * (1 - best.mae / base.mae), 0)} %`, "less error than “delay stays the same”"], [pc(best.within_2_min), "of forecasts within 2 minutes"], [pc(interval.coverage), "of arrivals inside the 80 % interval"]].map(([v, t]) => `<div class="tile"><b>${v}</b><span class="muted">${t}</span></div>`).join("");
-  let s = scale(Math.max(...r.models.map((m) => m.mae_ci[1]))), x = (v) => 175 + (v / s.max) * 465, h = r.models.length * 34;
-  let svg = grid(s, x, 0, h);
-  r.models.forEach((m, i) => { const y = i * 34 + 17; svg += `<text x="0" y="${y + 4}">${names[m.model]}</text><line x1="${x(m.mae_ci[0])}" x2="${x(m.mae_ci[1])}" y1="${y}" y2="${y}" stroke="${css("s1")}" stroke-width="2"/><circle cx="${x(m.mae)}" cy="${y}" r="5" fill="${css("s1")}"/><text x="${x(m.mae_ci[1]) + 10}" y="${y + 4}">${f(m.mae)}</text>` + hit(i * 34, `${names[m.model]}\n${f(m.mae)} min (95 %: ${f(m.mae_ci[0])} to ${f(m.mae_ci[1])})\nagainst persistence: ${m.mae_change > 0 ? "+" : ""}${f(m.mae_change)} min`); });
-  const chart = document.getElementById("models"); chart.setAttribute("viewBox", `0 0 700 ${h + 26}`); chart.innerHTML = svg;
-  const types = Object.entries(r.by_train_type || {}); document.getElementById("types-box").hidden = !types.length;
-  if (types.length) { s = scale(Math.max(...types.flatMap(([, t]) => [t.mae_persistence, t.mae_boosting]))); x = (v) => 60 + (v / s.max) * 600; h = types.length * 34; svg = grid(s, x, 0, h);
-    types.forEach(([k, t], i) => { const y = i * 34 + 17; svg += `<text x="0" y="${y + 4}">${k}</text><line x1="${x(t.mae_boosting)}" x2="${x(t.mae_persistence)}" y1="${y}" y2="${y}" stroke="${css("grid")}" stroke-width="2"/><circle cx="${x(t.mae_persistence)}" cy="${y}" r="5" fill="${css("s2")}"/><circle cx="${x(t.mae_boosting)}" cy="${y}" r="5" fill="${css("s1")}"/>` + hit(i * 34, `${k}: ${t.rows.toLocaleString("en")} forecasts\nDelay stays the same: ${f(t.mae_persistence)} min\nGradient boosting: ${f(t.mae_boosting)} min`); });
-    const c = document.getElementById("types"); c.setAttribute("viewBox", `0 0 700 ${h + 26}`); c.innerHTML = svg; }
-  document.getElementById("table").innerHTML = `<tr><th>Method<th>MAE<th>95 % interval<th>vs. persistence<th>RMSE<th>Bias<th>Within 2 min</tr>` + r.models.map((m) => `<tr><td>${names[m.model]}<td>${f(m.mae)}<td>${f(m.mae_ci[0])} to ${f(m.mae_ci[1])}<td>${m.mae_change > 0 ? "+" : ""}${f(m.mae_change)}<td>${f(m.rmse)}<td>${f(m.bias)}<td>${pc(m.within_2_min)}</tr>`).join("");
-  document.querySelectorAll(".hit").forEach((e) => { const show = (px, py) => { tip.textContent = e.dataset.tip; tip.style.opacity = 1; tip.style.left = `${Math.min(px + 12, innerWidth - 270)}px`; tip.style.top = `${py + 14}px`; }; e.onmousemove = (v) => show(v.clientX, v.clientY); e.onfocus = () => { const b = e.getBoundingClientRect(); show(b.left + b.width / 3, b.top + 10); }; e.onmouseleave = e.onblur = () => (tip.style.opacity = 0); });
+const $ = (id) => document.getElementById(id);
+const { results, findings, lookup, names, period } = JSON.parse($("data").textContent);
+const fixed = (value, digits = 2) => value.toFixed(digits);
+const percent = (value) => `${Math.round(100 * value)} %`;
+const signed = (value, digits = 1) => `${value > 0 ? "+" : ""}${fixed(value, digits)}`;
+const model = (name) => results[horizon].models.find((row) => row.model === name);
+const horizons = Object.keys(results);
+let horizon = horizons[horizons.length - 1];
+let method = "boosting";
+let round = 0;
+
+function draw(id, width, height, content) {
+  $(id).setAttribute("viewBox", `0 0 ${width} ${height}`);
+  $(id).innerHTML = content;
 }
-draw();
+
+const text = (x, y, content, extra = "") => `<text x="${x}" y="${y}" ${extra}>${content}</text>`;
+const line = (x1, y1, x2, y2, color, width = 1) =>
+  `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--${color})" stroke-width="${width}"/>`;
+const dot = (x, y, color) =>
+  `<circle cx="${x}" cy="${y}" r="6" fill="var(--${color})" stroke="var(--surface)" stroke-width="2"/>`;
+const hit = (x, y, width, height, tip) =>
+  `<rect class="hit" tabindex="0" x="${x}" y="${y}" width="${width}" height="${height}" data-tip="${tip}"/>`;
+
+/** Vertical grid lines with numbers below. */
+function axis(x, max, step, bottom, min = 0) {
+  let out = "";
+  for (let v = min; v <= max + 1e-9; v += step) {
+    out += line(x(v), 0, x(v), bottom, "grid") + text(x(v), bottom + 18, v, 'class="soft" text-anchor="middle"');
+  }
+  return out;
+}
+
+function drawGain() {
+  const groups = findings[horizon].by_change;
+  const loses = groups.filter((g) => g.boosting > g.persistence).length;
+  $("gain-title").textContent = loses
+    ? "The model wins when the delay changes and loses when it barely does"
+    : "At 15 minutes the model is slightly better in every group";
+  const max = Math.max(...groups.flatMap((g) => [g.persistence, g.boosting]));
+  const x = (v) => (v / max) * 330;
+  let out = "";
+  groups.forEach((g, i) => {
+    const y = 14 + i * 84;
+    out += text(0, y, `<tspan font-weight="600">${g.change}</tspan>  <tspan class="soft">${percent(g.share)} of trains</tspan>`);
+    [["persistence", "base"], ["boosting", "model"]].forEach(([key, color], j) => {
+      out += `<rect x="0" y="${y + 10 + j * 24}" width="${x(g[key])}" height="21" rx="4" fill="var(--${color})"/>`;
+      out += text(x(g[key]) + 7, y + 26 + j * 24, `${fixed(g[key])} min`);
+    });
+  });
+  draw("gain", 400, groups.length * 84 - 10, out);
+  const duel = findings[horizon].head_to_head;
+  $("duel").textContent =
+    `Train by train, the model was closer in ${percent(duel.model)} of cases and the simple rule in ${percent(duel.baseline)}` +
+    (duel.tie > 0.005 ? `, with ${percent(duel.tie)} ties.` : ".");
+}
+
+function drawMap() {
+  const cells = findings[horizon].map[method];
+  const most = Math.log(Math.max(...["persistence", "boosting"].flatMap((m) => findings[horizon].map[m].map((c) => c[2]))) + 1);
+  const size = 15, left = 48, bottom = 31 * size + 6;
+  const place = (v) => left + v * size;
+  let out = "";
+  for (const [forecast, observed, count] of cells) {
+    const tip = `Forecast ${forecast} min, observed ${observed} min\n${count.toLocaleString("en")} trains`;
+    out += `<rect class="cell" x="${place(forecast)}" y="${bottom - (observed + 1) * size}" width="${size - 1}" height="${size - 1}" fill="rgba(var(--heat), ${fixed(0.06 + (0.94 * Math.log(count + 1)) / most)})" data-tip="${tip}"/>`;
+  }
+  out += `<line x1="${left}" y1="${bottom}" x2="${place(31)}" y2="${bottom - 31 * size}" stroke="var(--ink)" stroke-dasharray="4 5"/>`;
+  for (let v = 0; v <= 30; v += 10) {
+    out += text(place(v) + size / 2, bottom + 18, v, 'class="soft" text-anchor="middle"');
+    out += text(left - 8, bottom - v * size - 3, v, 'class="soft" text-anchor="end"');
+  }
+  out += text(place(15.5), bottom + 38, "Forecast delay, minutes", 'class="soft" text-anchor="middle"');
+  out += text(0, 0, "Observed delay, minutes", `class="soft" text-anchor="middle" transform="translate(14 ${bottom / 2}) rotate(-90)"`);
+  draw("map", place(31) + 4, bottom + 46, out);
+}
+
+function drawTrains() {
+  const all = findings[horizon].examples;
+  const rows = Array.from({ length: 10 }, (_, i) => all[(round * 10 + i) % all.length]);
+  const low = Math.min(0, ...rows.map((r) => Math.min(r.low, r.delay)));
+  const high = Math.max(...rows.map((r) => Math.max(r.high, r.delay, r.persistence)));
+  const step = high - low > 60 ? 20 : high - low > 25 ? 10 : 5;
+  const min = low < -step / 2 ? Math.floor(low / step) * step : 0, max = Math.ceil(high / step) * step;
+  const x = (v) => 130 + ((v - min) / (max - min)) * 550;
+  let out = axis(x, max, step, 340, min);
+  rows.forEach((r, i) => {
+    const y = 17 + i * 34;
+    out += text(0, y + 5, `${r.train}, ${Number(r.day.slice(8))} June`, 'class="soft"');
+    out += `<rect x="${x(r.low)}" y="${y - 7}" width="${Math.max(2, x(r.high) - x(r.low))}" height="14" rx="4" fill="var(--band)"/>`;
+    out += dot(x(r.persistence), y, "base") + dot(x(r.boosting), y, "model");
+    out += `<rect x="-5" y="-5" width="10" height="10" fill="var(--ink)" stroke="var(--surface)" stroke-width="1.5" transform="translate(${x(r.delay)} ${y}) rotate(45)"/>`;
+    out += hit(0, y - 17, 690, 34, `Left ${r.persistence} min late\nForecast ${r.boosting} min (${r.low} to ${r.high})\nArrived ${r.delay} min late`);
+  });
+  draw("trains", 700, 364, out);
+}
+
+function drawSkew() {
+  const { bars, median, mean } = findings[horizon].changes;
+  const guess = Number($("guess").value);
+  const total = bars.reduce((sum, bar) => sum + bar.share, 0);
+  const score = (power) => bars.reduce((sum, bar) => sum + bar.share * Math.abs(bar.minutes - guess) ** power, 0) / total;
+  $("mae").textContent = fixed(score(1));
+  $("rmse").textContent = fixed(Math.sqrt(score(2)));
+  const most = Math.max(...bars.map((bar) => bar.share));
+  const x = (v) => 20 + ((v + 10) / 40) * 660;
+  let out = "";
+  for (const bar of bars) {
+    const height = (bar.share / most) * 150;
+    out += `<rect x="${x(bar.minutes) - 6}" y="${170 - height}" width="12" height="${height}" rx="2" fill="var(--muted)" opacity="0.55"/>`;
+  }
+  out += line(10, 170, 690, 170, "grid");
+  for (let v = -10; v <= 30; v += 10) out += text(x(v), 189, v === 30 ? "+30 or more" : v === -10 ? "-10 or less" : signed(v, 0), `class="soft" text-anchor="${v === 30 ? "end" : v === -10 ? "start" : "middle"}"`);
+  out += line(x(median), 14, x(median), 170, "model", 2) + text(x(median) - 24, 24, "median", 'text-anchor="end"');
+  out += line(x(mean), 14, x(mean), 170, "base", 2) + text(x(mean) + 7, 24, "mean");
+  out += `<line x1="${x(guess)}" y1="40" x2="${x(guess)}" y2="170" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/>` + text(x(guess) + 7, 52, "your guess");
+  draw("skew", 700, 196, out);
+  $("skew-text").innerHTML =
+    `MAE is lowest at the <b>median</b> (${signed(median, 0)} min), RMSE at the <b>mean</b> (${signed(mean)} min). ` +
+    `They differ because a few trains become very late. Boosting was trained to predict the median and wins on MAE. ` +
+    `Random Forest predicts the mean and wins on RMSE: ${fixed(model("random_forest").rmse)} against ${fixed(model("boosting").rmse)} minutes.`;
+}
+
+function drawLookup() {
+  const { methods } = lookup[horizon];
+  const rows = [["Delay stays the same", "persistence", "base"], ["Lookup table", "section_median", "table"], ["Gradient boosting", "boosting", "model"]];
+  const gain = (name) => methods.persistence.mae - methods[name].mae;
+  const share = gain("section_median") / gain("boosting");
+  $("lookup-title").textContent = share > 1
+    ? "At 15 minutes a simple lookup table beats the model"
+    : `A simple lookup table reaches ${percent(share)} of the model's gain`;
+  const x = (v) => (v / methods.persistence.mae) * 330;
+  draw("lookup", 400, 134, rows.map(([label, name, color], i) =>
+    text(0, 14 + i * 46, label) +
+    `<rect x="0" y="${21 + i * 46}" width="${x(methods[name].mae)}" height="19" rx="4" fill="var(--${color})"/>` +
+    text(x(methods[name].mae) + 7, 36 + i * 46, `${fixed(methods[name].mae)} min`)).join(""));
+}
+
+function drawDays() {
+  const days = findings[horizon].days;
+  const better = days.filter((day) => day.boosting < day.persistence).length;
+  $("days-title").textContent = `Better on ${better} of ${days.length} days`;
+  const max = Math.ceil(Math.max(...days.map((day) => day.persistence)));
+  const x = (i) => 40 + (i / (days.length - 1)) * 640, y = (v) => 190 - (v / max) * 180;
+  let out = "";
+  for (let v = 0; v <= max; v += max > 5 ? 2 : 1) out += line(34, y(v), 690, y(v), "grid") + text(26, y(v) + 5, v, 'class="soft" text-anchor="end"');
+  for (const [key, color] of [["persistence", "base"], ["boosting", "model"]]) {
+    out += `<polyline points="${days.map((day, i) => `${x(i)},${y(day[key])}`).join(" ")}" fill="none" stroke="var(--${color})" stroke-width="2.5" stroke-linejoin="round"/>`;
+  }
+  days.forEach((day, i) => {
+    if (i % 7 === 0) out += text(x(i), 210, `${i + 1} June`, 'class="soft" text-anchor="middle"');
+    out += hit(x(i) - 11, 0, 22, 192, `${i + 1} June\nDelay stays the same: ${fixed(day.persistence)} min\nGradient boosting: ${fixed(day.boosting)} min`);
+  });
+  draw("days", 710, 216, out);
+}
+
+function drawModels() {
+  const rows = results[horizon].models;
+  const max = Math.ceil(Math.max(...rows.map((row) => row.mae_ci[1])));
+  const x = (v) => 175 + (v / max) * 450, height = rows.length * 34;
+  let out = axis(x, max, max > 6 ? 2 : 1, height);
+  rows.forEach((row, i) => {
+    const y = i * 34 + 17, [low, high] = row.mae_ci;
+    const color = row.model === "persistence" ? "base" : row.model === "boosting" ? "model" : "muted";
+    out += text(0, y + 5, names[row.model]) + line(x(low), y, x(high), y, color, 2) + dot(x(row.mae), y, color) + text(x(high) + 10, y + 5, fixed(row.mae));
+    out += hit(0, i * 34, 690, 34, `${names[row.model]}\n${fixed(row.mae)} min (95 %: ${fixed(low)} to ${fixed(high)})`);
+  });
+  draw("models", 700, height + 26, out);
+  $("table").innerHTML =
+    "<tr><th>Method<th>MAE<th>RMSE<th>Bias<th>Within 2 min</tr>" +
+    rows.map((row) => `<tr><td>${names[row.model]}<td>${fixed(row.mae)}<td>${fixed(row.rmse)}<td>${signed(row.bias, 2)}<td>${percent(row.within_2_min)}</tr>`).join("");
+}
+
+function drawAll() {
+  document.querySelectorAll("#horizons button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.value === horizon));
+  document.querySelectorAll("#methods button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.value === method));
+  [drawGain, drawLookup, drawMap, drawTrains, drawSkew, drawDays, drawModels].forEach((part) => part());
+}
+
+function choices(id, options, choose) {
+  for (const [value, label] of options) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.dataset.value = value;
+    button.onclick = () => { choose(value); drawAll(); };
+    $(id).append(button);
+  }
+}
+
+const tip = $("tip");
+function showTip(target, x, y) {
+  tip.textContent = target.dataset.tip;
+  tip.style.opacity = 1;
+  tip.style.left = `${Math.min(x + 12, innerWidth - 280)}px`;
+  tip.style.top = `${Math.min(y + 16, innerHeight - 90)}px`;
+}
+document.addEventListener("pointermove", (event) => {
+  if (event.target.dataset?.tip) showTip(event.target, event.clientX, event.clientY);
+  else tip.style.opacity = 0;
+});
+document.addEventListener("focusin", (event) => {
+  if (!event.target.dataset?.tip) return;
+  const box = event.target.getBoundingClientRect();
+  showTip(event.target, box.left + box.width / 3, box.top);
+});
+document.addEventListener("focusout", () => (tip.style.opacity = 0));
+
+$("period").textContent = period;
+choices("horizons", horizons.map((h) => [h, `${h} minutes ahead`]), (value) => (horizon = value));
+choices("methods", [["persistence", "Delay stays the same"], ["boosting", "Gradient boosting"]], (value) => (method = value));
+$("guess").oninput = drawSkew;
+$("more").onclick = () => { round += 1; drawTrains(); };
+drawAll();
 </script>
 </body>
 </html>

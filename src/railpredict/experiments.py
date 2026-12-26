@@ -63,19 +63,14 @@ def tune(horizon: int = 30) -> dict[str, Any]:
 
 
 def validate() -> dict[str, Any]:
-    """Compare all methods on the validation period and save the fitted models.
-
-    Finished horizons are kept in ``models/``, so an interrupted run can continue.
-    """
+    """Compare all methods on the validation period and save the fitted models."""
+    if (REPORTS / "test.json").exists() and (MODEL_DIR / "horizon_60.joblib").exists():
+        raise SystemExit(
+            f"The models in {MODEL_DIR} are frozen, because the test result exists. "
+            "To train new ones, work in a copy and delete that folder first."
+        )
     MODEL_DIR.mkdir(exist_ok=True)
-    report: dict[str, Any] = {}
-    for horizon in HORIZONS:
-        saved = MODEL_DIR / f"validation_{horizon}.json"
-        if not saved.exists():
-            result = _validate_horizon(horizon)
-            saved.write_text(json.dumps(result), encoding="utf-8")
-        report[str(horizon)] = json.loads(saved.read_text(encoding="utf-8"))
-    return _write("validation", report)
+    return _write("validation", {str(horizon): _validate_horizon(horizon) for horizon in HORIZONS})
 
 
 def _validate_horizon(horizon: int) -> dict[str, Any]:
@@ -215,7 +210,34 @@ def final_test() -> dict[str, Any]:
     """Evaluate the frozen models on the test period. Refuses to run twice."""
     target = REPORTS / "test.json"
     if target.exists():
-        raise SystemExit(f"{target} exists. The test period is evaluated once, by design.")
+        raise SystemExit(
+            f"{target} exists. The test period is evaluated once, by design. "
+            "Use 'railpredict reproduce' to repeat that run and compare."
+        )
+    return _write("test", _run_test())
+
+
+def reproduce(tolerance: float = 0.02) -> dict[str, float]:
+    """Repeat the recorded test with your own trained models and compare. Changes no report.
+
+    Writes the predictions, which later steps read and the repository does not contain.
+    """
+    recorded = json.loads((REPORTS / "test.json").read_text(encoding="utf-8"))
+    repeated = _run_test()
+    gaps = {
+        f"{horizon} min, {old['model']}": new["mae"] / old["mae"] - 1
+        for horizon in recorded
+        for old, new in zip(recorded[horizon]["models"], repeated[horizon]["models"], strict=True)
+    }
+    for name, gap in gaps.items():
+        print(f"{name:32} MAE differs by {gap:+.2%}")
+    if max(abs(gap) for gap in gaps.values()) > tolerance:
+        raise SystemExit(f"Not reproduced: some errors differ by more than {tolerance:.0%}.")
+    print("Reproduced.")
+    return gaps
+
+
+def _run_test() -> dict[str, Any]:
     report: dict[str, Any] = {}
     for horizon in HORIZONS:
         test = load(horizon, ["test"])["test"]
@@ -249,7 +271,7 @@ def final_test() -> dict[str, Any]:
             late_probability=saved["late"].predict_proba(test),
         )
         saved_predictions.to_parquet(PROCESSED / f"test_predictions_{horizon}.parquet")
-    return _write("test", report)
+    return report
 
 
 def _late_metrics(frame: pd.DataFrame, model: LateClassifier) -> dict[str, dict[str, float]]:

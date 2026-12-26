@@ -14,6 +14,8 @@ def test_page_contains_the_results_and_cannot_be_broken_by_them(
 ) -> None:
     results = {"15": {"models": [], "note": "</script><b>"}}
     (tmp_path / "test.json").write_text(json.dumps(results), encoding="utf-8")
+    for name in ("findings", "lookup"):
+        (tmp_path / f"{name}.json").write_text("{}", encoding="utf-8")
     monkeypatch.setattr(dashboard, "REPORTS", tmp_path)
     dashboard.write_dashboard()
     page = (tmp_path / "dashboard.html").read_text(encoding="utf-8")

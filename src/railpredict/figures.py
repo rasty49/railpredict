@@ -12,6 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.axes import Axes
 from matplotlib.figure import Figure
+from matplotlib.patches import Rectangle
 
 from railpredict.config import HORIZONS, REPORTS
 from railpredict.experiments import MODEL_DIR
@@ -56,10 +57,97 @@ def draw_all(source: str = "test") -> None:
     FIGURES.mkdir(parents=True, exist_ok=True)
     results = _read(source)
     period = {"test": "Test period, June 2026", "validation": "Validation period, May 2026"}[source]
+    if source == "test":
+        headline(results, _read("findings"))
+        lookup_table(_read("lookup"))
     error_by_horizon(results, period)
     change_against_persistence(results, period)
     feature_importance(_read("importance"))
     disruption_patterns(_read("clusters"))
+
+
+def headline(results: dict[str, Any], findings: dict[str, Any]) -> None:
+    """The answer and its catch, side by side."""
+    figure, (left, right) = plt.subplots(1, 2, figsize=(10.5, 4.6), width_ratios=[1, 1.15])
+    gains = [
+        (
+            f"{horizon} min ahead",
+            _row(results, horizon, "persistence")["mae"],
+            _row(results, horizon, "boosting")["mae"],
+        )
+        for horizon in HORIZONS
+    ]
+    groups = [
+        (
+            f"{group['change']}\n{group['share']:.0%} of trains",
+            group["persistence"],
+            group["boosting"],
+        )
+        for group in findings["60"]["by_change"]
+    ]
+    for axes, rows, title in (
+        (left, gains, "Machine learning beats the simple rule..."),
+        (right, groups, "...but only when the delay really changes"),
+    ):
+        for index, (_, simple, model) in enumerate(rows):
+            for shift, value, color in ((-0.19, simple, ORANGE), (0.19, model, BLUE)):
+                axes.barh(index + shift, value, height=0.34, color=color)
+                axes.annotate(
+                    f"{value:.2f}",
+                    (value, index + shift),
+                    xytext=(5, 0),
+                    textcoords="offset points",
+                    va="center",
+                )
+        axes.set_yticks(range(len(rows)), [label for label, *_ in rows], color=INK)
+        axes.invert_yaxis()
+        axes.set_xlim(0, 1.15 * max(max(simple, model) for _, simple, model in rows))
+        axes.grid(visible=False, axis="y")
+        axes.tick_params(left=False)
+        axes.set_xlabel("Average error, minutes")
+        axes.set_title(title + "\n", loc="left", fontsize=12.5, weight="bold", color=INK)
+    right.text(
+        0, 1.03, "60 minutes ahead, by size of the change", transform=right.transAxes, color=MUTED
+    )
+    left.text(0, 1.03, "Test period, June 2026", transform=left.transAxes, color=MUTED)
+    handles = [Rectangle((0, 0), 1, 1, color=color) for color in (ORANGE, BLUE)]
+    figure.legend(
+        handles,
+        [NAMES["persistence"], NAMES["boosting"]],
+        loc="lower right",
+        ncols=2,
+        frameon=False,
+    )
+    figure.text(0.01, 0.015, SOURCE, color=MUTED, fontsize=8)
+    figure.tight_layout(rect=(0, 0.05, 1, 1), w_pad=3)
+    _save(figure, "headline")
+
+
+def lookup_table(lookup: dict[str, Any]) -> None:
+    """How far a table of medians gets without any learning."""
+    figure, axes = plt.subplots(figsize=(8.2, 4.4))
+    methods = (
+        ("persistence", NAMES["persistence"], ORANGE),
+        ("section_median", "Lookup table: usual change here", AQUA),
+        ("boosting", NAMES["boosting"], BLUE),
+    )
+    for index, horizon in enumerate(HORIZONS):
+        for place, (name, label, color) in enumerate(methods):
+            value = lookup[str(horizon)]["methods"][name]["mae"]
+            y = index + (place - 1) * 0.27
+            axes.barh(y, value, height=0.24, color=color, label=label if index == 0 else None)
+            axes.annotate(
+                f"{value:.2f}", (value, y), xytext=(5, 0), textcoords="offset points", va="center"
+            )
+    axes.set_yticks(range(len(HORIZONS)), [f"{h} min ahead" for h in HORIZONS], color=INK)
+    axes.tick_params(left=False)
+    axes.invert_yaxis()
+    axes.grid(visible=False, axis="y")
+    axes.set_xlabel("Average error, minutes")
+    axes.legend(loc="upper right", frameon=False)
+    title = "Most of the gain needs no machine learning"
+    _finish(figure, axes, title, "Validation period, May 2026. Not measured on the test period.")
+    _save(figure, "lookup")
 
 
 def error_by_horizon(results: dict[str, Any], period: str) -> None:

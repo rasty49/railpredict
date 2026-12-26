@@ -90,6 +90,39 @@ class PersistenceWithHistory:
         return with_floor(frame["origin_delay"].to_numpy(float) + usual, frame)
 
 
+class SectionMedian:
+    """Current delay plus the median change on this section at this delay. No learning.
+
+    Not one of the ``MODELS`` in the study: it was added after the final test, when a review
+    pointed out that the baseline above uses the mean although the metric rewards the median.
+    """
+
+    SECTION = ("train_type", "line", "origin", "station")
+    DELAY_BANDS = (0, 2, 5, 10, 20)
+    MIN_TRAINS = 20
+
+    def fit(self, frame: pd.DataFrame) -> Self:
+        change = self._keys(frame).assign(change=(frame[TARGET] - frame["origin_delay"]).to_numpy())
+        self._tables = []
+        for keys in ([*self.SECTION, "band"], [*self.SECTION]):
+            table = change.groupby(keys)["change"].agg(["median", "size"]).reset_index()
+            self._tables.append(table[table["size"] >= self.MIN_TRAINS].drop(columns="size"))
+        return self
+
+    def predict(self, frame: pd.DataFrame) -> Array:
+        """Uses the section at this delay, else the section, else no change."""
+        keys = self._keys(frame)
+        usual = pd.Series(np.nan, index=range(len(frame)))
+        for table in self._tables:
+            on = [name for name in table if name != "median"]
+            usual = usual.fillna(keys.merge(table, how="left", on=on)["median"])
+        return with_floor(frame["origin_delay"].to_numpy(float) + usual.fillna(0).to_numpy(), frame)
+
+    def _keys(self, frame: pd.DataFrame) -> pd.DataFrame:
+        keys = frame[[*self.SECTION]].astype(str).reset_index(drop=True)
+        return keys.assign(band=np.searchsorted(self.DELAY_BANDS, frame["origin_delay"]))
+
+
 class ChangeModel:
     """Wraps a regressor that learns ``target delay - current delay``."""
 
@@ -121,14 +154,23 @@ class ChangeModel:
         return with_floor(frame["origin_delay"].to_numpy(float) + change, frame)
 
 
+def is_category(name: str) -> bool:
+    return name in CATEGORICAL or name == "origin"
+
+
 class Encoder:
     """Numbers plus category codes. Unseen categories become missing values."""
 
     def __init__(self, extra: tuple[str, ...] = ()) -> None:
         self.columns = [*NUMERIC, *extra, *CATEGORICAL]
+        self._categories = [name for name in self.columns if is_category(name)]
 
     def fit(self, frame: pd.DataFrame) -> Self:
-        self._levels = {name: sorted(frame[name].astype(str).unique()) for name in CATEGORICAL}
+        self._levels = {
+            # Boosting accepts 255 categories. Rarer ones become missing, like unseen ones.
+            name: sorted(frame[name].astype(str).value_counts().index[:255])
+            for name in self._categories
+        }
         return self
 
     def transform(self, frame: pd.DataFrame) -> pd.DataFrame:
@@ -191,7 +233,7 @@ def boosting(
     **overrides: Any,
 ) -> ChangeModel:
     options = BOOSTING | overrides
-    categorical = [name in CATEGORICAL for name in [*NUMERIC, *extra, *CATEGORICAL]]
+    categorical = [is_category(name) for name in [*NUMERIC, *extra, *CATEGORICAL]]
     return ChangeModel(
         lambda: HistGradientBoostingRegressor(
             loss=loss,

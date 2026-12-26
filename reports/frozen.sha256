@@ -1,0 +1,8 @@
+# SHA-256 of the frozen models and their June 2026 predictions.
+# Recorded on 26 December 2026, after the test. Check: sha256sum -c reports/frozen.sha256
+7cbe65d5ac188246e4b90e6f6d546a746a709a36e9b84bc5d275c0f13fc4f5ec *models/horizon_15.joblib
+e69fcb961999143496ed0efc70414fd0cf92b308303e07ef3d3574b8a53ef86f *models/horizon_30.joblib
+a766724b2f0ec2ec8d33aab0a76e4be807707d1d47e1b0451c3568e4387920cd *models/horizon_60.joblib
+c8d8af33c96078edbdc8c318da84ff76a4009ba9ab199265227ad044e6649ecf *data/processed/test_predictions_15.parquet
+e623fd24c917f06a4a6fa99112134e8e748aad50f18de9ed1f8a944fc4061fb1 *data/processed/test_predictions_30.parquet
+0061f1937c979e2dcee03afeeb097797c1989c606db4069acb44d20db3e427e6 *data/processed/test_predictions_60.parquet
