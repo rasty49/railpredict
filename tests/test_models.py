@@ -29,7 +29,7 @@ def small_models(monkeypatch: pytest.MonkeyPatch) -> None:
 @pytest.fixture(scope="module")
 def data(tmp_path_factory: pytest.TempPathFactory) -> dict[str, pd.DataFrame]:
     folder = tmp_path_factory.mktemp("models")
-    stops, polls, out = (folder / f"{name}.parquet" for name in ("stops", "polls", "examples"))
+    stops, polls, out = (folder / name for name in ("stops.parquet", "polls.parquet", "examples"))
     build_stops(connect(), *write_source(folder), stops, polls, stations=STATIONS[2:])
     build_examples(
         connect(), stops.as_posix(), polls.as_posix(), out, splits=TEST_SPLITS, excluded=()

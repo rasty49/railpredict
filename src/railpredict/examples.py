@@ -55,7 +55,8 @@ def build_examples(
     splits: Mapping[str, tuple[date, date]] = SPLITS,
     excluded: Sequence[date] = EXCLUDED_DATES,
 ) -> None:
-    """Read monthly stop and poll files (globs allowed) and write one example file."""
+    """Read monthly stop and poll files (globs allowed) and write one example file per month
+    into the folder ``out``."""
     first = min(start for start, _ in splits.values())
     last = max(end for _, end in splits.values())
     skip = ", ".join(f"DATE '{day}'" for day in excluded) or "NULL::DATE"
@@ -143,13 +144,29 @@ def build_examples(
         for name, (start, end) in splits.items()
     )
     con.execute(f"""
+        CREATE OR REPLACE TEMP TABLE dated AS
+        SELECT *, CASE {split} END AS split, service_date - 2 AS history_until,
+            forecast_time - INTERVAL 60 MINUTE AS hour_ago,
+            origin_plan AT TIME ZONE 'UTC' AT TIME ZONE 'Europe/Berlin' AS local
+        FROM pairs""")
+    con.execute("DROP TABLE pairs; DROP TABLE stops; DROP TABLE arrivals")
+
+    # One month at a time keeps the seven joins in memory on a 16 GB laptop.
+    out.mkdir(parents=True, exist_ok=True)
+    for old in out.glob("part-*.parquet"):
+        old.unlink()
+    months = con.execute(
+        "SELECT DISTINCT date_trunc('month', service_date)::DATE FROM dated "
+        "WHERE split IS NOT NULL ORDER BY 1"
+    ).fetchall()
+    for (month,) in months:
+        _write_month(con, month, out / f"part-{month:%Y-%m}.parquet")
+
+
+def _write_month(con: duckdb.DuckDBPyConnection, month: date, target: Path) -> None:
+    """Attach context and history to the examples of one month."""
+    con.execute(f"""
         COPY (
-            WITH dated AS (
-                SELECT *, CASE {split} END AS split, service_date - 2 AS history_until,
-                    forecast_time - INTERVAL 60 MINUTE AS hour_ago,
-                    origin_plan AT TIME ZONE 'UTC' AT TIME ZONE 'Europe/Berlin' AS local
-                FROM pairs
-            )
             SELECT e.id, e.trip, e.service_date, e.split, e.horizon, e.forecast_time,
                 e.station, e.line, e.train_type, e.delay,
                 e.running_min, e.stops_between, e.planned_dwell_min, e.stop_index,
@@ -172,7 +189,10 @@ def build_examples(
                 h1.total / h1.n AS hist_line_delay, coalesce(h1.n, 0) AS hist_line_n,
                 h2.total / h2.n AS hist_train_delay, coalesce(h2.n, 0) AS hist_train_n,
                 h3.total / h3.n AS hist_change, coalesce(h3.n, 0) AS hist_change_n
-            FROM dated e
+            FROM (
+                SELECT * FROM dated
+                WHERE split IS NOT NULL AND date_trunc('month', service_date) = DATE '{month}'
+            ) e
             ASOF LEFT JOIN station_state now
                 ON e.eva = now.eva AND e.forecast_time >= now.a_known
             ASOF LEFT JOIN station_state before
@@ -190,8 +210,7 @@ def build_examples(
                 ON e.train_type = h3.train_type AND e.line = h3.line
                 AND e.origin_eva = h3.origin_eva AND e.eva = h3.eva
                 AND e.history_until >= h3.service_date
-            WHERE e.split IS NOT NULL
-        ) TO '{out.as_posix()}' (FORMAT parquet)""")
+        ) TO '{target.as_posix()}' (FORMAT parquet)""")
 
 
 def _build_context(con: duckdb.DuckDBPyConnection) -> None:

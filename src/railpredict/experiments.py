@@ -31,7 +31,7 @@ from railpredict.models import (
     boosting,
 )
 
-EXAMPLES = PROCESSED / "examples.parquet"
+EXAMPLES = PROCESSED / "examples"
 MODEL_DIR = ROOT / "models"
 COVERAGE = 0.8
 

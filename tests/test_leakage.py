@@ -34,7 +34,7 @@ def examples(world: Path, stops: pd.DataFrame | None = None) -> pd.DataFrame:
     if stops is not None:
         source = world / "changed.parquet"
         stops.to_parquet(source)
-    out = world / "examples.parquet"
+    out = world / "examples"
     build_examples(
         connect(), source.as_posix(), (world / "polls.parquet").as_posix(), out,
         splits=TEST_SPLITS, excluded=(),
