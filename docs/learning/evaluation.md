@@ -27,3 +27,16 @@ The guarantee assumes that future data resembles the calibration data. June may 
 ## One look at the test data
 
 Trying many variants on the test set and keeping the best is also leakage. The test command refuses to run twice.
+
+## One bad day often follows another
+
+Resampling single days assumes that days are independent. In June, neighbouring days had a correlation of about 0.4, because works and disruptions last. Resampling blocks of 7 days keeps this structure. The intervals became 1.6 to 1.9 times as wide, and the conclusion stayed the same.
+
+## Mean or median?
+
+Half of all trains keep their delay, and a few get much worse. The median of the change is 0, the mean is above 0.
+
+- Absolute error is smallest at the **median**.
+- Squared error is smallest at the **mean**.
+
+A model trained on one is therefore not the best at the other. "Which model is best?" has no answer without "at what?". See [audit, section 6](../audit.md#6-why-boosting-wins-on-mae-and-the-forest-on-rmse).

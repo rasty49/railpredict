@@ -22,6 +22,7 @@ flowchart LR
 | `evaluation.py` | Metrics, day-block intervals, interval calibration |
 | `clusters.py` | Hourly network state for the disruption study |
 | `experiments.py` | Runs the studies and guards the test period |
+| `audit.py` | Checks the finished study with separate code. Trains and chooses nothing |
 | `figures.py`, `dashboard.py` | Present saved results. They never compute new ones |
 
 ## Decisions

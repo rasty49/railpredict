@@ -26,7 +26,7 @@ Learning, research and demonstrations of delay forecasting.
 ## Not suitable for
 
 - Safety, operations or passenger-rights decisions
-- Predicting cancellations
+- Predicting cancellations. The errors describe only trains that arrived
 - Buses, trams, small stations or regions outside NRW
 - Forecasts at arbitrary times. The model assumes that the train has just departed
 

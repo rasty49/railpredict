@@ -1,65 +1,89 @@
 # RailPredict
 
-How accurately can German train delays be predicted 15, 30 and 60 minutes ahead?
+**How accurately can German train delays be predicted 15, 30 and 60 minutes ahead, and how sure can we be?**
 
-**About 10 to 12 % better than assuming that the current delay stays the same.** That is the honest answer from 773,000 forecasts in June 2026, a month no model had seen.
+A reproducible study on 789,000 German train runs, with a strict separation between what was known and what happened later.
 
 ![Forecast error by horizon](reports/figures/error_by_horizon.png)
 
+## Result
+
+Tested once, on June 2026, a month no model had seen (773,180 forecasts):
+
 | Mean absolute error | 15 min | 30 min | 60 min |
 |---|---|---|---|
-| Assume on time | 5.1 min | 7.4 min | 10.3 min |
-| Delay stays the same | 2.0 min | 3.3 min | 5.9 min |
-| **Gradient boosting** | **1.8 min** | **2.9 min** | **5.1 min** |
+| Assume on time | 5.07 min | 7.37 min | 10.33 min |
+| Assume the delay stays the same | 1.96 min | 3.31 min | 5.87 min |
+| **Gradient boosting** | **1.76 min** | **2.94 min** | **5.14 min** |
+| Improvement over "stays the same" | 10.0 % | 11.3 % | 12.4 % |
+| 95 % interval, in minutes | 0.18 to 0.21 | 0.34 to 0.42 | 0.63 to 0.83 |
 
-## What makes the evaluation trustworthy
+- **The gain is small but reliable.** Boosting was better on each of the 30 test days.
+- **The best model depends on the question.** Random Forest wins when large errors count more.
+- **The numbers hold only for trains that arrive.** Up to 6 % of the trains on their way were cancelled later.
 
-- **No look into the future.** A test shifts everything that became known after a forecast and checks that no input changes.
-- **Rules before results.** The [protocol](docs/protocol.md) was committed before any model was evaluated.
-- **One test run.** The command refuses to evaluate the test month twice.
-- **A strong baseline.** Results are compared with the current delay, not with a naive guess.
-- **Realistic uncertainty.** Intervals resample whole days, because trains on one day share the same disruptions.
-- **The data was audited first.** The [audit](docs/dataset_audit.md) found, among other things, that the source's documentation gives the wrong time zone for one column.
+![Improvement over persistence](reports/figures/improvement.png)
+
+## Why you can trust the evaluation
+
+| Risk | Protection |
+|---|---|
+| Features that know the future | A test shifts everything after a forecast and checks that no feature moves. Separate code rebuilt the features of 300 real examples and got identical values |
+| Choosing the best of many results | The [protocol](docs/protocol.md) was committed before any model was evaluated. The command refuses a second test run |
+| A weak baseline | The reference is the current delay, not the timetable |
+| Intervals that are too narrow | Whole blocks of days are resampled, because bad days come in groups |
+| Errors nobody looked for | A critical [audit](docs/audit.md) after the results, including what it could not check |
 
 ## Read more
 
 | Document | Content |
 |---|---|
-| [Results](docs/results.md) | All findings and limitations |
-| [Model card](docs/model_card.md) | Intended use and weaknesses |
+| [Scientific report](docs/report.md) | Question, formulas, results, limitations |
+| [Audit](docs/audit.md) | One forecast traced from raw data to output, leakage, selection bias |
 | [Notebook](notebooks/results.ipynb) | Exploration and results, already executed |
-| `reports/dashboard.html` | Interactive dashboard, open it in a browser |
+| `reports/dashboard.html` | Interactive dashboard. Download it and open it in a browser |
+| [Model card](docs/model_card.md) | Intended use and weaknesses |
 | [Architecture](docs/architecture.md) | Pipeline and design decisions |
+| [Data audit](docs/dataset_audit.md) | What the source can and cannot support |
 | [Learning notes](docs/learning/README.md) | The ideas explained |
 
-## Reproduce
+## Quick start
 
-Requires Python 3.12, [uv](https://docs.astral.sh/uv/) and about 10 GB of disk space. Tested on a laptop with 16 GB of memory. The times are rough and get much longer on battery power.
+Requires [uv](https://docs.astral.sh/uv/). It installs Python 3.12 if needed.
 
 ```bash
 uv sync
-uv run railpredict download    # 6 GB from Hugging Face, pinned and checked
-uv run railpredict build       # up to 15 minutes
-uv run railpredict validate    # about 10 minutes
-uv run railpredict loss
-uv run railpredict importance
-uv run railpredict clusters
-uv run railpredict test        # only if reports/test.json does not exist
+uv run pytest
+```
+
+The tests need no download. They run the complete study on a small invented railway in about two minutes.
+
+## Reproduce the study
+
+Needs about 10 GB of disk space. Tested on a laptop with 16 GB of memory.
+
+```bash
+uv run railpredict download     # 6 GB, pinned version, checksums verified
+uv run railpredict build        # examples from raw data, up to 15 minutes
+uv run railpredict tune         # settings on validation data
+uv run railpredict validate     # all methods, about 10 minutes
+uv run railpredict loss         # same model, different objective
+uv run railpredict importance   # what the model relies on
+uv run railpredict clusters     # disruption patterns
+uv run railpredict test         # refuses if reports/test.json exists
+uv run railpredict audit        # checks of the finished study
+uv run railpredict trace        # one forecast, step by step
 uv run railpredict figures
 uv run railpredict dashboard
 ```
 
-Tests need no download. They use a small invented railway:
-
-```bash
-uv run pytest
-```
+`test` refuses to run in this repository, because the result is already recorded. To repeat it, delete `reports/test.json` in a copy.
 
 ## Limitations
 
-Only trains, only major stations in North Rhine-Westphalia, only trains that arrived, and one test month. Details are in the [results](docs/results.md#limitations).
+Only trains that arrive, only major stations in North Rhine-Westphalia, one test month, and forecasts at departures only. RailPredict makes no live forecasts. The [report](docs/report.md#5-limitations) has the full list.
 
-[Bahn-Vorhersage](https://gitlab.com/bahnvorhersage/bahnvorhersage) is a mature project for connection forecasts with far more data. RailPredict is a small, reproducible study, not a competitor.
+[Bahn-Vorhersage](https://gitlab.com/bahnvorhersage/bahnvorhersage) is a mature project for connection forecasts with far more data. RailPredict is a small, transparent study, not a competitor.
 
 ## Data and licence
 
