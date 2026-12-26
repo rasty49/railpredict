@@ -148,7 +148,7 @@ def linear() -> ChangeModel:
         columns = ColumnTransformer([("n", numbers, NUMERIC), ("c", categories, CATEGORICAL)])
         return make_pipeline(columns, Ridge(alpha=10.0))
 
-    return ChangeModel(make)
+    return ChangeModel(make, max_rows=600_000)
 
 
 def random_forest(max_rows: int = 200_000) -> ChangeModel:
@@ -174,7 +174,8 @@ BOOSTING: dict[str, Any] = {
     "min_samples_leaf": 100,
     "l2_regularization": 1.0,
 }
-"""Defaults; ``experiments.tune`` may choose other values on the validation period."""
+"""Chosen on validation data (``reports/tuning.json``). All four candidates were within 0.5 %
+of each other; 127 leaves gained 0.2 % for twice the training time."""
 
 
 def boosting(

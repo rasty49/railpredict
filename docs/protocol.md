@@ -41,7 +41,7 @@ One day is left out between periods. 29 March is excluded (clock change). A trai
 | Historical median | Usual delay of this line at this station |
 | **Persistence** | Current delay stays the same. Main reference |
 | Persistence with history | Current delay plus the usual change on this section |
-| Linear (ridge) | |
+| Linear (ridge) | Weighted sum of all features, trained on up to 600,000 examples |
 | Random Forest | Trained on 200,000 examples, to limit run time |
 | Gradient boosting | Trained on up to 600,000 examples per horizon |
 

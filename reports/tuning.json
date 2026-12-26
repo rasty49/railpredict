@@ -1,0 +1,30 @@
+{
+  "horizon": 30,
+  "train_rows": 300000,
+  "results": [
+    {
+      "max_leaf_nodes": 31,
+      "learning_rate": 0.08,
+      "mae": 2.6361116908908566,
+      "seconds": 12.0
+    },
+    {
+      "max_leaf_nodes": 63,
+      "learning_rate": 0.08,
+      "mae": 2.6269975313905816,
+      "seconds": 17.9
+    },
+    {
+      "max_leaf_nodes": 127,
+      "learning_rate": 0.08,
+      "mae": 2.6222953716400736,
+      "seconds": 39.8
+    },
+    {
+      "max_leaf_nodes": 63,
+      "learning_rate": 0.04,
+      "mae": 2.6349221341272018,
+      "seconds": 33.0
+    }
+  ]
+}
