@@ -1,90 +1,73 @@
 # RailPredict
 
-**How accurately can German train delays be predicted 15, 30 and 60 minutes ahead, and how sure can we be?**
+**Can machine learning predict German train delays better than assuming the current delay persists?**
 
-A reproducible study on 789,000 German train runs, with a strict separation between what was known and what happened later.
+Yes, by about 10 %. But a lookup table does most of that without any learning, and 15 minutes ahead it even beats the model.
 
-![Forecast error by horizon](reports/figures/error_by_horizon.png)
+![Average error of the simple rule and the model, and where the gain comes from](reports/figures/headline.png)
 
-## Result
+When a train is 5 minutes late now, the obvious guess is that it will be 5 minutes late at the next big station too. This study asks how much better a trained model can do for trains in North Rhine-Westphalia, 15, 30 and 60 minutes ahead. It tests on a month that no model had seen, and counts only what was known at the moment of each forecast.
 
-Tested once, on June 2026, a month no model had seen (773,180 forecasts):
+## What I found
 
-| Mean absolute error | 15 min | 30 min | 60 min |
+**1. The model beats the simple rule on every test day.** June 2026, 773,180 forecasts, evaluated once:
+
+| Average error (MAE) | 15 min | 30 min | 60 min |
 |---|---|---|---|
-| Assume on time | 5.07 min | 7.37 min | 10.33 min |
-| Assume the delay stays the same | 1.96 min | 3.31 min | 5.87 min |
-| **Gradient boosting** | **1.76 min** | **2.94 min** | **5.14 min** |
-| Improvement over "stays the same" | 10.0 % | 11.3 % | 12.4 % |
-| 95 % interval, in minutes | 0.18 to 0.21 | 0.34 to 0.42 | 0.63 to 0.83 |
+| Delay stays the same | 1.96 min | 3.31 min | 5.87 min |
+| Gradient boosting | **1.76 min** | **2.94 min** | **5.14 min** |
+| Gain, 95 % interval over 7-day blocks | 0.18 to 0.21 | 0.34 to 0.42 | 0.63 to 0.83 |
 
-- **The gain is small but reliable.** Boosting was better on each of the 30 test days.
-- **The best model depends on the question.** Random Forest wins when large errors count more.
-- **The numbers hold only for trains that arrive.** Up to 6 % of the trains on their way were cancelled later.
+**2. The gain comes from trains whose delay changes.** When it barely changes, the simple rule is better at 30 and 60 minutes. The simple rule also lands within 2 minutes slightly more often at every horizon (79.4 against 78.2 % at 15 minutes).
 
-![Improvement over persistence](reports/figures/improvement.png)
+**3. Most of the gain needs no machine learning.** After the test, a review pointed out that my "smart" baseline was badly chosen. A table with the median change per section of track and current delay does much better:
 
-## Why you can trust the evaluation
+![Average error of the simple rule, a lookup table and the model in May 2026](reports/figures/lookup.png)
 
-| Risk | Protection |
-|---|---|
-| Features that know the future | A test shifts everything after a forecast and checks that no feature moves. Separate code rebuilt the features of 300 real examples and got identical values |
-| Choosing the best of many results | The [protocol](docs/protocol.md) was committed before any model was evaluated. The command refuses a second test run |
-| A weak baseline | The reference is the current delay, not the timetable |
-| Intervals that are too narrow | Whole blocks of days are resampled, because bad days come in groups |
-| Errors nobody looked for | A critical [audit](docs/audit.md) after the results, including what it could not check |
+This comparison uses May, because June may be used only once. The table still has to prove itself on a new month.
 
-## Read more
+**4. "Which model is best?" depends on how you count.** Gradient boosting wins on average error, Random Forest on squared error. [Why](docs/explained.md#mae-or-rmse)
 
-| Document | Content |
-|---|---|
-| [Scientific report](docs/report.md) | Question, formulas, results, limitations |
-| [Audit](docs/audit.md) | One forecast traced from raw data to output, leakage, selection bias |
-| [Notebook](notebooks/results.ipynb) | Exploration and results, already executed |
-| `reports/dashboard.html` | Interactive dashboard. Download it and open it in a browser |
-| [Model card](docs/model_card.md) | Intended use and weaknesses |
-| [Architecture](docs/architecture.md) | Pipeline and design decisions |
-| [Data audit](docs/dataset_audit.md) | What the source can and cannot support |
-| [Learning notes](docs/learning/README.md) | The ideas explained |
+## Look at it yourself
 
-## Quick start
+![Interactive page with forecasts against outcomes](docs/images/page.png)
 
-Requires [uv](https://docs.astral.sh/uv/). It installs Python 3.12 if needed.
+Download [`reports/dashboard.html`](reports/dashboard.html) and open it in a browser. It shows forecasts against outcomes, trains drawn by lot, and a slider that explains MAE and RMSE. No installation needed.
+
+To run the code, you need [uv](https://docs.astral.sh/uv/):
 
 ```bash
 uv sync
 uv run pytest
 ```
 
-The tests need no download. They run the complete study on a small invented railway in about two minutes.
+The tests run the complete study on a small invented railway in about two minutes, without a download. Repeating the real study takes about 10 GB of disk space and an hour: [reproduction guide](docs/reproduce.md).
 
-## Reproduce the study
+## What is technically interesting
 
-Needs about 10 GB of disk space. Tested on a laptop with 16 GB of memory.
-
-```bash
-uv run railpredict download     # 6 GB, pinned version, checksums verified
-uv run railpredict build        # examples from raw data, up to 15 minutes
-uv run railpredict tune         # settings on validation data
-uv run railpredict validate     # all methods, about 10 minutes
-uv run railpredict loss         # same model, different objective
-uv run railpredict importance   # what the model relies on
-uv run railpredict clusters     # disruption patterns
-uv run railpredict test         # refuses if reports/test.json exists
-uv run railpredict audit        # checks of the finished study
-uv run railpredict trace        # one forecast, step by step
-uv run railpredict figures
-uv run railpredict dashboard
-```
-
-`test` refuses to run in this repository, because the result is already recorded. To repeat it, delete `reports/test.json` in a copy.
+- **Features that cannot see the future.** Every recorded time carries the moment it became known, and DuckDB's `ASOF JOIN` picks the latest value before each forecast. A test moves everything after a forecast by 37 minutes and checks that no feature changes.
+- **A test month opened once.** The [protocol](docs/protocol.md) was written first. The test command refuses a second run.
+- **Two errors in the source data found and handled:** German local time stored without a zone, and old forecasts that look like observations. [Data audit](docs/dataset_audit.md)
+- **Intervals that respect bad days.** Trains on one day share disruptions, so whole blocks of days are resampled.
 
 ## Limitations
 
-Only trains that arrive, only major stations in North Rhine-Westphalia, one test month, and forecasts at departures only. RailPredict makes no live forecasts. The [report](docs/report.md#5-limitations) has the full list.
+- **Only trains that arrive.** Up to 6 % of the trains on their way were cancelled later. They are not in the numbers.
+- **55 stations in North Rhine-Westphalia, one test month.** Winter, strikes or another timetable may differ.
+- **What was known is reconstructed.** The source was polled a few times a day. We assume that a time was known 2 minutes after the event, which held within a minute in 99 % of the cases we could check.
+- **The freeze is self-reported.** Commit times prove little. [Hashes](reports/frozen.sha256) of models and forecasts were recorded after the test.
+- **No live forecasts**, and no comparison with Deutsche Bahn's own.
 
-[Bahn-Vorhersage](https://gitlab.com/bahnvorhersage/bahnvorhersage) is a mature project for connection forecasts with far more data. RailPredict is a small, transparent study, not a competitor.
+[Bahn-Vorhersage](https://gitlab.com/bahnvorhersage/bahnvorhersage) is a mature project for connection forecasts with far more data. RailPredict is a small, transparent study.
+
+## Read more
+
+- [Scientific report](docs/report.md): formulas, all results, limitations
+- [Explained simply](docs/explained.md): MAE and RMSE, leakage, intervals
+- [Audit](docs/audit.md): what was checked afterwards and what was wrong
+- [Reproduction guide](docs/reproduce.md) and [architecture](docs/architecture.md)
+- [Model card](docs/model_card.md), [notebook](notebooks/results.ipynb), [changelog](CHANGELOG.md)
 
 ## Data and licence
 
-Code: [MIT](LICENSE). Data: Deutsche Bahn, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), collected by Piet Brömmel as [piebro/deutsche-bahn-data](https://huggingface.co/datasets/piebro/deutsche-bahn-data). The data was filtered, cleaned and aggregated for this study. It is not included here.
+Code: [MIT](LICENSE). Data: Deutsche Bahn, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), collected by Piet Brömmel as [piebro/deutsche-bahn-data](https://huggingface.co/datasets/piebro/deutsche-bahn-data). It was filtered, cleaned and aggregated for this study and is not included here. This project is not affiliated with Deutsche Bahn.

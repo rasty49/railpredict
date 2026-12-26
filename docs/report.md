@@ -4,7 +4,7 @@
 
 ## Summary
 
-When a train leaves an upstream stop, its arrival delay at a major station in North Rhine-Westphalia can be predicted with a mean absolute error of **1.76, 2.94 and 5.14 minutes** about 15, 30 and 60 minutes ahead. That is **10 to 12 % better than assuming that the current delay stays the same**. The gain is small but was present on every one of 30 test days. Most of what can be known is already in the current delay. The results hold only for trains that arrive.
+When a train leaves an upstream stop, its arrival delay at a major station in North Rhine-Westphalia can be predicted with a mean absolute error of **1.76, 2.94 and 5.14 minutes** about 15, 30 and 60 minutes ahead. That is **10 to 12 % better than assuming that the current delay stays the same**. The gain was present on every one of 30 test days. However, a lookup table without any learning reaches most of it on validation data and is better at 15 minutes, and the simple rule lands within 2 minutes slightly more often. The results hold only for trains that arrive.
 
 ## 1. Research question
 
@@ -53,7 +53,7 @@ The maximum applies to every method: a train still on its way cannot have arrive
 | Gradient boosting | $\sum \lvert y - f(x)\rvert$ | Median |
 | Interval bounds | $\sum \max(\tau u, (\tau - 1)u)$ with $u = y - f(x)$, $\tau \in \{0.1, 0.9\}$ | Quantiles |
 
-The bounds are widened by a constant so that they cover 80 % of the validation period.
+A constant is added to the bounds so that they cover 80 % of the validation period. It turned out to be almost zero (0.00, 0.00 and 0.02 minutes), so these are practically the plain quantile forecasts.
 
 **Uncertainty.** The improvement is the mean paired difference $\Delta = \frac{1}{n}\sum_i \bigl(\lvert\hat d_i - d_i\rvert - \lvert\hat d_i^{\,\text{pers}} - d_i\rvert\bigr)$. Trains on one day share disruptions, so blocks of whole days are resampled, 10,000 times.
 
@@ -82,7 +82,44 @@ The bounds are widened by a constant so that they cover 80 % of the validation p
 
 ![Improvement over persistence](../reports/figures/improvement.png)
 
-**A simple rule goes far.** Adding the usual change on a section needs no machine learning. At 60 minutes it reaches about half of the improvement.
+### Where the model loses
+
+These results were computed from the saved forecasts after the test. The first version of this report did not mention them.
+
+| Share of forecasts within 2 minutes (secondary metric of the protocol) | 15 min | 30 min | 60 min |
+|---|---|---|---|
+| Delay stays the same | **79.4 %** | **63.1 %** | **46.2 %** |
+| Gradient boosting | 78.2 % | 62.5 % | 45.2 % |
+| Boosting better on | 0 of 30 days | 6 of 30 | 6 of 30 |
+
+| MAE by real change of the delay, 60 min ahead | 0 to 2 min | 3 to 10 min | more than 10 min |
+|---|---|---|---|
+| Share of trains | 46 % | 39 % | 15 % |
+| Delay stays the same | **0.96** | 5.33 | 22.6 |
+| Gradient boosting | 1.53 | **3.84** | **19.9** |
+
+Recorded delays are whole minutes, and boosting predicts fractions. On May data, rounding its forecasts raises the share within 2 minutes from 80, 66 and 50 % to 84, 72 and 57 % and does not harm the MAE. We did not try this on June.
+
+### A better simple rule
+
+The baseline "delay + usual change" uses the mean change on a section. For MAE, the median is the right choice ([explanation](explained.md#mae-or-rmse)). A review after the test pointed this out. We then built one table, without tuning it: the median change per train type, line, origin, target and range of the current delay, from the training period. It needs at least 20 trains per entry, else it uses the whole section, else no change.
+
+**May 2026, validation data. The table has not been tested on June.**
+
+| MAE, minutes | 15 min | 30 min | 60 min |
+|---|---|---|---|
+| Delay stays the same | 1.78 | 2.98 | 5.06 |
+| Delay + mean change | 1.77 | 2.96 | 4.87 |
+| **Lookup table of medians** | **1.55** | 2.66 | 4.54 |
+| Gradient boosting | 1.59 | **2.62** | **4.39** |
+| Boosting minus table, 95 % interval over days | +0.036 to +0.044 | -0.051 to -0.038 | -0.172 to -0.129 |
+| Share of boosting's gain that the table reaches | 121 % | 88 % | 78 % |
+
+- **15 minutes ahead, the table is better on all 30 days.**
+- **At 30 minutes, learning adds 0.04 minutes**, less than 3 seconds. At 60 minutes it adds 0.15 minutes.
+- **One reason is a gap in our features:** the model was never told at which station the forecast starts. With that station added, its error at 15 minutes falls to 1.57. That closes about half of the distance.
+
+Boosting's settings were chosen on the same May data, so this comparison slightly favours the model.
 
 ### The best model depends on the metric
 
@@ -102,11 +139,33 @@ Boosting predicts the median, the forest the mean. Delay changes are skewed: mos
 | Late trains | 35 % | 38 % | 45 % |
 | PR-AUC, current delay | 0.915 | 0.855 | 0.782 |
 | PR-AUC, boosting | 0.947 | 0.904 | 0.857 |
+| Precision / recall, current delay | 92 / 80 % | 87 / 69 % | 84 / 53 % |
 | Precision / recall, boosting | 95 / 81 % | 91 / 71 % | 85 / 61 % |
 | Coverage of the 80 % interval | 81.2 % | 78.6 % | 77.5 % |
+| Coverage on the worst day | 78 % | 72 % | 68 % |
+| Coverage for trains already 30 minutes late | 76 % | 78 % | 74 % |
 | Median interval width | 4.3 min | 6.7 min | 10.8 min |
 
-At 60 minutes, coverage is slightly too low. June had more delays than May, on which the margin was set.
+At 60 minutes, coverage is too low: below 75 % on 8 of 30 days. When the interval misses, the train is usually later than its upper end (15 % against 7 % below). June had more delays than May.
+
+### Train types
+
+60 minutes ahead, all types with at least 2,000 forecasts. NX, ERB, VIA and WFB are regional trains of other operators.
+
+| Type | Forecasts | Delay stays the same | Gradient boosting |
+|---|---|---|---|
+| NX | 40,639 | 7.33 | 6.47 |
+| S | 40,089 | 4.21 | 3.79 |
+| RE | 23,254 | 5.40 | 4.50 |
+| ICE | 17,555 | 7.71 | 6.79 |
+| RB | 14,153 | 4.28 | 3.85 |
+| ERB | 12,785 | 5.64 | 4.93 |
+| VIA | 5,551 | 7.25 | 6.00 |
+| IC | 4,647 | 6.46 | 5.67 |
+| WFB | 2,568 | 4.91 | 4.48 |
+| other | 7,961 | 6.22 | 5.33 |
+
+At every horizon, boosting is better for each type of this size. Among the rare types it can be worse: SBH, 15 minutes ahead, 710 forecasts, 1.63 against 1.49.
 
 ### Disruption patterns
 
@@ -116,7 +175,7 @@ k-means on hourly delays at all stations found no separate types (silhouette bel
 
 | Hypothesis | Outcome |
 |---|---|
-| Persistence is hard to beat at 15 minutes | Supported: 0.2 minutes |
+| Persistence is hard to beat at 15 minutes | Not supported. The gain is 0.2 minutes, but on every day, and on May data a lookup table gains 13 %. We had fixed no threshold for "hard" |
 | The advantage grows with the horizon | Supported in minutes. In percent it grows only from 10 to 12 |
 | Clusters add little once the current delay is known | Supported on validation data |
 
@@ -129,12 +188,13 @@ k-means on hourly delays at all stations found no separate types (silhouette bel
 - **Major stations in NRW** and forecasts at departures only.
 - **16.5 % of the 15-minute forecasts** concern trains whose planned arrival had already passed. Without them, the errors are 1.60 (boosting) and 1.78 (persistence).
 - **Unequal training size.** The forest saw 200,000 examples, the other models up to 600,000.
-- **No comparison with DB's own forecast**, which the data does not contain at the right moments.
+- **No comparison with DB's own forecast** on the same trains. For other trains in March, its error is listed in the [data audit](dataset_audit.md).
+- **Few independent days.** 30 days are about four blocks of 7 days, so the intervals are probably still too narrow.
 
 ## 6. Future work
 
 1. **Predict cancellation together with delay**, which removes the largest limitation.
-2. **Test on a new, untouched period.** June 2026 is used up. The polling gaps from July to November 2026 make those months unsuitable, so a later month is needed. Its rules must be fixed before it is opened.
+2. **Test on a new, untouched period.** June 2026 is used up. The polling gaps from July to November 2026 make those months unsuitable, so a later month is needed. Its rules must be fixed before it is opened, with the lookup table as the main reference, the origin station as a feature and rounded forecasts.
 3. **Record forecasts live**, to replace the 2-minute assumption with measured knowledge.
 4. **Give intervals that adapt** to the recent level of disruption.
 5. **Add inputs** from outside: weather, construction sites, trains ahead on the same track.

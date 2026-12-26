@@ -137,7 +137,22 @@ Boosting is better on the 76 % of ordinary trains, the forest on the 24 % that g
 
 **Which is better depends on the use.** For "when should I be there?", use boosting. If one long delay costs more than many short ones, use the forest or a high quantile.
 
-## 7. Tests and reproducibility
+## 7. What this audit missed
+
+A second review, by a separate AI agent, found four problems on the same day. None changes the June numbers. All of them made the model look better than it is.
+
+| Missed | Now |
+|---|---|
+| The baseline "delay + usual change" used the mean, although MAE rewards the median. Section 6 explains this very effect, and still nobody applied it to the baseline | Lookup table of medians, measured on May: [report](report.md#a-better-simple-rule) |
+| The simple rule lands within 2 minutes more often. The protocol lists this metric, but the report did not mention it | In the README and the report |
+| Precision and recall were shown for the model only | Both shown |
+| The table of train types covered 60 % of the forecasts | All types shown |
+
+The review also changed the code in 12 ways that break a rule of the study. Seven went unnoticed by the tests, for example counting old forecasts as observations. `tests/test_rules.py` now covers these rules.
+
+**How far the leakage check reaches.** It rebuilt 12 of 27 features, for 300 examples of which 44 are from June. The most important feature, `hist_change`, was rebuilt for 30 examples, of which one is from June. The second implementation reads the same cleaned files, so an error in the cleaning step would be shared.
+
+## 8. Tests and reproducibility
 
 | | Before | Now |
 |---|---|---|
