@@ -143,7 +143,8 @@ def importance(rows: int = 40_000) -> dict[str, Any]:
     """Permutation importance on validation data: how much worse without one feature?"""
     report = {}
     for horizon in HORIZONS:
-        valid = load(horizon, ["validation"])["validation"].sample(rows, random_state=0)
+        valid = load(horizon, ["validation"])["validation"]
+        valid = valid.sample(min(rows, len(valid)), random_state=0)
         model = joblib.load(MODEL_DIR / f"horizon_{horizon}.joblib")["models"]["boosting"]
         assert isinstance(model, ChangeModel)
         result = permutation_importance(

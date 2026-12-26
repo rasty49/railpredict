@@ -1,0 +1,945 @@
+{
+  "boundaries": {
+    "periods": [
+      {
+        "split": "train",
+        "first_forecast": "2025-12-13 23:05:00",
+        "last_arrival": "2026-04-30 04:20:00",
+        "trips": "552924"
+      },
+      {
+        "split": "validation",
+        "first_forecast": "2026-04-30 23:03:00",
+        "last_arrival": "2026-05-31 08:19:00",
+        "trips": "117668"
+      },
+      {
+        "split": "test",
+        "first_forecast": "2026-05-31 23:02:00",
+        "last_arrival": "2026-06-30 21:58:00",
+        "trips": "118264"
+      }
+    ],
+    "hours_between_periods": [
+      18.7,
+      14.7
+    ],
+    "trips_in_two_periods": 0,
+    "repeated_examples": 0
+  },
+  "recomputed_features": {
+    "examples": 300,
+    "features": {
+      "origin_delay": {
+        "equal": 1.0,
+        "largest_gap": 0.0
+      },
+      "origin_arrival_delay": {
+        "equal": 1.0,
+        "largest_gap": 0.0
+      },
+      "previous_delay": {
+        "equal": 1.0,
+        "largest_gap": 0.0
+      },
+      "second_previous_delay": {
+        "equal": 1.0,
+        "largest_gap": 0.0
+      },
+      "first_delay": {
+        "equal": 1.0,
+        "largest_gap": 0.0
+      },
+      "station_arrivals_60": {
+        "equal": 1.0,
+        "largest_gap": 0.0
+      },
+      "station_mean_delay_60": {
+        "equal": 1.0,
+        "largest_gap": 0.0
+      },
+      "station_late_share_60": {
+        "equal": 1.0,
+        "largest_gap": 0.0
+      },
+      "line_last_delay": {
+        "equal": 1.0,
+        "largest_gap": 0.0
+      },
+      "line_last_age_min": {
+        "equal": 1.0,
+        "largest_gap": 0.0
+      },
+      "hist_line_delay": {
+        "equal": 1.0,
+        "largest_gap": 0.0
+      },
+      "hist_train_delay": {
+        "equal": 1.0,
+        "largest_gap": 0.0
+      }
+    },
+    "usual_change_examples": 30,
+    "usual_change": {
+      "hist_change": {
+        "equal": 1.0,
+        "largest_gap": 0.0
+      },
+      "hist_change_n": {
+        "equal": 1.0,
+        "largest_gap": 0.0
+      }
+    }
+  },
+  "selection": {
+    "train_15": {
+      "1 station not polled in time": {
+        "share": 0.02524,
+        "n": 46956,
+        "mean_origin_delay": 5.212,
+        "late_at_origin": 0.241
+      },
+      "2 cancelled before the forecast": {
+        "share": 0.04853,
+        "n": 90298,
+        "mean_origin_delay": null,
+        "late_at_origin": null
+      },
+      "3 departed, then cancelled": {
+        "share": 0.00646,
+        "n": 12023,
+        "mean_origin_delay": 17.049,
+        "late_at_origin": 0.624
+      },
+      "4 departure not recorded": {
+        "share": 0.00055,
+        "n": 1017,
+        "mean_origin_delay": null,
+        "late_at_origin": null
+      },
+      "5 arrival not recorded": {
+        "share": 0.00016,
+        "n": 289,
+        "mean_origin_delay": 13.225,
+        "late_at_origin": 0.588
+      },
+      "6 implausible delay": {
+        "share": 0.0,
+        "n": 6,
+        "mean_origin_delay": 709.0,
+        "late_at_origin": 1.0
+      },
+      "7 arrival before forecast": {
+        "share": 0.0002,
+        "n": 380,
+        "mean_origin_delay": 20.024,
+        "late_at_origin": 0.532
+      },
+      "8 evaluated": {
+        "share": 0.91886,
+        "n": 1709733,
+        "mean_origin_delay": 5.035,
+        "late_at_origin": 0.253
+      }
+    },
+    "train_30": {
+      "1 station not polled in time": {
+        "share": 0.02533,
+        "n": 36895,
+        "mean_origin_delay": 5.331,
+        "late_at_origin": 0.248
+      },
+      "2 cancelled before the forecast": {
+        "share": 0.04687,
+        "n": 68266,
+        "mean_origin_delay": null,
+        "late_at_origin": null
+      },
+      "3 departed, then cancelled": {
+        "share": 0.01495,
+        "n": 21776,
+        "mean_origin_delay": 16.875,
+        "late_at_origin": 0.565
+      },
+      "4 departure not recorded": {
+        "share": 0.00047,
+        "n": 685,
+        "mean_origin_delay": null,
+        "late_at_origin": null
+      },
+      "5 arrival not recorded": {
+        "share": 0.00026,
+        "n": 376,
+        "mean_origin_delay": 14.585,
+        "late_at_origin": 0.556
+      },
+      "6 implausible delay": {
+        "share": 0.0,
+        "n": 6,
+        "mean_origin_delay": 579.667,
+        "late_at_origin": 0.667
+      },
+      "7 arrival before forecast": {
+        "share": 8e-05,
+        "n": 116,
+        "mean_origin_delay": 36.543,
+        "late_at_origin": 0.629
+      },
+      "8 evaluated": {
+        "share": 0.91204,
+        "n": 1328439,
+        "mean_origin_delay": 4.945,
+        "late_at_origin": 0.25
+      }
+    },
+    "train_60": {
+      "1 station not polled in time": {
+        "share": 0.02532,
+        "n": 24888,
+        "mean_origin_delay": 5.422,
+        "late_at_origin": 0.246
+      },
+      "2 cancelled before the forecast": {
+        "share": 0.04998,
+        "n": 49134,
+        "mean_origin_delay": null,
+        "late_at_origin": null
+      },
+      "3 departed, then cancelled": {
+        "share": 0.02537,
+        "n": 24942,
+        "mean_origin_delay": 14.876,
+        "late_at_origin": 0.472
+      },
+      "4 departure not recorded": {
+        "share": 0.00028,
+        "n": 275,
+        "mean_origin_delay": null,
+        "late_at_origin": null
+      },
+      "5 arrival not recorded": {
+        "share": 0.00032,
+        "n": 316,
+        "mean_origin_delay": 13.87,
+        "late_at_origin": 0.494
+      },
+      "6 implausible delay": {
+        "share": 1e-05,
+        "n": 6,
+        "mean_origin_delay": 588.833,
+        "late_at_origin": 0.5
+      },
+      "7 arrival before forecast": {
+        "share": 2e-05,
+        "n": 23,
+        "mean_origin_delay": 58.478,
+        "late_at_origin": 0.522
+      },
+      "8 evaluated": {
+        "share": 0.8987,
+        "n": 883434,
+        "mean_origin_delay": 4.744,
+        "late_at_origin": 0.233
+      }
+    },
+    "validation_15": {
+      "1 station not polled in time": {
+        "share": 0.01573,
+        "n": 5880,
+        "mean_origin_delay": 8.078,
+        "late_at_origin": 0.322
+      },
+      "2 cancelled before the forecast": {
+        "share": 0.04764,
+        "n": 17807,
+        "mean_origin_delay": null,
+        "late_at_origin": null
+      },
+      "3 departed, then cancelled": {
+        "share": 0.0066,
+        "n": 2466,
+        "mean_origin_delay": 19.848,
+        "late_at_origin": 0.659
+      },
+      "4 departure not recorded": {
+        "share": 0.00051,
+        "n": 190,
+        "mean_origin_delay": null,
+        "late_at_origin": null
+      },
+      "5 arrival not recorded": {
+        "share": 0.00075,
+        "n": 280,
+        "mean_origin_delay": 15.246,
+        "late_at_origin": 0.629
+      },
+      "7 arrival before forecast": {
+        "share": 0.00019,
+        "n": 72,
+        "mean_origin_delay": 32.639,
+        "late_at_origin": 0.736
+      },
+      "8 evaluated": {
+        "share": 0.92858,
+        "n": 347073,
+        "mean_origin_delay": 5.612,
+        "late_at_origin": 0.268
+      }
+    },
+    "validation_30": {
+      "1 station not polled in time": {
+        "share": 0.01584,
+        "n": 4597,
+        "mean_origin_delay": 7.87,
+        "late_at_origin": 0.314
+      },
+      "2 cancelled before the forecast": {
+        "share": 0.04627,
+        "n": 13426,
+        "mean_origin_delay": null,
+        "late_at_origin": null
+      },
+      "3 departed, then cancelled": {
+        "share": 0.01507,
+        "n": 4372,
+        "mean_origin_delay": 21.085,
+        "late_at_origin": 0.653
+      },
+      "4 departure not recorded": {
+        "share": 0.00034,
+        "n": 100,
+        "mean_origin_delay": null,
+        "late_at_origin": null
+      },
+      "5 arrival not recorded": {
+        "share": 0.00093,
+        "n": 269,
+        "mean_origin_delay": 18.539,
+        "late_at_origin": 0.673
+      },
+      "7 arrival before forecast": {
+        "share": 7e-05,
+        "n": 20,
+        "mean_origin_delay": 34.55,
+        "late_at_origin": 0.8
+      },
+      "8 evaluated": {
+        "share": 0.92148,
+        "n": 267388,
+        "mean_origin_delay": 5.521,
+        "late_at_origin": 0.265
+      }
+    },
+    "validation_60": {
+      "1 station not polled in time": {
+        "share": 0.01577,
+        "n": 3056,
+        "mean_origin_delay": 7.368,
+        "late_at_origin": 0.321
+      },
+      "2 cancelled before the forecast": {
+        "share": 0.04833,
+        "n": 9363,
+        "mean_origin_delay": null,
+        "late_at_origin": null
+      },
+      "3 departed, then cancelled": {
+        "share": 0.02592,
+        "n": 5022,
+        "mean_origin_delay": 20.136,
+        "late_at_origin": 0.57
+      },
+      "4 departure not recorded": {
+        "share": 0.00015,
+        "n": 30,
+        "mean_origin_delay": null,
+        "late_at_origin": null
+      },
+      "5 arrival not recorded": {
+        "share": 0.00109,
+        "n": 212,
+        "mean_origin_delay": 16.533,
+        "late_at_origin": 0.571
+      },
+      "7 arrival before forecast": {
+        "share": 2e-05,
+        "n": 4,
+        "mean_origin_delay": 139.25,
+        "late_at_origin": 0.75
+      },
+      "8 evaluated": {
+        "share": 0.9087,
+        "n": 176046,
+        "mean_origin_delay": 5.333,
+        "late_at_origin": 0.253
+      }
+    },
+    "test_15": {
+      "1 station not polled in time": {
+        "share": 0.0238,
+        "n": 9446,
+        "mean_origin_delay": 8.843,
+        "late_at_origin": 0.32
+      },
+      "2 cancelled before the forecast": {
+        "share": 0.10216,
+        "n": 40543,
+        "mean_origin_delay": null,
+        "late_at_origin": null
+      },
+      "3 departed, then cancelled": {
+        "share": 0.00962,
+        "n": 3816,
+        "mean_origin_delay": 18.095,
+        "late_at_origin": 0.591
+      },
+      "4 departure not recorded": {
+        "share": 0.00081,
+        "n": 321,
+        "mean_origin_delay": null,
+        "late_at_origin": null
+      },
+      "5 arrival not recorded": {
+        "share": 0.00063,
+        "n": 252,
+        "mean_origin_delay": 21.544,
+        "late_at_origin": 0.667
+      },
+      "6 implausible delay": {
+        "share": 3e-05,
+        "n": 11,
+        "mean_origin_delay": 520.455,
+        "late_at_origin": 0.818
+      },
+      "7 arrival before forecast": {
+        "share": 0.00027,
+        "n": 107,
+        "mean_origin_delay": 33.159,
+        "late_at_origin": 0.757
+      },
+      "8 evaluated": {
+        "share": 0.86268,
+        "n": 342369,
+        "mean_origin_delay": 6.751,
+        "late_at_origin": 0.302
+      }
+    },
+    "test_30": {
+      "1 station not polled in time": {
+        "share": 0.02373,
+        "n": 7362,
+        "mean_origin_delay": 9.164,
+        "late_at_origin": 0.332
+      },
+      "2 cancelled before the forecast": {
+        "share": 0.10513,
+        "n": 32609,
+        "mean_origin_delay": null,
+        "late_at_origin": null
+      },
+      "3 departed, then cancelled": {
+        "share": 0.02622,
+        "n": 8132,
+        "mean_origin_delay": 18.316,
+        "late_at_origin": 0.563
+      },
+      "4 departure not recorded": {
+        "share": 0.00056,
+        "n": 175,
+        "mean_origin_delay": null,
+        "late_at_origin": null
+      },
+      "5 arrival not recorded": {
+        "share": 0.00083,
+        "n": 258,
+        "mean_origin_delay": 22.891,
+        "late_at_origin": 0.628
+      },
+      "6 implausible delay": {
+        "share": 3e-05,
+        "n": 9,
+        "mean_origin_delay": 551.222,
+        "late_at_origin": 0.889
+      },
+      "7 arrival before forecast": {
+        "share": 0.00012,
+        "n": 36,
+        "mean_origin_delay": 42.361,
+        "late_at_origin": 0.722
+      },
+      "8 evaluated": {
+        "share": 0.84338,
+        "n": 261609,
+        "mean_origin_delay": 6.629,
+        "late_at_origin": 0.297
+      }
+    },
+    "test_60": {
+      "1 station not polled in time": {
+        "share": 0.02314,
+        "n": 4788,
+        "mean_origin_delay": 11.34,
+        "late_at_origin": 0.363
+      },
+      "2 cancelled before the forecast": {
+        "share": 0.10659,
+        "n": 22060,
+        "mean_origin_delay": null,
+        "late_at_origin": null
+      },
+      "3 departed, then cancelled": {
+        "share": 0.05115,
+        "n": 10586,
+        "mean_origin_delay": 16.08,
+        "late_at_origin": 0.484
+      },
+      "4 departure not recorded": {
+        "share": 0.00029,
+        "n": 60,
+        "mean_origin_delay": null,
+        "late_at_origin": null
+      },
+      "5 arrival not recorded": {
+        "share": 0.00119,
+        "n": 247,
+        "mean_origin_delay": 20.964,
+        "late_at_origin": 0.603
+      },
+      "6 implausible delay": {
+        "share": 2e-05,
+        "n": 4,
+        "mean_origin_delay": 767.25,
+        "late_at_origin": 1.0
+      },
+      "7 arrival before forecast": {
+        "share": 5e-05,
+        "n": 10,
+        "mean_origin_delay": 68.9,
+        "late_at_origin": 0.9
+      },
+      "8 evaluated": {
+        "share": 0.81757,
+        "n": 169202,
+        "mean_origin_delay": 6.537,
+        "late_at_origin": 0.286
+      }
+    }
+  },
+  "15": {
+    "fitting": {
+      "scaler_means": {
+        "gap": 4.4719159611495765e-09,
+        "if_other_period_included": 0.30611524631996
+      },
+      "forest_imputer_medians": {
+        "gap": 0.0,
+        "if_other_period_included": 507.0
+      },
+      "historical_median_table": {
+        "share_changed": 0.0,
+        "if_other_period_included": 0.183206106870229
+      },
+      "category_levels_not_in_training": {
+        "train_type": [],
+        "station": []
+      },
+      "categories_new_in_other_period": {
+        "train_type": [],
+        "station": []
+      }
+    },
+    "improvement": {
+      "forecasts": 342369,
+      "days": 30,
+      "mae_persistence": 1.9565585669263281,
+      "mae_boosting": 1.760479569250385,
+      "change": -0.19607899767594278,
+      "ci_days": [
+        -0.2040543021665746,
+        -0.18824217792937423
+      ],
+      "ci_weeks": [
+        -0.2108638579738555,
+        -0.18083650884427274
+      ],
+      "ci_single_trains_too_narrow": [
+        -0.1989200479172884,
+        -0.19323794743459716
+      ],
+      "relative_change": -0.10021626798730318,
+      "relative_ci_days": [
+        -0.10509621803959675,
+        -0.09576734191244034
+      ],
+      "days_improved": 30,
+      "lag_1_autocorrelation": 0.4398706153753729,
+      "share_better": 0.4302579964891681,
+      "share_worse": 0.3260371120048836
+    },
+    "test_mse_parts": {
+      "boosting": {
+        "mse": 19.19910105268762,
+        "bias_squared": 1.0339585634297925,
+        "error_variance": 18.16514248925783
+      },
+      "random_forest": {
+        "mse": 17.617275314901054,
+        "bias_squared": 0.00010882821177113892,
+        "error_variance": 17.617166486689282
+      },
+      "persistence": {
+        "mse": 20.547710219091098,
+        "bias_squared": 0.8283509827405189,
+        "error_variance": 19.719359236350577
+      }
+    },
+    "anatomy": {
+      "actual_change": {
+        "mean": 0.7616639727089114,
+        "median": 0.0
+      },
+      "predicted_change_mean": {
+        "boosting": -0.14210880585157068,
+        "random_forest": 0.7651560278427587
+      },
+      "squared_error_from_worst_1_percent": 0.6519762737476941,
+      "by_change": {
+        "recovers": {
+          "share": 0.12384714454884131,
+          "mae_boosting": 1.4115128958244267,
+          "rmse_boosting": 1.6877029517895015,
+          "bias_boosting": 1.3508252966882823,
+          "mae_random_forest": 2.056317237783418,
+          "rmse_random_forest": 2.3904747808899027,
+          "bias_random_forest": 2.034006341621687
+        },
+        "stable": {
+          "share": 0.7286507449441472,
+          "mae_boosting": 0.680335844903692,
+          "rmse_boosting": 0.9936885045060082,
+          "bias_boosting": -0.21003617321216955,
+          "mae_random_forest": 1.0183097416681586,
+          "rmse_random_forest": 1.3191105545549482,
+          "bias_random_forest": 0.657640417534769
+        },
+        "grows": {
+          "share": 0.129456915403964,
+          "mae_boosting": 4.4328406377348255,
+          "rmse_boosting": 4.905947837167181,
+          "bias_boosting": -4.42815210973287,
+          "mae_random_forest": 3.251408649482636,
+          "rmse_random_forest": 3.8873967054386243,
+          "bias_random_forest": -3.168022328956179
+        },
+        "jumps": {
+          "share": 0.018045195103047487,
+          "mae_boosting": 19.105956196594626,
+          "rmse_boosting": 24.612528914045207,
+          "bias_boosting": -19.105956196594626,
+          "mae_random_forest": 17.59369194745684,
+          "rmse_random_forest": 23.493596719650522,
+          "bias_random_forest": -17.59369194745684
+        }
+      },
+      "constant_added_to_boosting": {
+        "minutes": 0.8879462948608304,
+        "before": {
+          "mae": 1.6006301846656052,
+          "rmse": 4.233515782882028,
+          "bias": -0.9213723993517007,
+          "within_2_min": 0.8040357570999994
+        },
+        "after": {
+          "mae": 1.8008167690588837,
+          "rmse": 4.132172078953823,
+          "bias": -0.03342610449087013,
+          "within_2_min": 0.7680291606574535
+        },
+        "random_forest": {
+          "mae": 1.760855195440535,
+          "rmse": 4.080311576453011,
+          "bias": 0.003781923092275035,
+          "within_2_min": 0.7511668522676792
+        }
+      }
+    }
+  },
+  "30": {
+    "fitting": {
+      "scaler_means": {
+        "gap": 2.633392985564227e-09,
+        "if_other_period_included": 0.30743696591841413
+      },
+      "forest_imputer_medians": {
+        "gap": 0.0,
+        "if_other_period_included": 491.0
+      },
+      "historical_median_table": {
+        "share_changed": 0.0,
+        "if_other_period_included": 0.20440251572327045
+      },
+      "category_levels_not_in_training": {
+        "train_type": [],
+        "station": []
+      },
+      "categories_new_in_other_period": {
+        "train_type": [],
+        "station": []
+      }
+    },
+    "improvement": {
+      "forecasts": 261609,
+      "days": 30,
+      "mae_persistence": 3.3128141615923,
+      "mae_boosting": 2.9379735318744222,
+      "change": -0.37484062971787785,
+      "ci_days": [
+        -0.395957567551303,
+        -0.35370200275207864
+      ],
+      "ci_weeks": [
+        -0.41524869093870187,
+        -0.33691096274022175
+      ],
+      "ci_single_trains_too_narrow": [
+        -0.38063583924383626,
+        -0.36904542019191944
+      ],
+      "relative_change": -0.1131487042236354,
+      "relative_ci_days": [
+        -0.11829621305394372,
+        -0.10839987084325477
+      ],
+      "days_improved": 30,
+      "lag_1_autocorrelation": 0.43452277017679913,
+      "share_better": 0.5657794647737654,
+      "share_worse": 0.43422053522623455
+    },
+    "test_mse_parts": {
+      "boosting": {
+        "mse": 47.22250355379362,
+        "bias_squared": 2.5448971848128634,
+        "error_variance": 44.67760636898076
+      },
+      "random_forest": {
+        "mse": 44.32411717861182,
+        "bias_squared": 0.05125670895869581,
+        "error_variance": 44.272860469653125
+      },
+      "persistence": {
+        "mse": 52.598075754274504,
+        "bias_squared": 3.2947476478171467,
+        "error_variance": 49.30332810645736
+      }
+    },
+    "anatomy": {
+      "actual_change": {
+        "mean": 1.509005639744491,
+        "median": 0.0
+      },
+      "predicted_change_mean": {
+        "boosting": 0.1197844652581993,
+        "random_forest": 1.346572736274504
+      },
+      "squared_error_from_worst_1_percent": 0.6217018321239768,
+      "by_change": {
+        "recovers": {
+          "share": 0.18347495025954794,
+          "mae_boosting": 1.9031698660498002,
+          "rmse_boosting": 2.4820463823255507,
+          "bias_boosting": 1.7392862167046375,
+          "mae_random_forest": 3.1150960936423844,
+          "rmse_random_forest": 3.6651749135835856,
+          "bias_random_forest": 3.073444966857981
+        },
+        "stable": {
+          "share": 0.5742778284739779,
+          "mae_boosting": 0.9490630922593835,
+          "rmse_boosting": 1.3222931560083546,
+          "bias_boosting": 0.0017923237644275405,
+          "mae_random_forest": 1.4831260136281383,
+          "rmse_random_forest": 1.8996576842362194,
+          "bias_random_forest": 1.1397624688686478
+        },
+        "grows": {
+          "share": 0.1962728319894685,
+          "mae_boosting": 4.201757186509178,
+          "rmse_boosting": 4.851019083110127,
+          "bias_boosting": -4.131348298172732,
+          "mae_random_forest": 3.1348825103535964,
+          "rmse_random_forest": 3.851325826105661,
+          "bias_random_forest": -2.819868359534709
+        },
+        "jumps": {
+          "share": 0.0459743892770057,
+          "mae_boosting": 19.54336973465362,
+          "rmse_boosting": 25.637503981907972,
+          "bias_boosting": -19.54336973465362,
+          "mae_random_forest": 17.997977742766068,
+          "rmse_random_forest": 24.470563263758102,
+          "bias_random_forest": -17.99719029956095
+        }
+      },
+      "constant_added_to_boosting": {
+        "minutes": 1.3446158804706745,
+        "before": {
+          "mae": 2.660657549052738,
+          "rmse": 6.702428266244739,
+          "bias": -1.4399740284318812,
+          "within_2_min": 0.6598520887467519
+        },
+        "after": {
+          "mae": 2.9693678866530733,
+          "rmse": 6.5466107748957185,
+          "bias": -0.0953581479612065,
+          "within_2_min": 0.5404437337597442
+        },
+        "random_forest": {
+          "mae": 2.9191429673045173,
+          "rmse": 6.535298524223371,
+          "bias": -0.19240015153513138,
+          "within_2_min": 0.5641894863082151
+        }
+      }
+    }
+  },
+  "60": {
+    "fitting": {
+      "scaler_means": {
+        "gap": 1.795585764205921e-09,
+        "if_other_period_included": 0.3023254645700332
+      },
+      "forest_imputer_medians": {
+        "gap": 0.0,
+        "if_other_period_included": 461.0
+      },
+      "historical_median_table": {
+        "share_changed": 0.0,
+        "if_other_period_included": 0.20702402957486138
+      },
+      "category_levels_not_in_training": {
+        "train_type": [],
+        "station": []
+      },
+      "categories_new_in_other_period": {
+        "train_type": [],
+        "station": []
+      }
+    },
+    "improvement": {
+      "forecasts": 169202,
+      "days": 30,
+      "mae_persistence": 5.866715523457169,
+      "mae_boosting": 5.141777160526292,
+      "change": -0.7249383629308777,
+      "ci_days": [
+        -0.7865011681206605,
+        -0.6645873207769448
+      ],
+      "ci_weeks": [
+        -0.8289039740080836,
+        -0.6297318954312785
+      ],
+      "ci_single_trains_too_narrow": [
+        -0.736743787538615,
+        -0.7131329383231403
+      ],
+      "relative_change": -0.12356801007860735,
+      "relative_ci_days": [
+        -0.13024559017050694,
+        -0.11720641578947859
+      ],
+      "days_improved": 30,
+      "lag_1_autocorrelation": 0.3852184939139253,
+      "share_better": 0.6022091937447548,
+      "share_worse": 0.3977908062552452
+    },
+    "test_mse_parts": {
+      "boosting": {
+        "mse": 122.31470987206696,
+        "bias_squared": 9.457983880197641,
+        "error_variance": 112.85672599186931
+      },
+      "random_forest": {
+        "mse": 112.6057600411263,
+        "bias_squared": 0.6863810592649341,
+        "error_variance": 111.91937898186137
+      },
+      "persistence": {
+        "mse": 141.39652013569582,
+        "bias_squared": 17.011322353034803,
+        "error_variance": 124.38519778266102
+      }
+    },
+    "anatomy": {
+      "actual_change": {
+        "mean": 3.311128909489565,
+        "median": 1.0
+      },
+      "predicted_change_mean": {
+        "boosting": 0.8568388362234183,
+        "random_forest": 2.849989975969035
+      },
+      "squared_error_from_worst_1_percent": 0.556153894429673,
+      "by_change": {
+        "recovers": {
+          "share": 0.18893357417947582,
+          "mae_boosting": 2.9336242759109776,
+          "rmse_boosting": 3.9729115893434144,
+          "bias_boosting": 2.7113503502740093,
+          "mae_random_forest": 4.926432505485623,
+          "rmse_random_forest": 5.8323472470974105,
+          "bias_random_forest": 4.887077749775779
+        },
+        "stable": {
+          "share": 0.4387944060075208,
+          "mae_boosting": 1.368107145847036,
+          "rmse_boosting": 1.9172947391905748,
+          "bias_boosting": 0.4248022723350679,
+          "mae_random_forest": 2.5297958285937603,
+          "rmse_random_forest": 3.1524864139966136,
+          "bias_random_forest": 2.296859653639767
+        },
+        "grows": {
+          "share": 0.2588187178351113,
+          "mae_boosting": 3.954061870823245,
+          "rmse_boosting": 4.776314429756622,
+          "bias_boosting": -3.631565226830831,
+          "mae_random_forest": 2.83887985221514,
+          "rmse_random_forest": 3.6209739133765764,
+          "bias_random_forest": -1.6514796161132625
+        },
+        "jumps": {
+          "share": 0.11345330197789215,
+          "mae_boosting": 19.507420764982342,
+          "rmse_boosting": 26.674174354797756,
+          "bias_boosting": -19.506166433520015,
+          "mae_random_forest": 17.325507754479396,
+          "rmse_random_forest": 25.093979764857224,
+          "bias_random_forest": -17.31890827725567
+        }
+      },
+      "constant_added_to_boosting": {
+        "minutes": 2.2353253224267013,
+        "before": {
+          "mae": 4.627122449538969,
+          "rmse": 10.991791140140739,
+          "bias": -2.722613028018887,
+          "within_2_min": 0.4976045103467455
+        },
+        "after": {
+          "mae": 5.038642396611407,
+          "rmse": 10.660408063304123,
+          "bias": -0.48728770559218576,
+          "within_2_min": 0.27213773749478554
+        },
+        "random_forest": {
+          "mae": 4.979769902051204,
+          "rmse": 10.675045386485618,
+          "bias": -0.6654080553654976,
+          "within_2_min": 0.34420468479401317
+        }
+      }
+    }
+  }
+}

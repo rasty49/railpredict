@@ -70,8 +70,9 @@ class NetworkState:
 
     def features(self, examples: pd.DataFrame, panel: pd.DataFrame) -> pd.DataFrame:
         """State of the last completed hour before each forecast. Missing if unknown."""
-        table = pd.DataFrame(self.project(panel)[:, :3], index=panel.index, columns=STATE[1:])
-        table.insert(0, STATE[0], self.label(panel).astype(float))
+        points = self.project(panel)[:, :3]  # fewer than three with fewer than three stations
+        table = pd.DataFrame(points, index=panel.index, columns=STATE[1:][: points.shape[1]])
+        table = table.assign(**{STATE[0]: self.label(panel).astype(float)}).reindex(columns=STATE)
         hour = examples["forecast_time"].dt.floor("h") - pd.Timedelta(hours=1)
         found = table.reindex(hour)
         found.index = examples.index
