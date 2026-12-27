@@ -34,10 +34,11 @@ Learning, research and demonstrations of delay forecasting.
 
 ## Known weaknesses
 
+- **Trained with a small leak.** Later station reports could change five inputs about other trains. On May data, correcting this changed the error by at most 0.003 minutes. [Details](audit.md#8-a-leak-that-the-tests-missed)
 - Underestimates on average, because it predicts the median.
 - Lands within 2 minutes slightly less often than "the delay stays the same".
 - Does not know at which station the forecast starts.
 - The 80 % interval held only 68 % on the worst test day, 60 minutes ahead.
 - Misses about 4 in 10 late trains an hour ahead.
 - Learned one timetable year. It should be retrained after the change in December.
-- Live use has not been tested. The features need recent arrivals at the target station, which TransitCore does not yet provide in this form.
+- Evaluated on archived data only. Live use has not been tested. The features need recent arrivals at the target station, which TransitCore does not yet provide in this form.

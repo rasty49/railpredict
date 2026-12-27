@@ -48,8 +48,9 @@ A forecast at 10:00 must not use anything recorded at 10:05. With tables of fini
 | Train number as the key | The same number runs every day, so the date is part of the key |
 | "Delay at departure" from the final table | The final value appears up to two minutes later, so the forecast starts then |
 | Average delay "of this line" | Only days that ended at least a day earlier |
+| A quality check that looks ahead | Use it to choose what is *scored*, never what the model *sees*. Version 1 got this wrong: [the story](audit.md#8-a-leak-that-the-tests-missed) |
 
-Reading the code is not enough, because mistakes hide in joins. The test therefore moves every time after a forecast by 37 minutes, rebuilds everything and expects identical features.
+Reading the code is not enough, because mistakes hide in joins. The test therefore moves every time after a forecast by 37 minutes, rebuilds everything and expects identical features. A second test delays the later *reports* as well. It was added after an independent AI audit, because the first test had missed a leak.
 
 Trying many variants on the test month and keeping the best would be leakage too. That is why it was opened once.
 

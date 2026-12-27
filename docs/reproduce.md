@@ -26,6 +26,7 @@ Tested on Windows 11 with 8 cores and 16 GB of memory. DuckDB may use up to 8 GB
 |---|---|
 | `uv run railpredict tune`, `loss`, `importance`, `clusters` | The side studies on May |
 | `uv run railpredict lookup` | The lookup table against the model, on May (3 min) |
+| `uv run railpredict availability` | The effect of the leak in version 1, on May (14 min) |
 | `uv run railpredict audit`, `trace` | The checks of the finished study |
 | `uv run railpredict findings`, then `figures`, `dashboard` | Tables, figures and the web page |
 

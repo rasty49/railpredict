@@ -32,7 +32,7 @@ $$d_{i,s} = r_{i,s} - p_{i,s} \quad \text{(minutes)}$$
 
 **Forecast.** The train leaves stop $o$ at $r_{i,o}$. The forecast is made at $t = r_{i,o} + 2$. It estimates the arrival delay $d_{i,g}$ at target $g$, where the planned running time $p_{i,g} - p_{i,o}$ lies in $[10,20]$, $[25,35]$ or $[50,70]$ minutes.
 
-**Allowed information.** A recorded value with time $r$ may be used only if it was known at the forecast time. Historical averages use days that ended before:
+**Allowed information.** A recorded value with time $r$ may be used only if it was known at the forecast time. Historical averages use days that ended before. (Version 1 breaks this rule in one place, see [below](#how-much-did-the-leak-matter).)
 
 $$\mathcal{I}_t = \{\text{timetable}\} \cup \{\,r : r + 2 \le t\,\} \cup \{\text{averages up to day}(i) - 2\}$$
 
@@ -121,6 +121,25 @@ The baseline "delay + usual change" uses the mean change on a section. For MAE, 
 
 Boosting's settings were chosen on the same May data, so this comparison slightly favours the model.
 
+### How much did the leak matter?
+
+An independent AI audit found that version 1 chose the recent arrivals of *other* trains with a rule that looks at station reports up to six hours later. Five of 27 features depend on it. Two corrected versions and a version without these features were trained and compared on **May** data. June was not used again.
+
+| Mean absolute error in May, minutes | 15 min | 30 min | 60 min |
+|---|---|---|---|
+| Delay stays the same | 1.783 | 2.983 | 5.059 |
+| Boosting, version 1 | 1.589 | 2.617 | 4.391 |
+| **Boosting, corrected:** every recorded arrival, assumed known after 2 minutes | **1.588** | **2.620** | **4.390** |
+| Boosting, strict: other trains only if the archive had them by then | 1.602 | 2.641 | 4.444 |
+| Boosting without other trains | 1.591 | 2.640 | 4.451 |
+
+- **The leak hardly mattered.** It changed an input in 1.4 to 1.6 % of the forecasts. The error changed by at most 0.003 minutes, and not always in favour of version 1.
+- **Without other trains, 91 to 99 % of the gain remains.** So most of what boosting learned comes from the train itself, the timetable and past days.
+- **What this does not show:** that a live system would do as well. Every version assumes that the delay of the train itself is known 2 minutes after departure. The archive had recorded that for 3,300 of 585,750 departures (0.6 %).
+- **For June, this is an indication, not a proof.** The same flaw is in the June result, and we did not measure its effect there.
+
+`uv run railpredict availability` repeats this. The numbers are in `reports/availability.json`.
+
 ### The best model depends on the metric
 
 | Root mean squared error, minutes | 15 min | 30 min | 60 min |
@@ -181,8 +200,10 @@ k-means on hourly delays at all stations found no separate types (silhouette bel
 
 ## 5. Limitations
 
-- **Only trains that arrive.** Of the trains that had left the upstream stop, 1.1, 3.0 and 5.9 % were cancelled before the target. They were already 16 to 18 minutes late on average.
-- **Reconstructed knowledge.** We assume that a time was known 2 minutes after the event. Where this could be checked, 99.4 % were correct within one minute.
+- **Only trains that arrive.** Of the trains that had left the upstream stop, 1.1, 3.0 and 5.9 % did not arrive because the target stop was cancelled. They were already 16 to 18 minutes late on average. An earlier version of this report said "cancelled before the target", as if it had always happened on the way. In May, 78, 62 and 37 % of these cancellations had a decision time before the forecast (15, 30 and 60 minutes). A cancelled stop can also mean that the train ran but skipped it.
+- **Reconstructed knowledge.** This is a retrospective study. We assume that a time was known 2 minutes after the event. Where this could be checked, 99.4 % were correct within one minute. That shows the times are accurate, not that they were available: the archive had 0.6 % of the departures by then.
+- **A leak in version 1.** Later station reports could change five features. The effect in May was [very small](#how-much-did-the-leak-matter). The June result contains it.
+- **The horizon is timetable time.** The real time until arrival differs when a train is late.
 - **One test month.** Winter, strikes and a new timetable may give other results. The intervals do not cover this.
 - **No independent truth.** Recorded delays are DB's own.
 - **Major stations in NRW** and forecasts at departures only.

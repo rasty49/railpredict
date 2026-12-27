@@ -43,12 +43,12 @@ The arrival check is new. Before, the rule for "recent arrivals" was assumed fro
 |---|---|---|
 | **Temporal leakage** | Separate code deletes every record from after the forecast, then rebuilds the features for 300 random real examples | All 12 features identical |
 | Same, for the most important feature (`hist_change`) | Separate code, 30 examples | Value and count identical |
-| **Target leakage** | A test shifts all times after a forecast by 37 minutes | No feature changes |
+| **Target leakage** | A test shifts all times after a forecast by 37 minutes | No feature changes. **But see [section 8](#8-a-leak-that-the-tests-missed)** |
 | **Trip overlap** | Trips that appear in two periods | 0 of 788,856 |
 | **Time overlap** | Hours between the last training arrival and the first validation forecast, and likewise for the test | 18.7 and 14.7 hours |
 | Repeated examples | Same arrival twice within a horizon | 0 |
 
-**The first comparison failed**, for up to 96 % of examples. The cause was the audit code: it had left out two data rules of the study, the start date and the polling rule. With the same rules, every value matched.
+**The first comparison failed**, for up to 96 % of examples. The cause was the audit code: it had left out two data rules of the study, the start date and the polling rule. With the same rules, every value matched. **This was a warning, and we misread it:** the polling rule does not belong in the features. See [section 8](#8-a-leak-that-the-tests-missed).
 
 **Historical averages keep moving during the test.** On 20 June, "usual delay" includes trains up to 18 June. A live system would know this too, so it is not leakage. The model itself was frozen.
 
@@ -60,11 +60,11 @@ Every scheduled forecast in June, 60 minutes ahead:
 |---|---|---|
 | Evaluated | 81.8 % | 6.5 min |
 | Cancelled before the forecast | 10.7 % | No forecast would be made |
-| **Left the upstream stop, then cancelled** | **5.1 %** | **16.1 min** |
+| **Left the upstream stop, target stop cancelled** | **5.1 %** | **16.1 min** |
 | Station not polled within 6 hours | 2.3 % | 11.3 min |
 | Arrival or departure not recorded | 0.15 % | 21.0 min |
 
-- **Trains cancelled on the way were already very late.** A traveller on such a train gets a forecast that never comes true. The published errors do not include this.
+- **These trains were already very late.** Not all were cancelled *after* the forecast: see the [report](report.md#5-limitations). A traveller on such a train gets a forecast that never comes true. The published errors do not include this.
 - **June was harder than the training months.** The share cancelled before the forecast doubled from 5 % to 11 %.
 - **The polling rule is not perfectly neutral.** It ignores the outcome, but the dropped hours had somewhat more delay.
 - **Unrecorded arrivals** are too few to matter.
@@ -152,7 +152,33 @@ The review also changed the code in 12 ways that break a rule of the study. Seve
 
 **How far the leakage check reaches.** It rebuilt 12 of 27 features, for 300 examples of which 44 are from June. The most important feature, `hist_change`, was rebuilt for 30 examples, of which one is from June. The second implementation reads the same cleaned files, so an error in the cleaning step would be shared.
 
-## 8. Tests and reproducibility
+## 8. A leak that the tests missed
+
+After version 0.1.0, another AI system audited the study and repeated it with its own code. No human expert has reviewed it. The audit confirmed the June errors to within 0.005 minutes and found a real flaw.
+
+**The flaw.** A target counts only if its station sent a report within six hours of the planned arrival. That is a fair rule for choosing *targets*. But the same list also supplied the "recent arrivals" of other trains, which are *inputs*. So a report at 12:01 instead of 11:51 could decide whether a forecast at 06:25 knew about an earlier arrival.
+
+**Why did nobody notice?**
+
+- The leakage test moved later *events*, but not later *reports*.
+- The invented railway sends reports all the time, so the rule never mattered in the tests.
+- Our own check in section 2 failed for this very reason. We added the rule to the checking code instead of asking whether it was right.
+
+**What was checked here:**
+
+| Claim of the audit | Our result |
+|---|---|
+| A later report can change earlier inputs | Confirmed with a new test. It affects five features. The audit lists three and also names the line features as affected |
+| 96.2 % of the June forecasts were exposed | Not repeated, because it needs June. On May data, an input really changed for 1.4 to 1.6 % |
+| The effect on the error is unknown | On May data at most 0.003 minutes, see the [report](report.md#how-much-did-the-leak-matter) |
+| Few departures were recorded by forecast time (0.54 % in June) | May: 0.56 % |
+| Some cancellations were known before the forecast | Confirmed on May data, and worded correctly now |
+
+**What changed:** `examples.py` offers three rules for other trains. The default repeats version 1, so that its result can still be reproduced. The [second study](ml_value_protocol.md) uses the corrected rule. New tests use an invented railway with four reports a day. They show that version 1 fails and that the corrected rules pass.
+
+**What remains assumed:** that somebody knew each time two minutes after the event, and that the archive's last value is what was known then. Later corrections of a past time would still go unnoticed.
+
+## 9. Tests and reproducibility
 
 | | Before | Now |
 |---|---|---|

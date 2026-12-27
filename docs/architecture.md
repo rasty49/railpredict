@@ -17,12 +17,13 @@ flowchart LR
 | `config.py` | Study rules: horizons, periods, stations, data version |
 | `download.py` | Fetches fixed file versions and checks their SHA-256 |
 | `stops.py` | Cleans raw records into one row per train and stop |
-| `examples.py` | Builds forecast examples from what was known at the time |
+| `examples.py` | Builds forecast examples from what counts as known at the time |
 | `models.py` | Baselines and models behind one interface: `fit` and `predict` |
 | `evaluation.py` | Metrics, day-block intervals, interval calibration |
 | `clusters.py` | Hourly network state for the disruption study |
 | `experiments.py` | Runs the studies and guards the test period |
 | `lookup.py` | Compares the model with a table of medians, on validation data |
+| `availability.py` | Measures the leak of version 1 and two corrections, on validation data |
 | `findings.py` | Describes the saved June forecasts. Runs no model |
 | `audit.py` | Checks the finished study with separate code. Trains and chooses nothing |
 | `figures.py`, `dashboard.py` | Present saved results. They never compute new ones |

@@ -12,6 +12,12 @@ Every feature is one of:
 
 ``tests/test_leakage.py`` changes everything after the forecast time and checks that no
 feature moves.
+
+**Known flaw of version 1.** The rule that screens targets looks at a station report up to six
+hours later. Version 1 also used it to choose the recent arrivals of *other* trains
+(``context="screened"``). So a later report could decide whether an earlier forecast knew
+about an arrival. An independent AI audit found this after the test. ``CONTEXTS`` lists the rule of
+version 1 and two corrected ones.
 """
 
 from __future__ import annotations
@@ -19,6 +25,7 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from datetime import date
 from pathlib import Path
+from typing import Literal
 
 import duckdb
 
@@ -44,6 +51,18 @@ NUMERIC = [
     "hist_change", "hist_change_n",
 ]  # fmt: skip
 CATEGORICAL = ["train_type", "station"]
+OTHER_TRAINS = [
+    "station_arrivals_60", "station_mean_delay_60", "station_late_share_60",
+    "line_last_delay", "line_last_age_min",
+]  # fmt: skip
+"""Features about the last hours at the target station. Only they depend on ``Context``."""
+
+Context = Literal["screened", "recorded", "archived"]
+CONTEXTS: dict[Context, str] = {
+    "screened": "Version 1. Arrivals that pass the target rule, which looks into the future",
+    "recorded": "Every recorded arrival, assumed known two minutes later",
+    "archived": "Only arrivals before the last station report the archive has at forecast time",
+}
 
 
 def build_examples(
@@ -54,9 +73,10 @@ def build_examples(
     *,
     splits: Mapping[str, tuple[date, date]] = SPLITS,
     excluded: Sequence[date] = EXCLUDED_DATES,
+    context: Context = "screened",
 ) -> None:
     """Read monthly stop and poll files (globs allowed) and write one example file per month
-    into the folder ``out``."""
+    into the folder ``out``. The default context repeats version 1, including its flaw."""
     first = min(start for start, _ in splits.values())
     last = max(end for _, end in splits.values())
     skip = ", ".join(f"DATE '{day}'" for day in excluded) or "NULL::DATE"
@@ -101,7 +121,7 @@ def build_examples(
             ON s.eva = p.eva AND p.snap >= s.a_plan
         WHERE s.is_target AND s.a_delay IS NOT NULL
             AND p.snap <= s.a_plan + INTERVAL {MAX_POLL_HOURS} HOUR""")
-    _build_context(con)
+    _build_context(con, context)
 
     parts = []
     for horizon, (low, high) in HORIZONS.items():
@@ -145,10 +165,11 @@ def build_examples(
     )
     con.execute(f"""
         CREATE OR REPLACE TEMP TABLE dated AS
-        SELECT *, CASE {split} END AS split, service_date - 2 AS history_until,
+        SELECT pairs.*, CASE {split} END AS split, service_date - 2 AS history_until,
             forecast_time - INTERVAL 60 MINUTE AS hour_ago,
-            origin_plan AT TIME ZONE 'UTC' AT TIME ZONE 'Europe/Berlin' AS local
-        FROM pairs""")
+            origin_plan AT TIME ZONE 'UTC' AT TIME ZONE 'Europe/Berlin' AS local,
+            {_seen_until(context)} AS seen_until
+        FROM pairs {_last_report(polls) if context == "archived" else ""}""")
     con.execute("DROP TABLE pairs; DROP TABLE stops; DROP TABLE arrivals")
 
     # One month at a time keeps the seven joins in memory on a 16 GB laptop.
@@ -194,12 +215,13 @@ def _write_month(con: duckdb.DuckDBPyConnection, month: date, target: Path) -> N
                 WHERE split IS NOT NULL AND date_trunc('month', service_date) = DATE '{month}'
             ) e
             ASOF LEFT JOIN station_state now
-                ON e.eva = now.eva AND e.forecast_time >= now.a_known
+                -- Not before "before", or the difference would be negative.
+                ON e.eva = now.eva AND greatest(e.seen_until, e.hour_ago) >= now.a_known
             ASOF LEFT JOIN station_state before
                 ON e.eva = before.eva AND e.hour_ago >= before.a_known
             ASOF LEFT JOIN line_state l
                 ON e.eva = l.eva AND e.train_type = l.train_type AND e.line = l.line
-                AND e.forecast_time >= l.a_known
+                AND e.seen_until >= l.a_known
             ASOF LEFT JOIN hist_line h1
                 ON e.train_type = h1.train_type AND e.line = h1.line AND e.eva = h1.eva
                 AND e.history_until >= h1.service_date
@@ -213,21 +235,40 @@ def _write_month(con: duckdb.DuckDBPyConnection, month: date, target: Path) -> N
         ) TO '{target.as_posix()}' (FORMAT parquet)""")
 
 
-def _build_context(con: duckdb.DuckDBPyConnection) -> None:
+def _last_report(polls: str) -> str:
+    return f"""ASOF LEFT JOIN (SELECT DISTINCT eva, snap FROM read_parquet('{polls}')) report
+        ON pairs.eva = report.eva AND pairs.forecast_time >= report.snap"""
+
+
+def _seen_until(context: Context) -> str:
+    """Arrivals count if their ``a_known`` is not later than this."""
+    if context != "archived":
+        return "forecast_time"
+    return f"""least(forecast_time, coalesce(report.snap, forecast_time - INTERVAL 1 DAY)
+        + INTERVAL {KNOWN_AFTER_MIN} MINUTE)"""
+
+
+def _build_context(con: duckdb.DuckDBPyConnection, context: Context) -> None:
     """Running totals by the time an arrival became known, for "last 60 minutes" features."""
+    screened = context == "screened"
+    con.execute(f"""
+        CREATE OR REPLACE TEMP TABLE recent AS
+        SELECT eva, train_type, line, a_known, a_delay FROM {"arrivals" if screened else "stops"}
+        WHERE is_target AND a_delay IS NOT NULL""")
     con.execute("""
         CREATE OR REPLACE TEMP TABLE station_state AS
         WITH moments AS (
             SELECT eva, a_known, count(*) AS n, sum(least(a_delay, 60)) AS total,
                 count(*) FILTER (a_delay >= 6) AS late
-            FROM arrivals GROUP BY eva, a_known
+            FROM recent GROUP BY eva, a_known
         )
         SELECT eva, a_known, sum(n) OVER w AS n, sum(total) OVER w AS total, sum(late) OVER w AS late
         FROM moments WINDOW w AS (PARTITION BY eva ORDER BY a_known)""")
     con.execute("""
         CREATE OR REPLACE TEMP TABLE line_state AS
         SELECT eva, train_type, line, a_known, avg(a_delay) AS a_delay
-        FROM arrivals GROUP BY ALL""")
+        FROM recent GROUP BY ALL""")
+    con.execute("DROP TABLE recent")
 
 
 def _build_history(

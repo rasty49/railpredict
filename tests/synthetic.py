@@ -18,8 +18,20 @@ def local(moment: datetime) -> datetime:
     return moment.astimezone(BERLIN).replace(tzinfo=None)
 
 
-def write_source(folder: Path, days: int = 8, seed: int = 1) -> tuple[Path, Path]:
-    """Trains every 40 minutes on two lines. Each stop is polled before and after."""
+def to_report(moment: datetime, *, later: bool) -> datetime:
+    """The next or the previous of the four daily reports."""
+    start = datetime(2026, 1, 1, 5, 51, tzinfo=UTC)
+    number, rest = divmod(moment - start, timedelta(hours=6))
+    return start + (number + (1 if later and rest else 0)) * timedelta(hours=6)
+
+
+def write_source(
+    folder: Path, days: int = 8, seed: int = 1, *, four_reports_a_day: bool = False
+) -> tuple[Path, Path]:
+    """Trains every 40 minutes on two lines. Each stop is polled before and after.
+
+    The real source has about four reports a day. Then they come at 05:51, 11:51, 17:51 and
+    23:51 UTC, and a station can be silent for hours after a forecast."""
     rng = random.Random(seed)
     planned_rows, change_rows = [], []
     for day in range(days):
@@ -55,13 +67,18 @@ def write_source(folder: Path, days: int = 8, seed: int = 1) -> tuple[Path, Path
                 assert moment
                 for offset, wrong in ((-timedelta(hours=1), 5), (timedelta(hours=3), 0)):
                     shift = late + timedelta(minutes=wrong)
+                    report = moment + offset
+                    if four_reports_a_day:
+                        report = moment - timedelta(hours=1) if wrong else (leave or moment) + late
+                        report = to_report(report, later=not wrong)
                     change_rows.append(
                         {
                             "id": stop_id,
                             "eva": f"80{index}",
-                            "snapshot_timestamp": (moment + offset).replace(tzinfo=None),
+                            "snapshot_timestamp": report.replace(tzinfo=None),
                             "arrival_change_time": local(arrive + shift) if arrive else None,
                             "departure_change_time": local(leave + shift) if leave else None,
+                            "arrival_cancellation_time": pd.NaT,
                         }
                     )
     paths = folder / "processed.parquet", folder / "change.parquet"

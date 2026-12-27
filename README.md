@@ -6,7 +6,7 @@ Yes, by about 10 %. But a lookup table does most of that without any learning, a
 
 ![Average error of the simple rule and the model, and where the gain comes from](reports/figures/headline.png)
 
-When a train is 5 minutes late now, the obvious guess is that it will be 5 minutes late at the next big station too. This study asks how much better a trained model can do for trains in North Rhine-Westphalia, 15, 30 and 60 minutes ahead. It tests on a month that no model had seen, and counts only what was known at the moment of each forecast.
+When a train is 5 minutes late now, the obvious guess is that it will be 5 minutes late at the next big station too. This study asks how much better a trained model can do for trains in North Rhine-Westphalia, 15, 30 and 60 minutes ahead. It tests on a month that no model had seen. It works with archived data: what was known at each moment is reconstructed, not recorded live.
 
 ## What I found
 
@@ -45,16 +45,18 @@ The tests run the complete study on a small invented railway in about two minute
 
 ## What is technically interesting
 
-- **Features that cannot see the future.** Every recorded time carries the moment it became known, and DuckDB's `ASOF JOIN` picks the latest value before each forecast. A test moves everything after a forecast by 37 minutes and checks that no feature changes.
+- **Hunting for leakage, and finding some.** DuckDB's `ASOF JOIN` picks the latest value before each forecast, and a test moves every later event by 37 minutes. An independent AI audit still found a gap: a *station report* hours later could decide whether an earlier forecast knew about another train. It touched 1.5 % of the forecasts in May and changed the average error by at most 0.003 minutes. [What happened](docs/audit.md#8-a-leak-that-the-tests-missed)
 - **A test month opened once.** The [protocol](docs/protocol.md) was written first. The test command refuses a second run.
 - **Two errors in the source data found and handled:** German local time stored without a zone, and old forecasts that look like observations. [Data audit](docs/dataset_audit.md)
 - **Intervals that respect bad days.** Trains on one day share disruptions, so whole blocks of days are resampled.
 
 ## Limitations
 
-- **Only trains that arrive.** Up to 6 % of the trains on their way were cancelled later. They are not in the numbers.
+- **Only trains that arrive.** For up to 6 % of the trains on their way, the target stop was cancelled. They are not in the numbers. Some of these cancellations were already decided when the forecast was made.
 - **55 stations in North Rhine-Westphalia, one test month.** Winter, strikes or another timetable may differ.
-- **What was known is reconstructed.** The source was polled a few times a day. We assume that a time was known 2 minutes after the event, which held within a minute in 99 % of the cases we could check.
+- **Not a live test.** We assume that a time was known 2 minutes after the event. Where it could be checked, it was right within a minute in 99 % of cases. But the archive itself had recorded only 0.6 % of the departures by then, because it asks a few times a day.
+- **The June result contains the leak described above.** It was not repeated, because June may be used only once.
+- **15, 30 and 60 minutes are timetable minutes.** For a late train, the arrival can be further away or closer.
 - **The freeze is self-reported.** Commit times prove little. [Hashes](reports/frozen.sha256) of models and forecasts were recorded after the test.
 - **No live forecasts**, and no comparison with Deutsche Bahn's own.
 

@@ -1,6 +1,6 @@
 # Protocol for a second study: what does machine learning add?
 
-**Status: complete text of 27 December 2026, waiting for the author's final approval. No new test month has been downloaded or evaluated for it.** The author has already accepted the two test months and, provisionally, the threshold of 0.1 minutes. The study starts only after this text is approved, committed and tagged as `protocol-2`. Later changes are listed at the end, with their reason.
+**Status: revised on 27 December 2026 after an [independent AI audit](audit.md#8-a-leak-that-the-tests-missed), waiting for the author's final approval. No new test month has been downloaded or evaluated for it.** The author has already accepted the two test months and, provisionally, the threshold of 0.1 minutes. The study starts only after this text is approved, committed and tagged as `protocol-2`. Later changes are listed at the end, with their reason.
 
 The first study, its [protocol](protocol.md), models and results stay unchanged. This one gets its own code paths and result files.
 
@@ -18,6 +18,7 @@ The first study, its [protocol](protocol.md), models and results stay unchanged.
 | The table predicts the median. The linear model and the forest predict the mean | Every method aims at the median. Mean versions are reported separately |
 | The table saw all training rows (0.9 to 1.7 million per horizon). The models saw 200,000 to 600,000 | Table, linear model and boosting all get every row. The forest gets 600,000, for reasons of time. A learning curve compares all on equal rows |
 | Table values are often whole minutes, like the records. The models predict fractions | Results with and without rounding for all |
+| Later station reports could change five inputs of the models. The table does not use them | Corrected inputs, see "What counts as known" |
 
 ## 2. Methods
 
@@ -38,6 +39,22 @@ Let $d_o$ be the delay at departure from the origin, $d_g$ the delay at the targ
 - **The forest** chooses its splits by squared error, because absolute error is too slow for this amount of data. Each leaf then predicts the median of its trains.
 - **Both** get four settings each, chosen on May by MAE at 30 minutes, like boosting in the first study. The four settings are written down before the first of them is run.
 - **"All features"** are the 27 of the first study plus the origin station. No new features are added. The question is what learning adds, not what more data adds.
+
+### What counts as known
+
+**This is a retrospective study.** It assumes that each arrival and departure was known to somebody two minutes later. The archive cannot confirm that: in May it had recorded 0.6 % of the departures by the time of the forecast. So the study compares methods under equal, idealised conditions. It does not measure how well they would work live.
+
+| Version | The train itself | Other trains at the target station | Role |
+|---|---|---|---|
+| **Idealised** | Known after 2 minutes | Every recorded arrival, known after 2 minutes | **Decides** |
+| Own train only | Known after 2 minutes | Not used | Sensitivity |
+| Archive only | Known after 2 minutes | Only if the archive had them by then | Sensitivity |
+
+- The rule for choosing *targets* (a station report within 6 hours) is never used for *inputs*.
+- If one of the other versions leads to another conclusion in section 4, the report says that the value of machine learning depends on live information about other trains. **This is a real possibility:** on May data, $\Delta$ at 60 minutes was 0.15 in the idealised version and 0.09 without other trains, when boosting did not know the origin station.
+- A fully strict version, where the train's own delay must also be in the archive, could make almost no forecasts. The report gives the share of forecasts that would be possible.
+
+**15, 30 and 60 minutes are timetable minutes** between the two stops. The report also gives the real minutes until arrival (10th, 50th and 90th percentile).
 
 ## 3. Data
 
@@ -133,7 +150,9 @@ It may be changed until this protocol is approved, and not afterwards. The repor
 | entirely below 0.1 | It adds no relevant value beyond the table |
 | across 0.1 | Undecided |
 
-**Interval:** paired differences. Overlapping blocks of 7 consecutive test days are resampled 10,000 times. Three horizons are tested, so each interval has 98.3 % ($1 - 0.05/3$). Blocks of 1 and 3 days are reported too, but the 7-day blocks decide.
+**Interval:** paired differences. Blocks of 7 consecutive calendar days are resampled 10,000 times. Three horizons are tested, so each interval has 98.3 % ($1 - 0.05/3$). Blocks of 1 and 3 days are reported too, but the 7-day blocks decide.
+
+**The gap in August:** a block never spans the three missing days, because 9 and 13 August are not neighbours. In each round, 9 days are drawn from 1 to 9 August and 19 days from 13 to 31 August. Whole blocks are drawn within each part, and the last block is cut to the right length. Days dropped by check 3 split a part in the same way. If a part is shorter than 7 days, it is one block.
 
 **Two tests:** each gets its own conclusion. "Machine learning adds relevant value" is stated in general only for horizons where both tests say so. If they disagree, the report says that it depends on the period.
 
@@ -157,7 +176,7 @@ Hypotheses 1 and 2 are decided by the table above. The others are described with
 
 ## 5. Further measures
 
-**Prediction.** MAE, RMSE, mean error and share within 2 minutes for all six methods, as in the first study. Also the squared-error versions of methods 4 to 6, and all methods with rounded forecasts.
+**Prediction.** MAE, RMSE, mean error and share within 2 minutes for all six methods. The share within 2 minutes stands next to MAE in every main table, because persistence was slightly better on it in the first study. Also the squared-error versions of methods 4 to 6, and all methods with rounded forecasts.
 
 **Robustness.** $\Delta$ and MAE for:
 
@@ -168,8 +187,12 @@ Hypotheses 1 and 2 are decided by the table above. The others are described with
 | Current delay | under 3, 3 to 9, 10 and more minutes |
 | Disruption | Days in three groups by mean delay |
 | Train type | All types with at least 2,000 forecasts |
-| Missing live data | The values of the target station and the last train of the line are removed at prediction time. The table does not need them |
+| Missing live data | The five inputs about other trains are removed at prediction time only, without a new fit. The table does not need them |
 | Timetable change | Test B without and with a new fit |
+
+**Coverage.** For all scheduled candidates: for which share can each method make a forecast, and why not for the rest?
+
+**Cancelled targets** are not in the errors. They are counted in three groups: decided before the forecast, decided after it, and time unknown. A cancelled stop can also mean that the train ran but skipped it.
 
 **Cost.** Measured on one named computer, with nothing else running. These measurements need no test data.
 
@@ -190,6 +213,8 @@ Each method is measured in a form one would really use. For the table, that is a
 
 1. Approve this protocol, commit it and tag it as `protocol-2`.
 2. Write and test all code on the invented railway and on data up to May. Measure the costs.
+   - Leakage tests must pass before step 3. They change later events, later station reports and later cancellations, with four reports a day. Inputs and forecasts made before must stay identical.
+   - Later corrections of a past time are not covered, because the archive's last value is used. The report gives the share of values that were corrected.
 3. Fit the final models. Commit their hashes.
 4. Run the checks for August. Commit the result.
 5. Evaluate Test A once. The command refuses a second run, as in the first study.
@@ -201,7 +226,8 @@ Results that contradict the hypotheses are reported like the others.
 ## 7. Known limits before seeing results
 
 - **The author and the AI that wrote this text know the May and June results.** The hypotheses are therefore not blind guesses.
-- **Only trains that arrive** are counted. In June, up to 5.9 % were cancelled on the way.
+- **Only trains that arrive** are counted. In June, the target stop was cancelled for up to 5.9 %.
+- **Not a live test.** See "What counts as known".
 - **One set of features.** A richer model, for example with the trains ahead on the track, could add more. This study cannot exclude that.
 - **One region and one data source.** The true delay is Deutsche Bahn's own record.
 - **The table was designed after the first test.** Its form was not tuned, but it was built knowing the data up to June.

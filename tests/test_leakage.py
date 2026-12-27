@@ -10,7 +10,14 @@ import pandas as pd
 import pytest
 
 from railpredict.config import KNOWN_AFTER_MIN, SPLITS
-from railpredict.examples import CATEGORICAL, NUMERIC, TARGET, build_examples
+from railpredict.examples import (
+    CATEGORICAL,
+    NUMERIC,
+    OTHER_TRAINS,
+    TARGET,
+    Context,
+    build_examples,
+)
 from railpredict.stops import build_stops, connect
 from tests.synthetic import write_source
 
@@ -80,6 +87,22 @@ def test_changing_the_future_changes_no_feature(
     assert chosen[TARGET] + 37 == after.loc[(chosen["id"], chosen["horizon"]), TARGET]
 
 
+def test_later_cancellations_change_no_feature(world: Path, baseline: pd.DataFrame) -> None:
+    """Every second stop after noon is cancelled. Forecasts made before noon must not know."""
+    noon = pd.Timestamp("2026-01-12 12:00")
+    stops = pd.read_parquet(world / "stops.parquet")
+    later = stops[["a_final", "d_final"]].min(axis=1) + pd.Timedelta(minutes=KNOWN_AFTER_MIN) > noon
+    chosen = later & (stops.index % 2 == 0)
+    assert chosen.any()
+    stops.loc[chosen, ["a_cancelled", "d_cancelled"]] = True
+    keys = ["id", "horizon"]
+    after = examples(world, stops).set_index(keys)
+    before = baseline[baseline["forecast_time"] <= noon].set_index(keys)
+    both = before.index.intersection(after.index)
+    assert 100 < len(both) < len(before), "some targets are cancelled, most are not"
+    pd.testing.assert_frame_equal(before.loc[both, FEATURES], after.loc[both, FEATURES])
+
+
 def test_changing_the_past_does_change_features(world: Path, baseline: pd.DataFrame) -> None:
     """Shows that the test above can fail at all."""
     stops = pd.read_parquet(world / "stops.parquet")
@@ -87,6 +110,76 @@ def test_changing_the_past_does_change_features(world: Path, baseline: pd.DataFr
     changed = examples(world, stops)
     for feature in ("station_mean_delay_60", "line_last_delay", "hist_line_delay"):
         assert not baseline[feature].equals(changed[feature]), feature
+
+
+NOW = pd.Timestamp("2026-01-12 12:24")
+NEXT_REPORT = pd.Timestamp("2026-01-12 17:51")
+
+
+@pytest.fixture(scope="module")
+def quiet_world(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path, pd.DataFrame]:
+    """Four reports a day, as in the real source."""
+    folder = tmp_path_factory.mktemp("quiet")
+    processed, change = write_source(folder, four_reports_a_day=True)
+    return folder, processed, pd.read_parquet(change)
+
+
+def rebuilt(
+    quiet_world: tuple[Path, Path, pd.DataFrame], reports: pd.DataFrame, context: Context
+) -> pd.DataFrame:
+    """Forecasts made until 12:24, from the raw reports."""
+    folder, processed, _ = quiet_world
+    stops, polls, change = (folder / f"{name}.parquet" for name in ("stops", "polls", "reports"))
+    reports.to_parquet(change)
+    build_stops(connect(), processed, change, stops, polls)
+    build_examples(
+        connect(), stops.as_posix(), polls.as_posix(), folder / "examples",
+        splits=TEST_SPLITS, excluded=(), context=context,
+    )  # fmt: skip
+    found = pd.read_parquet(folder / "examples").set_index(["id", "horizon"]).sort_index()
+    return found[found["forecast_time"] <= NOW]
+
+
+def changed_features(before: pd.DataFrame, after: pd.DataFrame) -> set[str]:
+    both = before.index.intersection(after.index)
+    assert len(both) > 100
+    x, y = before.loc[both, FEATURES], after.loc[both, FEATURES]
+    return {name for name in FEATURES if not x[name].equals(y[name])}
+
+
+@pytest.mark.parametrize(
+    ("context", "expected"),
+    [("screened", set(OTHER_TRAINS)), ("recorded", set()), ("archived", set())],
+)
+def test_a_later_report_changes_no_feature(
+    quiet_world: tuple[Path, Path, pd.DataFrame], context: Context, expected: set[str]
+) -> None:
+    """The next report comes 30 minutes later and says the same. Found by an independent AI audit:
+    in version 1 ("screened"), this changes what earlier forecasts knew about other trains."""
+    reports = quiet_world[2]
+    late = reports.copy()
+    late.loc[late["snapshot_timestamp"] == NEXT_REPORT, "snapshot_timestamp"] += pd.Timedelta(
+        "30min"
+    )
+    before = rebuilt(quiet_world, reports, context)
+    assert changed_features(before, rebuilt(quiet_world, late, context)) == expected
+
+
+@pytest.mark.parametrize(("context", "same"), [("recorded", False), ("archived", True)])
+def test_only_the_strict_context_works_without_later_reports(
+    quiet_world: tuple[Path, Path, pd.DataFrame], context: Context, same: bool
+) -> None:
+    """Keep later reports for one train only. "recorded" then misses other trains: it assumes
+    that somebody knew their times, although the archive learned them later."""
+    reports = quiet_world[2]
+    before = rebuilt(quiet_world, reports, context)
+    trip = before.sort_values("forecast_time")["trip"].iloc[-1]
+    keep = (reports["snapshot_timestamp"] <= NOW) | reports["id"].str.startswith(trip)
+    after = rebuilt(quiet_world, reports[keep], context)
+    x, y = (frame[frame["trip"] == trip][OTHER_TRAINS] for frame in (before, after))
+    assert len(x) == len(y) > 0
+    assert x["line_last_age_min"].notna().all(), "nothing to compare"
+    assert x.equals(y) is same
 
 
 def test_no_trip_is_in_two_splits(baseline: pd.DataFrame) -> None:

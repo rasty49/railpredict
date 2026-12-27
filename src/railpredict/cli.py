@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 from collections.abc import Callable
 
-from railpredict import audit, experiments, figures, lookup
+from railpredict import audit, availability, experiments, figures, lookup
 from railpredict.config import INTERIM, MONTHS, PROCESSED, RAW
 from railpredict.dashboard import write_dashboard
 from railpredict.download import download_all
@@ -49,6 +49,7 @@ STEPS: dict[str, Callable[[], object]] = {
     "audit": audit.run_audit,
     "trace": audit.show_trace,
     "lookup": lookup.lookup_study,
+    "availability": availability.availability_study,
     "findings": write_findings,
     "figures": figures.draw_all,
     "dashboard": write_dashboard,

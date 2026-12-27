@@ -13,6 +13,7 @@ import pytest
 
 from railpredict import (
     audit,
+    availability,
     cli,
     config,
     dashboard,
@@ -56,6 +57,12 @@ def study(tmp_path_factory: pytest.TempPathFactory):  # type: ignore[no-untyped-
         patch.setattr(findings, "PROCESSED", root / "processed")
         patch.setattr(lookup, "INTERIM", root / "interim")
         patch.setattr(lookup, "MODEL_DIR", root / "models")
+        for name, value in {
+            "RAW": raw, "INTERIM": root / "interim", "PROCESSED": root / "processed",
+            "EXAMPLES": root / "processed" / "examples", "MODEL_DIR": root / "models",
+            "SPLITS": SPLITS, "MONTH": "2026-01",
+        }.items():  # fmt: skip
+            patch.setattr(availability, name, value)
         for module in (experiments, figures, dashboard, audit, findings):
             patch.setattr(module, "REPORTS", root / "reports")
         patch.setattr(audit, "SPLITS", SPLITS)
@@ -164,6 +171,24 @@ def test_lookup_study_never_reads_the_test_period(study, monkeypatch: pytest.Mon
     methods = report(root, "lookup")["30"]["methods"]
     assert methods["persistence"]["mae"] == pytest.approx(validation["persistence"])
     assert methods["boosting"]["mae"] == pytest.approx(validation["boosting"])
+
+
+def test_availability_study_never_reads_the_test_period(study) -> None:  # type: ignore[no-untyped-def]
+    root, patch = study
+    run(patch, "availability")
+    for context in availability.CORRECTED:
+        built = pd.read_parquet(root / "processed" / f"examples-{context}")
+        assert set(built["split"]) == {"train", "validation"}
+    result = report(root, "availability")
+    validation = {row["model"]: row["mae"] for row in report(root, "validation")["30"]["models"]}
+    methods = result["30"]["methods"]
+    assert methods["persistence"]["mae"] == pytest.approx(validation["persistence"])
+    assert methods["version_1"]["mae"] == pytest.approx(validation["boosting"])
+    assert methods["version_1"]["minus_version_1"]["mae"] == 0
+    assert result["archive"]["departures_recorded_by_forecast_time"] >= 0
+    assert (
+        result["archive"]["departures_recorded_by_forecast_time"] < result["archive"]["departures"]
+    )
 
 
 def test_findings_describe_all_saved_forecasts(study) -> None:  # type: ignore[no-untyped-def]
