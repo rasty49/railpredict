@@ -194,7 +194,7 @@ k-means on hourly delays at all stations found no separate types (silhouette bel
 ## 6. Future work
 
 1. **Predict cancellation together with delay**, which removes the largest limitation.
-2. **Test on a new, untouched period.** June 2026 is used up. A [protocol for a second study](ml_value_protocol.md) proposes August 2026 and February 2027, with the lookup table as the main reference and the origin station as a feature.
+2. **Test on a new, untouched period.** June 2026 is used up. A [protocol for a second study](ml_value_protocol.md) plans tests on August 2026 and February 2027, with the lookup table as the main reference and the origin station as a feature.
 3. **Record forecasts live**, to replace the 2-minute assumption with measured knowledge.
 4. **Give intervals that adapt** to the recent level of disruption.
 5. **Add inputs** from outside: weather, construction sites, trains ahead on the same track.

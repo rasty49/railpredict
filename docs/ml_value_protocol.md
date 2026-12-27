@@ -1,6 +1,6 @@
 # Protocol for a second study: what does machine learning add?
 
-**Status: draft of 27 December 2026. No new test month has been downloaded or evaluated for it.** The study starts only after the author has approved this text and the approved version is committed and tagged as `protocol-2`. Later changes are listed at the end, with their reason.
+**Status: complete text of 27 December 2026, waiting for the author's final approval. No new test month has been downloaded or evaluated for it.** The author has already accepted the two test months and, provisionally, the threshold of 0.1 minutes. The study starts only after this text is approved, committed and tagged as `protocol-2`. Later changes are listed at the end, with their reason.
 
 The first study, its [protocol](protocol.md), models and results stay unchanged. This one gets its own code paths and result files.
 
@@ -16,7 +16,7 @@ The first study, its [protocol](protocol.md), models and results stay unchanged.
 |---|---|
 | The table knew the station where the forecast starts. The models did not | All learned models get it |
 | The table predicts the median. The linear model and the forest predict the mean | Every method aims at the median. Mean versions are reported separately |
-| The table saw all training rows. The models saw 200,000 to 600,000 | Same rows for all in the main comparison, plus a learning curve |
+| The table saw all training rows (0.9 to 1.7 million per horizon). The models saw 200,000 to 600,000 | Table, linear model and boosting all get every row. The forest gets 600,000, for reasons of time. A learning curve compares all on equal rows |
 | Table values are often whole minutes, like the records. The models predict fractions | Results with and without rounding for all |
 
 ## 2. Methods
@@ -34,7 +34,9 @@ Let $d_o$ be the delay at departure from the origin, $d_g$ the delay at the targ
 
 - **The table is taken as it is:** bands with upper ends 0, 2, 5, 10 and 20 minutes, at least 20 trains per entry, then the section without bands, then no change.
 - **Boosting keeps its settings:** 300 trees, 63 leaves, learning rate 0.08.
-- **The linear model and the forest** get four settings each, chosen on May by MAE at 30 minutes, like boosting in the first study.
+- **The linear model** is fitted by stochastic gradient descent on the absolute error, because an exact solution is too slow for a million rows. Numbers are standardised and categories become 0/1 columns, as in the first study.
+- **The forest** chooses its splits by squared error, because absolute error is too slow for this amount of data. Each leaf then predicts the median of its trains.
+- **Both** get four settings each, chosen on May by MAE at 30 minutes, like boosting in the first study. The four settings are written down before the first of them is run.
 - **"All features"** are the 27 of the first study plus the origin station. No new features are added. The question is what learning adds, not what more data adds.
 
 ## 3. Data
@@ -44,9 +46,8 @@ Let $d_o$ be the delay at departure from the origin, $d_g$ the delay at the targ
 | Fit | 14 December 2025 to 29 April 2026 | Fit all methods while choosing settings |
 | Choice | 1 to 30 May 2026 | Choose settings and check the code |
 | Final fit | 14 December 2025 to 30 May 2026 | All methods are fitted once more, with fixed settings |
-| *Not used* | June 2026 | Already used as a test. It is neither a test nor a basis for choices here |
-| *History only* | July 2026 | Only as past days for the historical averages |
-| **Test A** | **1 to 31 August 2026** | One evaluation |
+| *History only* | June and July 2026 | Only as past days for the historical averages. June was the test of the first study, so it is neither a test nor a basis for choices here |
+| **Test A** | **1 to 9 and 13 to 31 August 2026** | One evaluation |
 | **Test B** | **1 to 28 February 2027** | One evaluation. The data does not exist yet |
 
 The cleaning rules, the 55 target stations, the horizons and the two-minute delay are those of the first study.
@@ -55,7 +56,7 @@ The cleaning rules, the 55 target stations, the horizons and the two-minute dela
 
 What we know about each month comes from the [data audit](dataset_audit.md#6-does-polling-create-bias). It looked at how often stations were polled, not at forecast errors.
 
-**August is not completely unseen.** The audit also computed one number from its delays: the mean delay at the target stations on 10 to 12 August, 7.42 minutes. It says nothing about which method is better. As a check, the main result is repeated without these three days.
+**Three days of August are left out, because their delays have been seen.** The audit read the target stations on 10 to 12 August and computed a share of observed arrivals and one mean delay, 7.42 minutes. That says nothing about which method is better, but a test should be untouched without exceptions. For the other 28 days, only polling times were read. The three days still count as past days for the historical averages.
 
 | Month | Time in polling gaps over 7 h | Verdict |
 |---|---|---|
@@ -71,7 +72,10 @@ What we know about each month comes from the [data audit](dataset_audit.md#6-doe
 | **February 2027** | unknown | **Suitable if it passes the checks.** Otherwise March, then April 2027 |
 
 - **Test A asks:** does the result hold in another season, under the same timetable? August lies largely in the school holidays. The report of the first study called all months from July to November unsuitable. For August that was too strict.
-- **Test B asks:** does it survive a new timetable? It is also the stronger test, because its data is recorded after this protocol. It is evaluated twice: with the methods of the final fit, unchanged, and after a new fit on 13 December 2026 to 30 January 2027 with the same settings.
+- **Test B asks:** does it survive a new timetable? It is also the stronger test, because its data is recorded after this protocol. It is evaluated in two versions, in one run:
+  - **After a new fit** on 13 December 2026 to 30 January 2027, with the same settings. This is the main version, because one would use the methods this way. December has gaps, so this fit has less data than the first.
+  - **Without a new fit,** using the methods of Test A unchanged. This serves hypothesis 5.
+  - In both, the historical averages start on 13 December 2026, since lines and times may have changed.
 
 ### Fixed data version for Test A
 
@@ -88,11 +92,13 @@ The hashes come from the file list. The files were not downloaded for this study
 
 ### Checks before a test month is opened
 
-They use planned times and polling times only, never delays. A month fails if one of them fails.
+They use planned times and polling times only. The command does not read the columns with real times. A month fails if one check fails.
 
 1. At most 20 % of the time lies in polling gaps of more than 7 hours.
 2. At least 70 % of the planned arrivals were polled within 6 hours.
 3. At least 24 days remain after days with less than 50 % such arrivals are dropped.
+
+The first limit was set knowing that August has 19 %. It keeps August in and July (48 %) out. The value for August comes from the audit. The other two are not known yet.
 
 If August fails, there is no Test A, and that is reported.
 
@@ -104,7 +110,22 @@ For each horizon, on the same trains:
 
 $$\Delta = \mathrm{MAE}_{\text{table}} - \mathrm{MAE}_{\text{boosting}}$$
 
-**Smallest difference that matters: 0.1 minutes.** That is one minute for every tenth train. The records themselves are whole minutes. The number is a judgement, and it was fixed knowing the May results: −0.04 at 15 minutes and +0.15 at 60, without the origin station for boosting.
+**Smallest difference that matters: 0.1 minutes (6 seconds) per train on average. Provisional.**
+
+Why this value?
+
+- **What it means:** the same average gain as one full minute for every tenth train. Recorded and displayed times are whole minutes, so a smaller average gain is hard to notice.
+- **Compared with the error:** 0.1 minutes is 6, 4 and 2 % of boosting's error on May data at 15, 30 and 60 minutes.
+- **Compared with the gain:** boosting beat persistence by 0.19, 0.36 and 0.67 minutes there. So 0.1 is a large part of the gain at 15 minutes and a small part at 60.
+- **It can be measured:** on May data, the interval for $\Delta$ was 0.01 minutes wide at 15 minutes and 0.07 at 60.
+
+What speaks against it?
+
+- It is a judgement. No survey of passengers and no cost calculation supports it.
+- It was chosen knowing May's results: −0.04 at 15 minutes and +0.15 at 60, when boosting did not know the origin station.
+- One value for all horizons is simple, not necessarily right.
+
+It may be changed until this protocol is approved, and not afterwards. The report always gives $\Delta$ with its interval, so readers can apply their own threshold.
 
 | The interval for $\Delta$ lies | Conclusion |
 |---|---|
@@ -112,9 +133,11 @@ $$\Delta = \mathrm{MAE}_{\text{table}} - \mathrm{MAE}_{\text{boosting}}$$
 | entirely below 0.1 | It adds no relevant value beyond the table |
 | across 0.1 | Undecided |
 
-**Interval:** paired differences, blocks of 7 days resampled 10,000 times. Three horizons are tested, so each interval has 98.3 % ($1 - 0.05/3$). Blocks of 1 and 3 days are reported too.
+**Interval:** paired differences. Overlapping blocks of 7 consecutive test days are resampled 10,000 times. Three horizons are tested, so each interval has 98.3 % ($1 - 0.05/3$). Blocks of 1 and 3 days are reported too, but the 7-day blocks decide.
 
-**Is one month enough?** On May data this interval was −0.046 to −0.033 at 15 minutes and 0.118 to 0.188 at 60. The width is well below 0.1. But 31 days hold only four or five blocks, so the interval is probably too narrow, and it covers only the season tested. That is why there is a Test B.
+**Two tests:** each gets its own conclusion. "Machine learning adds relevant value" is stated in general only for horizons where both tests say so. If they disagree, the report says that it depends on the period.
+
+**Is one month enough?** On May data this interval was −0.046 to −0.033 at 15 minutes and 0.118 to 0.188 at 60. The width is below 0.1. But 28 days hold only four separate blocks, so the interval is probably too narrow, and it covers only the season tested. That is why there is a Test B.
 
 **Share of the gain,** as a description:
 
@@ -165,7 +188,7 @@ Each method is measured in a form one would really use. For the table, that is a
 
 ## 6. Rules for the work
 
-1. Approve this protocol, commit it and tag it.
+1. Approve this protocol, commit it and tag it as `protocol-2`.
 2. Write and test all code on the invented railway and on data up to May. Measure the costs.
 3. Fit the final models. Commit their hashes.
 4. Run the checks for August. Commit the result.
@@ -177,7 +200,7 @@ Results that contradict the hypotheses are reported like the others.
 
 ## 7. Known limits before seeing results
 
-- **The author knows the May and June results.** The hypotheses are therefore not blind guesses.
+- **The author and the AI that wrote this text know the May and June results.** The hypotheses are therefore not blind guesses.
 - **Only trains that arrive** are counted. In June, up to 5.9 % were cancelled on the way.
 - **One set of features.** A richer model, for example with the trains ahead on the track, could add more. This study cannot exclude that.
 - **One region and one data source.** The true delay is Deutsche Bahn's own record.
