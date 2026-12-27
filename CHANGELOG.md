@@ -2,7 +2,7 @@
 
 This project follows [semantic versioning](https://semver.org/). For a study, a new test period or a changed method is a new major version.
 
-## Unreleased
+## 0.1.1 – 2026-12-27
 
 - **Leak found by an independent AI audit:** later station reports could change five inputs about other trains. The effect on May data is at most 0.003 minutes. The June result is unchanged and contains it
 - Corrected rules for these inputs, `availability` command, tests with four station reports a day
