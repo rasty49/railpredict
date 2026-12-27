@@ -18,6 +18,10 @@ dependencies = [
     "scikit-learn>=1.5",
 ]
 
+[project.urls]
+Repository = "https://github.com/rasty49/railpredict"
+Changelog = "https://github.com/rasty49/railpredict/blob/main/CHANGELOG.md"
+
 [project.scripts]
 railpredict = "railpredict.cli:main"
 
