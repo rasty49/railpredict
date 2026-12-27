@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "How accurately can German train delays be predicted 15, 30 and 60 minutes ahead?"
 readme = "README.md"
 license = "MIT"
+authors = [{ name = "Rasti Salam Mohammed" }]
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
